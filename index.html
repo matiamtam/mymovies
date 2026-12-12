@@ -728,10 +728,12 @@
       <span class="eyebrow">Private Cinema Archive</span>
       <h1>Velvet Reel</h1>
       <p class="subtitle">
-        Log movies, upload custom posters, rate films, and save your thoughts right on the page.
+        Log movies, upload custom posters, import Letterboxd CSVs, and save your thoughts right on the page.
       </p>
       <div class="toolbar">
         <button id="open-log-btn" class="btn btn-primary" type="button">+ Log a Movie</button>
+        <label for="letterboxd-csv-file" class="btn" style="margin:0;">Import Letterboxd CSV</label>
+        <input id="letterboxd-csv-file" type="file" accept=".csv,text/csv" hidden />
         <button id="export-btn" class="btn" type="button">Export Backup</button>
         <label for="import-file" class="btn" style="margin:0;">Import Backup</label>
         <input id="import-file" type="file" accept="application/json" hidden />
@@ -750,7 +752,7 @@
     <section aria-labelledby="diary-heading">
       <div class="section-header">
         <h2 id="diary-heading">Watch Diary</h2>
-        <span class="section-note">Click any poster to expand thoughts</span>
+        <span id="diary-count" class="section-note">Click any poster to expand thoughts</span>
       </div>
       <div id="diary-grid" class="diary-grid"></div>
     </section>
@@ -868,6 +870,14 @@
 
     lockUserName.textContent = PROFILE_NAME;
 
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
     if (AVATAR_SRC) {
       const img = document.createElement("img");
       img.src = AVATAR_SRC;
@@ -974,7 +984,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
       } catch {
-        alert("Storage is full (large uploaded posters take extra space). Try using a smaller image or Export Backup.");
+        alert("Storage is full (large uploaded posters or very long CSV imports can exceed browser limits). Try Export Backup or a smaller batch.");
       }
     }
 
@@ -987,14 +997,6 @@
       const full = Math.floor(num);
       const half = num % 1 >= 0.5 ? "½" : "";
       return "★".repeat(full) + half + (num === 0 ? "☆" : "");
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
     }
 
     function createFallbackPoster(movie) {
@@ -1026,6 +1028,127 @@
       return frame;
     }
 
+    // Letterboxd CSV Parser
+    function parseCsvRows(text) {
+      const rows = [];
+      let currentRow = [];
+      let currentField = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            currentField += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            currentField += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            currentRow.push(currentField);
+            currentField = "";
+          } else if (ch === "\r" && next === "\n") {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+          } else {
+            currentField += ch;
+          }
+        }
+      }
+
+      if (currentField.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentField);
+        rows.push(currentRow);
+      }
+
+      return rows;
+    }
+
+    function importLetterboxdCsvText(csvText) {
+      const rows = parseCsvRows(csvText.replace(/^\uFEFF/, ""));
+      if (rows.length < 2) return 0;
+
+      const headers = rows[0].map((h) => h.trim().toLowerCase());
+      const nameIdx = headers.indexOf("name");
+      if (nameIdx === -1) return 0;
+
+      const yearIdx = headers.indexOf("year");
+      const ratingIdx = headers.indexOf("rating");
+      const watchedDateIdx = headers.indexOf("watched date");
+      const dateIdx = headers.indexOf("date");
+      const reviewIdx = headers.indexOf("review");
+
+      const importedEntries = [];
+
+      for (let r = 1; r < rows.length; r++) {
+        const row = rows[r];
+        const title = (row[nameIdx] || "").trim();
+        if (!title) continue;
+
+        const rawRating = ratingIdx >= 0 ? parseFloat(row[ratingIdx]) : 0;
+        const rating = Number.isFinite(rawRating) && rawRating >= 0 && rawRating <= 5 ? rawRating : 0;
+        const year = yearIdx >= 0 ? Number(row[yearIdx]) || "" : "";
+        const watchedDate =
+          (watchedDateIdx >= 0 && row[watchedDateIdx]?.trim()) ||
+          (dateIdx >= 0 && row[dateIdx]?.trim()) ||
+          "";
+        const review = reviewIdx >= 0 ? (row[reviewIdx] || "").trim() : "";
+
+        importedEntries.push({
+          id: "lb-" + Date.now() + "-" + r,
+          title,
+          year,
+          director: "",
+          watchedDate,
+          rating,
+          posterSrc: "",
+          fileName: "",
+          favorite: false,
+          review
+        });
+      }
+
+      if (importedEntries.length > 0) {
+        movies = importedEntries.concat(movies);
+        saveMovies(movies);
+        renderAll();
+      }
+
+      return importedEntries.length;
+    }
+
+    document.getElementById("letterboxd-csv-file").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const count = importLetterboxdCsvText(String(reader.result || ""));
+        if (count > 0) {
+          alert(`Imported ${count} movie entries from ${file.name}.`);
+        } else {
+          alert("No movie rows found. Try a Letterboxd CSV file such as diary.csv, ratings.csv, or watched.csv.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // Review Modal
     const reviewModal = document.getElementById("review-modal");
     const reviewClose = document.getElementById("review-close");
     const deleteMovieBtn = document.getElementById("delete-movie-btn");
@@ -1033,9 +1156,12 @@
     function openReviewModal(movie) {
       activeMovieId = movie.id;
       document.getElementById("modal-title").textContent = movie.title;
-      document.getElementById("modal-sub").textContent =
-        `${movie.year || ""} · Dir. ${movie.director || "Unknown"} · Watched ${movie.watchedDate || "—"}` +
-        (movie.fileName ? ` · File: ${movie.fileName}` : "");
+      const metaParts = [];
+      if (movie.year) metaParts.push(movie.year);
+      if (movie.director) metaParts.push(`Dir. ${movie.director}`);
+      if (movie.watchedDate) metaParts.push(`Watched ${movie.watchedDate}`);
+      if (movie.fileName) metaParts.push(`File: ${movie.fileName}`);
+      document.getElementById("modal-sub").textContent = metaParts.join(" · ") || "Logged entry";
       document.getElementById("modal-rating").textContent = `${formatStars(movie.rating)} (${movie.rating} / 5)`;
       document.getElementById("modal-review").textContent = movie.review || "No written thoughts yet.";
 
@@ -1076,6 +1202,7 @@
       renderAll();
     });
 
+    // Log Modal & Form
     const logModal = document.getElementById("log-modal");
     const openLogBtn = document.getElementById("open-log-btn");
     const logClose = document.getElementById("log-close");
@@ -1139,6 +1266,7 @@
       renderAll();
     });
 
+    // JSON Backup Export & Import
     document.getElementById("export-btn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(movies, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1200,12 +1328,14 @@
     function renderAll() {
       const favGrid = document.getElementById("favorites-grid");
       const diaryGrid = document.getElementById("diary-grid");
+      const diaryCount = document.getElementById("diary-count");
       favGrid.innerHTML = "";
       diaryGrid.innerHTML = "";
 
       const favs = movies.filter((m) => m.favorite).slice(0, 4);
       favs.forEach((m) => favGrid.appendChild(buildCard(m)));
       movies.forEach((m) => diaryGrid.appendChild(buildCard(m)));
+      diaryCount.textContent = `${movies.length} ${movies.length === 1 ? "film" : "films"} logged · Click any poster to expand thoughts`;
     }
 
     renderAll();
