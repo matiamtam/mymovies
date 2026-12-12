@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Reel — Personal Film Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-deep: #120509;
+      --bg-velvet: #220710;
+      --surface-card: #1d0810;
+      --surface-elevated: #2c0c18;
+      --border-velvet: rgba(212, 163, 115, 0.22);
+      --border-glow: rgba(240, 194, 139, 0.55);
+      --text-primary: #f7efe8;
+      --text-muted: #c8b3b9;
+      --accent-gold: #e6b87d;
+      --accent-gold-soft: rgba(230, 184, 125, 0.14);
+      --accent-crimson: #6e1428;
+      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(128, 20, 44, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 85% 18%, rgba(92, 12, 32, 0.35) 0%, transparent 45%),
+        linear-gradient(180deg, #17050b 0%, #100307 100%);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle velvet weave texture overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(#ffffff 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 24px 84px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--border-velvet);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--border-velvet);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      max-width: 540px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Section Headings */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 163, 115, 0.14);
+    }
+
+    .section-header h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Four Favorites Row */
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* Diary Poster Grid */
+    .diary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 24px;
+    }
+
+    /* Movie Card */
+    .movie-card {
+      background: linear-gradient(165deg, var(--surface-elevated), var(--surface-card));
+      border: 1px solid var(--border-velvet);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+    }
+
+    .movie-card:hover,
+    .movie-card:focus-visible {
+      transform: translateY(-6px);
+      border-color: var(--border-glow);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(230, 184, 125, 0.2);
+      outline: none;
+    }
+
+    .poster-frame {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: #16040a;
+      overflow: hidden;
+    }
+
+    .poster-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .movie-card:hover .poster-frame img {
+      transform: scale(1.04);
+    }
+
+    .poster-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(150, 24, 52, 0.55), transparent 70%),
+        #1a050c;
+      border-bottom: 1px solid var(--border-velvet);
+    }
+
+    .poster-fallback .fallback-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .poster-fallback .fallback-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .card-body {
+      padding: 14px 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .movie-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .movie-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .rating-row {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .stars {
+      color: var(--accent-gold);
+      letter-spacing: 0.08em;
+    }
+
+    .open-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    /* Expandable Review Modal / Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 2, 5, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #2b0b17, #17050b);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-velvet);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--accent-gold-soft);
+      border-color: var(--border-glow);
+    }
+
+    .modal-poster {
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-velvet);
+      background: #140308;
+    }
+
+    .modal-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 18px;
+    }
+
+    .modal-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .modal-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .modal-rating {
+      color: var(--accent-gold);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .modal-review {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-velvet);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      line-height: 1.72;
+      white-space: pre-line;
+    }
+
+    @media (max-width: 820px) {
+      .favorites-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .modal-panel {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+
+      .modal-poster {
+        max-width: 180px;
+        margin: 0 auto;
+      }
+
+      .modal-details {
+        padding-right: 0;
+        text-align: center;
+      }
+
+      .modal-review {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="eyebrow">Private Cinema Archive</span>
+      <h1>Velvet Reel</h1>
+      <p class="subtitle">
+        Personal film logs, custom posters, and late-night thoughts—curated on my own terms.
+      </p>
+    </header>
+
+    <section aria-labelledby="favorites-heading">
+      <div class="section-header">
+        <h2 id="favorites-heading">Four Favorites</h2>
+        <span class="section-note">Click any poster to read notes</span>
+      </div>
+      <div id="favorites-grid" class="favorites-grid"></div>
+    </section>
+
+    <section aria-labelledby="diary-heading">
+      <div class="section-header">
+        <h2 id="diary-heading">Watch Diary</h2>
+        <span class="section-note">Select a film to expand review</span>
+      </div>
+      <div id="diary-grid" class="diary-grid"></div>
+    </section>
+  </div>
+
+  <!-- Expandable Review Popup -->
+  <div
+    id="review-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="modal-panel">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close review popup">
+        &times;
+      </button>
+      <div id="modal-poster" class="modal-poster"></div>
+      <div class="modal-details">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-sub" class="modal-sub"></p>
+        <p id="modal-rating" class="modal-rating"></p>
+        <div id="modal-review" class="modal-review"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Edit this list anytime to add more movies, swap posters, or update reviews.
+    // Set favorite: true for up to 4 films you want in the "Four Favorites" row.
+    const MOVIES = [
+      {
+        title: "Au revoir les enfants",
+        year: 1987,
+        director: "Louis Malle",
+        watchedDate: "Logged recently",
+        rating: 5,
+        ratingLabel: "5 / 5",
+        poster: "au-revoir-les-enfants.jpg",
+        favorite: true,
+        review:
+          "Quiet, aching, and unforgettable. Malle captures childhood friendship and innocence colliding with history without ever melodramatizing a single frame."
+      },
+      {
+        title: "Life Is Beautiful",
+        year: 1997,
+        director: "Roberto Benigni",
+        watchedDate: "Logged recently",
+        rating: 4.5,
+        ratingLabel: "4.5 / 5",
+        poster: "life-is-beautiful.jpg",
+        favorite: true,
+        review:
+          "Whimsical and devastating in equal measure. Guido's fierce devotion to protecting his son's imagination makes the emotional turn hit even harder."
+      },
+      {
+        title: "Add Your Next Favorite",
+        year: 2024,
+        director: "Director Name",
+        watchedDate: "Placeholder entry",
+        rating: 5,
+        ratingLabel: "5 / 5",
+        poster: "",
+        favorite: true,
+        review:
+          "Replace this placeholder with your own film notes whenever you're ready—or ask me to swap in a new movie for you."
+      },
+      {
+        title: "Fourth Favorite Slot",
+        year: 2023,
+        director: "Director Name",
+        watchedDate: "Placeholder entry",
+        rating: 4.5,
+        ratingLabel: "4.5 / 5",
+        poster: "",
+        favorite: true,
+        review:
+          "Your fourth spot in the top row. Upload a custom poster image to your repo and put its filename in the poster field."
+      }
+    ];
+
+    function formatStars(rating) {
+      const fullStars = Math.floor(rating);
+      const halfStar = rating % 1 >= 0.5 ? "½" : "";
+      return "★".repeat(fullStars) + halfStar + (rating === 0 ? "☆" : "");
+    }
+
+    function createPosterElement(movie) {
+      const frame = document.createElement("div");
+      frame.className = "poster-frame";
+
+      if (movie.poster) {
+        const img = document.createElement("img");
+        img.src = movie.poster;
+        img.alt = `${movie.title} (${movie.year}) poster`;
+        img.loading = "lazy";
+        img.addEventListener("error", () => {
+          img.replaceWith(createFallbackPoster(movie));
+        });
+        frame.appendChild(img);
+      } else {
+        frame.appendChild(createFallbackPoster(movie));
+      }
+
+      return frame;
+    }
+
+    function createFallbackPoster(movie) {
+      const fallback = document.createElement("div");
+      fallback.className = "poster-fallback";
+      fallback.innerHTML = `
+        <span class="fallback-title">${escapeHtml(movie.title)}</span>
+        <span class="fallback-meta">${escapeHtml(String(movie.year))}</span>
+      `;
+      return fallback;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    const modal = document.getElementById("review-modal");
+    const modalPoster = document.getElementById("modal-poster");
+    const modalTitle = document.getElementById("modal-title");
+    const modalSub = document.getElementById("modal-sub");
+    const modalRating = document.getElementById("modal-rating");
+    const modalReview = document.getElementById("modal-review");
+    const modalClose = document.getElementById("modal-close");
+
+    let lastFocusedCard = null;
+
+    function openModal(movie, triggerEl) {
+      lastFocusedCard = triggerEl;
+      modalTitle.textContent = movie.title;
+      modalSub.textContent = `${movie.year} · Dir. ${movie.director} · ${movie.watchedDate}`;
+      modalRating.textContent = `${formatStars(movie.rating)}  (${movie.ratingLabel})`;
+      modalReview.textContent = movie.review;
+
+      modalPoster.innerHTML = "";
+      if (movie.poster) {
+        const img = document.createElement("img");
+        img.src = movie.poster;
+        img.alt = `${movie.title} poster`;
+        img.addEventListener("error", () => {
+          modalPoster.innerHTML = "";
+          modalPoster.appendChild(createFallbackPoster(movie));
+        });
+        modalPoster.appendChild(img);
+      } else {
+        modalPoster.appendChild(createFallbackPoster(movie));
+      }
+
+      modal.classList.add("is-open");
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      if (lastFocusedCard) {
+        lastFocusedCard.focus();
+      }
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+
+    function buildCard(movie) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "movie-card";
+
+      button.appendChild(createPosterElement(movie));
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+      body.innerHTML = `
+        <div class="movie-title">${escapeHtml(movie.title)}</div>
+        <div class="movie-meta">${escapeHtml(String(movie.year))} · ${escapeHtml(movie.director)}</div>
+        <div class="rating-row">
+          <span class="stars" aria-label="Rating ${escapeHtml(movie.ratingLabel)}">${formatStars(movie.rating)}</span>
+          <span class="open-hint">Read review</span>
+        </div>
+      `;
+
+      button.addEventListener("click", () => openModal(movie, button));
+      button.appendChild(body);
+      return button;
+    }
+
+    const favoritesGrid = document.getElementById("favorites-grid");
+    const diaryGrid = document.getElementById("diary-grid");
+
+    const favorites = MOVIES.filter((m) => m.favorite).slice(0, 4);
+    favorites.forEach((movie) => favoritesGrid.appendChild(buildCard(movie)));
+    MOVIES.forEach((movie) => diaryGrid.appendChild(buildCard(movie)));
+  </script>
+</body>
+</html>
