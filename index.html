@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Velvet Cinema — Personal Film Diary (MVC-v7.1)</title>
+  <title>MyVelvetCinema</title>
   <link rel="icon" type="image/jpeg" href="velvetcake.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +33,6 @@
       --topbar-bg: rgba(18, 5, 9, 0.86);
       --custom-bg-image: none;
     }
-
     body[data-theme="blue"] {
       --bg-base: #071122;
       --bg-grad-1: rgba(24, 62, 118, 0.46);
@@ -53,7 +52,6 @@
       --shadow-card: 0 14px 34px rgba(2, 7, 16, 0.65);
       --topbar-bg: rgba(7, 17, 34, 0.88);
     }
-
     body[data-theme="black"] {
       --bg-base: #16171a;
       --bg-grad-1: rgba(68, 70, 78, 0.36);
@@ -73,7 +71,6 @@
       --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.5);
       --topbar-bg: rgba(22, 23, 26, 0.9);
     }
-
     body[data-theme="white"] {
       --bg-base: #fbfaf7;
       --bg-grad-1: transparent;
@@ -93,7 +90,6 @@
       --shadow-card: 0 10px 26px rgba(35, 28, 26, 0.08);
       --topbar-bg: rgba(251, 250, 247, 0.92);
     }
-
     body[data-theme="pink"] {
       --bg-base: #2a131d;
       --bg-grad-1: rgba(255, 168, 204, 0.36);
@@ -113,13 +109,11 @@
       --shadow-card: 0 14px 34px rgba(24, 7, 14, 0.5);
       --topbar-bg: rgba(42, 19, 29, 0.9);
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     body {
       min-height: 100vh;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -133,7 +127,6 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-
     body.has-custom-bg {
       background-image:
         linear-gradient(180deg, rgba(14, 4, 8, 0.42), rgba(14, 4, 8, 0.56)),
@@ -143,7 +136,6 @@
       background-repeat: no-repeat;
       background-attachment: fixed;
     }
-
     .hover-edge-zone {
       position: fixed;
       top: 0;
@@ -152,37 +144,34 @@
       width: 14px;
       z-index: 140;
     }
-
     @media (hover: none) {
       .hover-edge-zone {
         display: none;
       }
     }
 
-    /* Top Bar */
+    /* Top Bar — 3-column grid so center search is truly centered */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 80;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr minmax(200px, 320px) 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      padding: 11px 22px;
+      padding: 10px 22px;
       background: var(--topbar-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-velvet);
-      flex-wrap: wrap;
     }
-
     .top-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex-wrap: wrap;
     }
-
     .icon-btn {
       width: 38px;
       height: 38px;
@@ -196,20 +185,25 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-
     .icon-btn:hover {
       border-color: var(--border-glow);
     }
-
-    .topbar-avatar {
+    .topbar-avatar-btn {
       width: 38px;
       height: 38px;
       border-radius: 50%;
       padding: 2px;
+      border: none;
       background: linear-gradient(135deg, var(--accent-gold), rgba(140, 24, 50, 0.85));
       flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
+    .topbar-avatar-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 2px var(--border-glow);
+    }
     .topbar-avatar-inner {
       width: 100%;
       height: 100%;
@@ -220,52 +214,100 @@
       align-items: center;
       justify-content: center;
     }
-
     .topbar-avatar-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
     .version-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.1em;
       color: var(--text-muted);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--border-velvet);
       background: rgba(255, 255, 255, 0.03);
       white-space: nowrap;
     }
-
-    .top-center-search {
-      flex: 1 1 220px;
-      max-width: 310px;
+    .top-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-
+    .nav-cat-btn {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-velvet);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .nav-cat-btn:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-1px);
+    }
+    .nav-cat-btn.is-active {
+      border-color: var(--border-glow);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+    }
+    .nav-cat-icon {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .top-center-search {
+      width: 100%;
+      justify-self: center;
+    }
     .top-search-input {
       width: 100%;
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: 1px solid var(--border-velvet);
       background: var(--surface-input);
       color: var(--text-primary);
       font: inherit;
       font-size: 0.82rem;
+      text-align: center;
     }
-
     .top-search-input:focus {
       outline: none;
       border-color: var(--border-glow);
+      text-align: left;
     }
-
     .top-right {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
       justify-content: flex-end;
+    }
+    @media (max-width: 1040px) {
+      .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      .top-center-search {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
     }
 
     .btn {
@@ -285,35 +327,29 @@
       gap: 6px;
       white-space: nowrap;
     }
-
     .btn:hover {
       border-color: var(--border-glow);
       transform: translateY(-1px);
     }
-
     .btn.is-active {
       border-color: var(--border-glow);
       background: var(--accent-gold-soft);
       color: var(--accent-gold);
     }
-
     .btn-primary {
       background: linear-gradient(135deg, #d9a76a, #b87c3e);
       color: #18050b;
       border-color: transparent;
     }
-
     .btn-danger {
       background: rgba(130, 20, 44, 0.35);
       border-color: rgba(235, 110, 135, 0.35);
       color: #ffd7df;
     }
-
     body[data-theme="white"] .btn-danger {
       background: rgba(185, 35, 65, 0.12);
       color: #9e1b34;
     }
-
     .toggle-btn {
       font: inherit;
       font-size: 0.78rem;
@@ -329,7 +365,7 @@
       gap: 6px;
     }
 
-    /* Sidebar */
+    /* Organized Sidebar */
     .sidebar-backdrop {
       position: fixed;
       inset: 0;
@@ -340,12 +376,10 @@
       visibility: hidden;
       transition: opacity 0.25s ease, visibility 0.25s ease;
     }
-
     .sidebar-backdrop.is-open {
       opacity: 1;
       visibility: visible;
     }
-
     .sidebar-drawer {
       position: fixed;
       top: 0;
@@ -360,16 +394,14 @@
       padding: 20px 16px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 14px;
       overflow-y: auto;
       transform: translateX(-102%);
       transition: transform 0.26s ease;
     }
-
     .sidebar-drawer.is-open {
       transform: translateX(0);
     }
-
     .sidebar-header {
       display: flex;
       align-items: center;
@@ -377,14 +409,30 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-velvet);
     }
-
     .sidebar-title {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.45rem;
       font-weight: 600;
       color: var(--accent-gold);
     }
-
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-velvet);
+    }
+    .sidebar-section:last-of-type {
+      border-bottom: none;
+    }
+    .sidebar-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      padding: 0 4px 2px;
+    }
     .sidebar-item {
       width: 100%;
       justify-content: flex-start;
@@ -393,7 +441,6 @@
       font-size: 0.84rem;
       text-align: left;
     }
-
     .theme-swatches {
       display: none;
       align-items: center;
@@ -404,11 +451,9 @@
       background: var(--surface-input);
       border: 1px solid var(--border-velvet);
     }
-
     .theme-swatches.is-open {
       display: flex;
     }
-
     .swatch-circle {
       width: 26px;
       height: 26px;
@@ -416,18 +461,15 @@
       border: 2px solid rgba(255, 255, 255, 0.35);
       cursor: pointer;
     }
-
     .swatch-circle.is-selected {
       border-color: var(--accent-gold);
       box-shadow: 0 0 0 2px var(--surface-card), 0 0 0 4px var(--accent-gold);
     }
-
     .swatch-red { background: #6e1428; }
     .swatch-blue { background: #14366b; }
     .swatch-black { background: #26282e; }
     .swatch-white { background: #fbfaf7; border-color: rgba(0, 0, 0, 0.25); }
     .swatch-pink { background: #f59ec4; }
-
     .bg-panel {
       display: none;
       flex-direction: column;
@@ -437,17 +479,14 @@
       background: var(--surface-input);
       border: 1px solid var(--border-velvet);
     }
-
     .bg-panel.is-open {
       display: flex;
     }
-
     .bg-slots-list {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-
     .bg-slot-row {
       display: flex;
       align-items: center;
@@ -459,11 +498,9 @@
       border: 1px solid transparent;
       font-size: 0.78rem;
     }
-
     .bg-slot-row.is-active {
       border-color: var(--border-glow);
     }
-
     .bg-slot-select {
       flex: 1;
       border: none;
@@ -477,7 +514,6 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-
     .bg-slot-del {
       border: none;
       background: rgba(220, 60, 90, 0.25);
@@ -487,7 +523,6 @@
       font-size: 0.74rem;
       cursor: pointer;
     }
-
     .sidebar-footer {
       margin-top: auto;
       padding-top: 10px;
@@ -504,18 +539,15 @@
       margin: 0 auto;
       padding: 32px 24px 84px;
     }
-
     .site-hero-header.is-hidden {
       display: none;
     }
-
     header.site-hero-header {
       text-align: center;
       padding-bottom: 30px;
       margin-bottom: 32px;
       border-bottom: 1px solid var(--border-velvet);
     }
-
     .eyebrow {
       display: inline-block;
       font-size: 0.72rem;
@@ -529,7 +561,6 @@
       border-radius: 999px;
       margin-bottom: 12px;
     }
-
     h1 {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: clamp(2.4rem, 5vw, 3.6rem);
@@ -537,7 +568,6 @@
       line-height: 1.1;
       margin-bottom: 12px;
     }
-
     .quote-subtitle {
       max-width: 700px;
       margin: 0 auto;
@@ -547,7 +577,6 @@
       font-size: clamp(1.06rem, 2.1vw, 1.24rem);
       line-height: 1.55;
     }
-
     .quote-author {
       display: block;
       margin-top: 6px;
@@ -557,7 +586,6 @@
       letter-spacing: 0.08em;
       color: var(--accent-gold);
     }
-
     .status-banner {
       display: none;
       margin-bottom: 20px;
@@ -569,19 +597,15 @@
       font-size: 0.82rem;
       text-align: center;
     }
-
     .status-banner.is-visible {
       display: block;
     }
-
     .view-panel.is-hidden {
       display: none;
     }
-
     section {
       margin-bottom: 44px;
     }
-
     .section-header {
       display: flex;
       align-items: center;
@@ -592,13 +616,11 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-velvet);
     }
-
     #favorites-section .section-header,
     #fav-shows-section .section-header {
       border-bottom: none;
       padding-bottom: 0;
     }
-
     .section-heading {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.75rem;
@@ -606,14 +628,12 @@
       letter-spacing: 0.03em;
       line-height: 1.2;
     }
-
     .section-controls {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
-
     .watched-search-input {
       width: 200px;
       padding: 6px 13px;
@@ -624,7 +644,6 @@
       font: inherit;
       font-size: 0.8rem;
     }
-
     .sort-select {
       padding: 6px 12px;
       border-radius: 999px;
@@ -635,29 +654,24 @@
       font-size: 0.8rem;
       cursor: pointer;
     }
-
     .collapsible-content.is-collapsed {
       display: none;
     }
-
     .empty-note {
       font-size: 0.86rem;
       color: var(--text-muted);
       padding: 10px 0;
     }
-
     .favorites-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 18px;
     }
-
     .poster-wall-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 22px;
     }
-
     .movie-card {
       background: var(--surface-card);
       border: 1px solid var(--border-velvet);
@@ -672,14 +686,12 @@
       color: inherit;
       font: inherit;
     }
-
     .movie-card:hover,
     .movie-card:focus-visible {
       transform: translateY(-5px);
       border-color: var(--border-glow);
       outline: none;
     }
-
     .poster-frame {
       position: relative;
       aspect-ratio: 2 / 3;
@@ -687,14 +699,12 @@
       background: var(--surface-input);
       overflow: hidden;
     }
-
     .poster-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
     .poster-fallback {
       width: 100%;
       height: 100%;
@@ -706,7 +716,6 @@
       text-align: center;
       background: var(--surface-elevated);
     }
-
     .fallback-title {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.2rem;
@@ -714,14 +723,12 @@
       line-height: 1.2;
       margin-bottom: 6px;
     }
-
     .fallback-meta {
       font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-gold);
     }
-
     .card-body {
       padding: 12px 14px 14px;
       display: flex;
@@ -729,21 +736,18 @@
       gap: 5px;
       flex: 1;
     }
-
     .title-line {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 6px;
     }
-
     .movie-title {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.18rem;
       font-weight: 600;
       line-height: 1.2;
     }
-
     .media-badge {
       font-size: 0.65rem;
       font-weight: 700;
@@ -753,24 +757,20 @@
       border-radius: 999px;
       flex-shrink: 0;
     }
-
     .media-badge.is-movie {
       background: rgba(230, 184, 125, 0.2);
       color: #f3c688;
       border: 1px solid rgba(230, 184, 125, 0.45);
     }
-
     .media-badge.is-show {
       background: rgba(96, 188, 255, 0.2);
       color: #8fd2ff;
       border: 1px solid rgba(96, 188, 255, 0.45);
     }
-
     .movie-meta {
       font-size: 0.75rem;
       color: var(--text-muted);
     }
-
     .rating-row {
       margin-top: auto;
       padding-top: 6px;
@@ -779,11 +779,9 @@
       justify-content: space-between;
       font-size: 0.84rem;
     }
-
     .stars {
       color: var(--accent-gold);
     }
-
     .pink-heart {
       color: var(--accent-pink);
     }
@@ -794,7 +792,6 @@
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 20px;
     }
-
     .list-box {
       background: var(--surface-card);
       border: 1px solid var(--border-velvet);
@@ -802,13 +799,11 @@
       padding: 18px;
       box-shadow: var(--shadow-card);
     }
-
     .list-box-title {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.5rem;
       color: var(--accent-gold);
     }
-
     .list-items {
       list-style: none;
       display: flex;
@@ -817,7 +812,6 @@
       margin-top: 12px;
       font-size: 0.86rem;
     }
-
     .list-item-row {
       display: flex;
       align-items: center;
@@ -827,14 +821,12 @@
       border-radius: 8px;
       background: var(--surface-input);
     }
-
     .list-item-actions {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
-
     .mini-btn {
       font: inherit;
       font-size: 0.72rem;
@@ -846,7 +838,6 @@
       color: var(--text-primary);
       cursor: pointer;
     }
-
     .mini-btn:hover {
       border-color: var(--border-glow);
     }
@@ -860,14 +851,12 @@
       margin-bottom: 22px;
       flex-wrap: wrap;
     }
-
     .calendar-year-buttons {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .calendar-month-block {
       background: var(--surface-card-65);
       backdrop-filter: blur(6px);
@@ -878,7 +867,6 @@
       margin-bottom: 20px;
       box-shadow: var(--shadow-card);
     }
-
     .calendar-month-title {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.65rem;
@@ -886,13 +874,11 @@
       color: var(--accent-gold);
       margin-bottom: 10px;
     }
-
     .calendar-empty-month {
       font-size: 0.86rem;
       color: var(--text-muted);
       font-style: italic;
     }
-
     .calendar-weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -904,13 +890,11 @@
       text-transform: uppercase;
       color: var(--text-muted);
     }
-
     .calendar-days {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 8px;
     }
-
     .cal-day {
       min-height: 88px;
       background: var(--surface-input-65);
@@ -921,18 +905,15 @@
       flex-direction: column;
       gap: 5px;
     }
-
     .cal-day.is-empty {
       background: transparent;
       border-color: transparent;
     }
-
     .cal-day-num {
       font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-muted);
     }
-
     .cal-movie-chip {
       border: 1px solid var(--border-velvet);
       background: var(--accent-gold-soft);
@@ -957,11 +938,9 @@
       padding: 20px;
       z-index: 220;
     }
-
     .modal-backdrop.is-open {
       display: flex;
     }
-
     .modal-panel {
       position: relative;
       width: 100%;
@@ -974,28 +953,136 @@
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
       padding: 28px;
     }
-
-    /* Extra-large movie/entry view popup */
     .view-popup-panel {
       max-width: 900px;
       padding: 34px;
     }
-
     .form-panel {
       max-width: 700px;
       padding: 34px;
     }
 
-    .guide-panel {
-      max-width: 680px;
+    /* Detailed User Guide with Persistent Left Sidebar */
+    .guide-split-panel {
+      max-width: 880px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      overflow: hidden;
+      height: 78vh;
+      max-height: 680px;
     }
-
-    .guide-list {
-      margin: 10px 0 16px 20px;
+    .guide-nav-sidebar {
+      background: var(--surface-input);
+      border-right: 1px solid var(--border-velvet);
+      padding: 22px 14px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
+      overflow-y: auto;
+    }
+    .guide-nav-heading {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      padding: 0 8px 10px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border-velvet);
+    }
+    .guide-tab-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .guide-tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--surface-elevated);
+    }
+    .guide-tab-btn.is-active {
+      background: var(--accent-gold-soft);
+      border-color: var(--border-glow);
+      color: var(--accent-gold);
+    }
+    .guide-content-pane {
+      padding: 28px 32px;
+      overflow-y: auto;
+      position: relative;
+    }
+    .guide-section-block {
+      display: none;
+    }
+    .guide-section-block.is-active {
+      display: block;
+    }
+    .guide-section-block h4 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+    .guide-section-block p {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+    .guide-list {
+      margin: 8px 0 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
       font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* Import Window History Box */
+    .import-history-box {
+      margin: 14px 0 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-input);
+      border: 1px solid var(--border-velvet);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .import-history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border-velvet);
+      font-size: 0.82rem;
+    }
+    .import-history-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Add-to-List Picker Options */
+    .list-picker-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .list-picker-btn {
+      width: 100%;
+      justify-content: space-between;
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: left;
     }
 
     .view-banner-img {
@@ -1007,18 +1094,15 @@
       margin-bottom: 20px;
       display: block;
     }
-
     .entry-banner-preview-wrap {
       margin-top: 6px;
       display: none;
       flex-direction: column;
       gap: 6px;
     }
-
     .entry-banner-preview-wrap.is-visible {
       display: flex;
     }
-
     .entry-banner-preview {
       width: 100%;
       max-height: 130px;
@@ -1026,18 +1110,15 @@
       border-radius: 10px;
       border: 1px solid var(--border-velvet);
     }
-
     .review-panel {
       display: grid;
       grid-template-columns: 260px 1fr;
       gap: 28px;
     }
-
     .confirm-panel {
       max-width: 440px;
       text-align: center;
     }
-
     .modal-close {
       position: absolute;
       top: 16px;
@@ -1050,8 +1131,8 @@
       color: var(--text-primary);
       font-size: 1.2rem;
       cursor: pointer;
+      z-index: 5;
     }
-
     .modal-poster {
       aspect-ratio: 2 / 3;
       border-radius: 10px;
@@ -1059,33 +1140,28 @@
       border: 1px solid var(--border-velvet);
       background: var(--surface-input);
     }
-
     .modal-poster img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
     .modal-details {
       display: flex;
       flex-direction: column;
       gap: 10px;
       padding-right: 18px;
     }
-
     .modal-title {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 2.15rem;
       font-weight: 600;
       line-height: 1.15;
     }
-
     .modal-sub {
       font-size: 0.86rem;
       color: var(--text-muted);
     }
-
     .modal-rating-line {
       display: flex;
       align-items: center;
@@ -1094,7 +1170,6 @@
       font-size: 1rem;
       font-weight: 600;
     }
-
     .modal-review {
       margin-top: 8px;
       padding-top: 14px;
@@ -1103,27 +1178,23 @@
       line-height: 1.72;
       white-space: pre-line;
     }
-
     .modal-actions {
       margin-top: 16px;
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
-
     .form-title {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.9rem;
       margin-bottom: 6px;
       padding-right: 36px;
     }
-
     .form-hint {
       font-size: 0.82rem;
       color: var(--text-muted);
       margin-bottom: 14px;
     }
-
     .trakt-search-box {
       margin-bottom: 16px;
       padding: 12px;
@@ -1131,7 +1202,6 @@
       background: var(--surface-elevated);
       border: 1px solid var(--border-velvet);
     }
-
     .trakt-search-label {
       display: flex;
       align-items: center;
@@ -1141,13 +1211,11 @@
       color: var(--accent-gold);
       margin-bottom: 6px;
     }
-
     .trakt-status {
       font-size: 0.72rem;
       font-weight: 400;
       color: var(--text-muted);
     }
-
     .trakt-results {
       margin-top: 8px;
       display: none;
@@ -1156,11 +1224,9 @@
       max-height: 210px;
       overflow-y: auto;
     }
-
     .trakt-results.is-open {
       display: flex;
     }
-
     .trakt-result-btn {
       width: 100%;
       border: 1px solid var(--border-velvet);
@@ -1176,7 +1242,6 @@
       font-size: 0.84rem;
       cursor: pointer;
     }
-
     .trakt-thumb {
       width: 30px;
       height: 45px;
@@ -1184,34 +1249,28 @@
       object-fit: cover;
       flex-shrink: 0;
     }
-
     .trakt-result-meta {
       font-size: 0.74rem;
       color: var(--text-muted);
     }
-
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
-
     .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-
     .field.full {
       grid-column: 1 / -1;
     }
-
     label {
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--accent-gold);
     }
-
     input[type="text"],
     input[type="number"],
     input[type="date"],
@@ -1227,12 +1286,10 @@
       font: inherit;
       font-size: 0.9rem;
     }
-
     textarea {
       min-height: 105px;
       resize: vertical;
     }
-
     .icon-toggles-row {
       display: flex;
       align-items: center;
@@ -1240,7 +1297,6 @@
       flex-wrap: wrap;
       padding-top: 4px;
     }
-
     .toggle-icon-btn {
       display: inline-flex;
       align-items: center;
@@ -1255,29 +1311,24 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .toggle-icon-btn.is-liked {
       border-color: rgba(255, 111, 165, 0.7);
       background: rgba(255, 111, 165, 0.16);
       color: #ff77aa;
     }
-
     .toggle-icon-btn.is-liked svg {
       fill: #ff6fa5;
       stroke: #ff6fa5;
     }
-
     .toggle-icon-btn.is-favorite {
       border-color: rgba(255, 206, 59, 0.75);
       background: rgba(255, 206, 59, 0.16);
       color: #ffd43b;
     }
-
     .toggle-icon-btn.is-favorite svg {
       fill: #ffd43b;
       stroke: #ffd43b;
     }
-
     .form-submit-row {
       margin-top: 20px;
       display: flex;
@@ -1285,13 +1336,11 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-
     @media (max-width: 960px) {
       .favorites-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
-
     @media (max-width: 640px) {
       .favorites-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1302,12 +1351,16 @@
       .form-grid {
         grid-template-columns: 1fr;
       }
+      .guide-split-panel {
+        grid-template-columns: 150px 1fr;
+      }
     }
   </style>
 </head>
 <body data-theme="red">
   <div id="hover-edge-zone" class="hover-edge-zone" aria-hidden="true"></div>
 
+  <!-- Top Bar: Left = Menu + Avatar + Version + Category Tabs | Center = Search | Right = + Log Entry -->
   <nav class="top-bar" aria-label="Primary actions">
     <div class="top-left">
       <button id="sidebar-open-btn" class="icon-btn" type="button" aria-label="Open menu" title="Menu">
@@ -1318,11 +1371,37 @@
         </svg>
       </button>
 
-      <div class="topbar-avatar" aria-label="User avatar">
+      <button
+        id="topbar-avatar-btn"
+        class="topbar-avatar-btn"
+        type="button"
+        title="Click to change avatar icon"
+        aria-label="Change avatar icon"
+      >
         <div id="topbar-avatar-inner" class="topbar-avatar-inner"></div>
-      </div>
+      </button>
+      <input id="avatar-upload-input" type="file" accept="image/*" hidden />
 
-      <span class="version-tag">MVC-v7.1</span>
+      <span class="version-tag">MVC-v7.2</span>
+
+      <div class="top-nav-group">
+        <button id="home-nav-btn" class="nav-cat-btn is-active" type="button" data-view="home">
+          <img class="nav-cat-icon" src="icon-movies.png" alt="" data-fallback="film" />
+          <span>Movies</span>
+        </button>
+        <button id="shows-nav-btn" class="nav-cat-btn" type="button" data-view="shows">
+          <img class="nav-cat-icon" src="icon-shows.png" alt="" data-fallback="tv" />
+          <span>Shows</span>
+        </button>
+        <button id="lists-nav-btn" class="nav-cat-btn" type="button" data-view="lists">
+          <img class="nav-cat-icon" src="icon-lists.png" alt="" data-fallback="list" />
+          <span>Lists</span>
+        </button>
+        <button id="calendar-nav-btn" class="nav-cat-btn" type="button" data-view="calendar">
+          <img class="nav-cat-icon" src="icon-calendar.png" alt="" data-fallback="cal" />
+          <span>Calendar</span>
+        </button>
+      </div>
     </div>
 
     <div class="top-center-search">
@@ -1337,15 +1416,11 @@
     </div>
 
     <div class="top-right">
-      <button id="home-nav-btn" class="btn is-active" type="button" data-view="home">Movies</button>
-      <button id="shows-nav-btn" class="btn" type="button" data-view="shows">Shows</button>
-      <button id="lists-nav-btn" class="btn" type="button" data-view="lists">Lists</button>
-      <button id="calendar-nav-btn" class="btn" type="button" data-view="calendar">Calendar</button>
       <button id="open-log-btn" class="btn btn-primary" type="button">+ Log Entry</button>
     </div>
   </nav>
 
-  <!-- Sidebar -->
+  <!-- Organized Sidebar -->
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <aside id="sidebar-drawer" class="sidebar-drawer" aria-label="Archive tools">
     <div class="sidebar-header">
@@ -1353,51 +1428,53 @@
       <button id="sidebar-close-btn" class="icon-btn" type="button" aria-label="Close menu">&times;</button>
     </div>
 
-    <button id="open-guide-btn" class="btn sidebar-item" type="button">User Guide</button>
-
-    <label for="avatar-upload-input" class="btn sidebar-item" style="margin:0;">Upload Avatar Icon</label>
-    <input id="avatar-upload-input" type="file" accept="image/*" hidden />
-
-    <button id="change-theme-toggle" class="btn sidebar-item" type="button" aria-expanded="false">
-      Change Theme
-    </button>
-    <div id="theme-swatches" class="theme-swatches">
-      <button class="swatch-circle swatch-red" type="button" data-theme-choice="red" aria-label="Red theme"></button>
-      <button class="swatch-circle swatch-blue" type="button" data-theme-choice="blue" aria-label="Blue theme"></button>
-      <button class="swatch-circle swatch-black" type="button" data-theme-choice="black" aria-label="Black theme"></button>
-      <button class="swatch-circle swatch-white" type="button" data-theme-choice="white" aria-label="White theme"></button>
-      <button class="swatch-circle swatch-pink" type="button" data-theme-choice="pink" aria-label="Pink theme"></button>
+    <div class="sidebar-section">
+      <span class="sidebar-section-label">Guide</span>
+      <button id="open-guide-btn" class="btn sidebar-item" type="button">User Guide</button>
     </div>
 
-    <button id="change-bg-toggle" class="btn sidebar-item" type="button" aria-expanded="false">
-      Change Background
-    </button>
-    <div id="bg-panel" class="bg-panel">
-      <label for="bg-upload-input" class="btn" style="font-size:0.78rem; padding:7px 10px; margin:0;">
-        Upload Background Image (Max 3)
-      </label>
-      <input id="bg-upload-input" type="file" accept="image/*" hidden />
-      <div id="bg-slots-list" class="bg-slots-list"></div>
-      <button id="use-color-theme-btn" class="btn" type="button" style="font-size:0.78rem; padding:7px 10px;">
-        Use Color Theme
+    <div class="sidebar-section">
+      <span class="sidebar-section-label">Appearance</span>
+      <button id="change-theme-toggle" class="btn sidebar-item" type="button" aria-expanded="false">
+        Change Theme
       </button>
+      <div id="theme-swatches" class="theme-swatches">
+        <button class="swatch-circle swatch-red" type="button" data-theme-choice="red" aria-label="Red theme"></button>
+        <button class="swatch-circle swatch-blue" type="button" data-theme-choice="blue" aria-label="Blue theme"></button>
+        <button class="swatch-circle swatch-black" type="button" data-theme-choice="black" aria-label="Black theme"></button>
+        <button class="swatch-circle swatch-white" type="button" data-theme-choice="white" aria-label="White theme"></button>
+        <button class="swatch-circle swatch-pink" type="button" data-theme-choice="pink" aria-label="Pink theme"></button>
+      </div>
+
+      <button id="change-bg-toggle" class="btn sidebar-item" type="button" aria-expanded="false">
+        Change Background
+      </button>
+      <div id="bg-panel" class="bg-panel">
+        <label for="bg-upload-input" class="btn" style="font-size:0.78rem; padding:7px 10px; margin:0;">
+          Upload Background Image (Max 3)
+        </label>
+        <input id="bg-upload-input" type="file" accept="image/*" hidden />
+        <div id="bg-slots-list" class="bg-slots-list"></div>
+        <button id="use-color-theme-btn" class="btn" type="button" style="font-size:0.78rem; padding:7px 10px;">
+          Use Color Theme
+        </button>
+      </div>
     </div>
 
-    <button id="load-missing-posters-btn" class="btn sidebar-item" type="button">Load Missing Posters</button>
-
-    <label for="letterboxd-csv-file" class="btn sidebar-item" style="margin:0;">Import Letterboxd CSV</label>
-    <input id="letterboxd-csv-file" type="file" accept=".csv,text/csv" hidden />
-
-    <button id="export-btn" class="btn sidebar-item" type="button">Export Backup</button>
-
-    <label for="import-file" class="btn sidebar-item" style="margin:0;">Import Backup</label>
-    <input id="import-file" type="file" accept="application/json" hidden />
-
-    <button id="restore-defaults-btn" class="btn sidebar-item" type="button">Restore Default Films</button>
-    <button id="delete-all-films-btn" class="btn btn-danger sidebar-item" type="button">Delete All Films</button>
+    <div class="sidebar-section">
+      <span class="sidebar-section-label">Data & Imports</span>
+      <button id="load-missing-posters-btn" class="btn sidebar-item" type="button">Load Missing Posters</button>
+      <button id="open-csv-import-btn" class="btn sidebar-item" type="button">Import Letterboxd CSV</button>
+      <input id="letterboxd-csv-file" type="file" accept=".csv,text/csv" hidden />
+      <button id="export-btn" class="btn sidebar-item" type="button">Export Backup (JSON)</button>
+      <button id="open-json-import-btn" class="btn sidebar-item" type="button">Import Backup (JSON)</button>
+      <input id="import-file" type="file" accept="application/json" hidden />
+      <button id="restore-defaults-btn" class="btn sidebar-item" type="button">Restore Default Films</button>
+      <button id="delete-all-films-btn" class="btn btn-danger sidebar-item" type="button">Delete All Films</button>
+    </div>
 
     <div class="sidebar-footer">
-      Build <strong>MVC-v7.1</strong> · Persistent Storage + Trakt Metadata.
+      Build <strong>MVC-v7.2</strong> · Persistent Storage + Trakt Metadata.
     </div>
   </aside>
 
@@ -1410,10 +1487,9 @@
         <span class="quote-author">― Dead Poets Society</span>
       </p>
     </header>
-
     <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
 
-    <!-- Top-Bar Search Matches View (Minimal cards like Watched Films, hidden hero header) -->
+    <!-- Top-Bar Search Matches View -->
     <section id="browse-view" class="view-panel is-hidden" aria-label="Search matches">
       <div class="section-header">
         <h2 id="browse-heading" class="section-heading">SHOWING MATCHES FOR ""</h2>
@@ -1458,9 +1534,9 @@
               aria-label="Search films"
               autocomplete="off"
             />
-            <button id="toggle-watched-btn" class="toggle-btn" type="button" aria-expanded="false">
-              <span id="toggle-watched-arrow">▸</span>
-              <span id="toggle-watched-label">Open</span>
+            <button id="toggle-watched-btn" class="toggle-btn" type="button" aria-expanded="true">
+              <span id="toggle-watched-arrow">▾</span>
+              <span id="toggle-watched-label">Hide</span>
             </button>
             <select id="sort-watched-select" class="sort-select" aria-label="Sort watched films">
               <option value="watchDate">Sort: Watch Date</option>
@@ -1469,13 +1545,13 @@
             </select>
           </div>
         </div>
-        <div id="watched-collapsible" class="collapsible-content is-collapsed">
+        <div id="watched-collapsible" class="collapsible-content">
           <div id="watched-grid" class="poster-wall-grid"></div>
         </div>
       </section>
     </main>
 
-    <!-- 2. Shows View (Favorite Shows & Watched Shows open by default, with search & sort) -->
+    <!-- 2. Shows View -->
     <section id="shows-view" class="view-panel is-hidden" aria-label="Shows archive">
       <section id="fav-shows-section">
         <div class="section-header">
@@ -1483,7 +1559,6 @@
         </div>
         <div id="fav-shows-grid" class="favorites-grid"></div>
       </section>
-
       <section id="watched-shows-section">
         <div class="section-header">
           <h2 class="section-heading">WATCHED SHOWS</h2>
@@ -1516,7 +1591,7 @@
       <div id="lists-grid" class="lists-grid"></div>
     </section>
 
-    <!-- 4. Monthly Calendar View (65% opacity) -->
+    <!-- 4. Monthly Calendar View -->
     <section id="calendar-view" class="view-panel is-hidden" aria-label="Monthly watch calendar">
       <div class="calendar-top-bar">
         <span id="calendar-bar-label" class="section-note">2026 Watch Calendar</span>
@@ -1551,7 +1626,7 @@
     </div>
   </div>
 
-  <!-- Browse Item Detail Modal (Description, Director, Log, Add to Watchlist, Add to Lists) -->
+  <!-- Browse Item Detail Modal -->
   <div id="browse-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bd-title">
     <div class="modal-panel view-popup-panel">
       <button id="bd-close" class="modal-close" type="button" aria-label="Close details">&times;</button>
@@ -1576,6 +1651,34 @@
     </div>
   </div>
 
+  <!-- Add to List Picker Modal (Fixes Bug #3) -->
+  <div id="add-to-list-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="atl-title">
+    <div class="modal-panel" style="max-width:460px;">
+      <button id="atl-close" class="modal-close" type="button" aria-label="Close list picker">&times;</button>
+      <h3 id="atl-title" class="form-title">Add to List</h3>
+      <p id="atl-subtitle" class="form-hint"></p>
+      <div id="atl-list-options" class="list-picker-options"></div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <input id="atl-new-list-input" type="text" placeholder="Or create a new list..." />
+        <button id="atl-create-add-btn" class="btn btn-primary" type="button">Create & Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import History & File Selector Modal (Feature #6) -->
+  <div id="import-history-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ih-title">
+    <div class="modal-panel" style="max-width:540px;">
+      <button id="ih-close" class="modal-close" type="button" aria-label="Close import window">&times;</button>
+      <h3 id="ih-title" class="form-title">Import Files</h3>
+      <p id="ih-hint" class="form-hint">Previously imported files are listed below so you can avoid duplicates.</p>
+      <div id="import-history-list" class="import-history-box"></div>
+      <div class="form-submit-row">
+        <button id="ih-cancel-btn" class="btn" type="button">Close</button>
+        <button id="ih-choose-file-btn" class="btn btn-primary" type="button">Choose File to Import</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Confirm Modal -->
   <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="modal-panel confirm-panel">
@@ -1588,18 +1691,67 @@
     </div>
   </div>
 
-  <!-- User Guide Modal -->
+  <!-- Detailed User Guide Modal with Persistent Open Left Sidebar (Feature #5) -->
   <div id="guide-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guide-title">
-    <div class="modal-panel guide-panel">
-      <button id="guide-close" class="modal-close" type="button" aria-label="Close guide">&times;</button>
-      <h3 id="guide-title" class="form-title">User Guide</h3>
-      <ul class="guide-list">
-        <li><strong>Movies & Shows:</strong> Switch between <strong>Movies</strong> and <strong>Shows</strong> in the top bar. Shows displays Favorite Shows and Watched Shows (open by default) with search and sorting.</li>
-        <li><strong>Browse Search:</strong> Search movies and shows from the top bar. Results show title, year, and color-coded type badges; click any card to view details or click <strong>Log</strong>, <strong>Add to Watchlist</strong>, or <strong>Add to Lists</strong>.</li>
-        <li><strong>Lists & Watchlist:</strong> Create lists in <strong>Lists</strong> or import a Letterboxd list/watchlist CSV. <code>watchlist.csv</code> goes straight into your <strong>Watchlist</strong> list.</li>
-        <li><strong>Posters & Banners:</strong> Add/change/remove posters and banners in Log/Edit, or click <strong>Load Missing Posters</strong> in the sidebar to fetch posters for entries that lack one.</li>
-        <li><strong>Letterboxd Import:</strong> Import <code>diary.csv</code>, <code>ratings.csv</code>, <code>watched.csv</code>, <code>likes/films.csv</code>, <code>watchlist.csv</code>, or list CSVs. Liked imports update matching existing entries instead of duplicating them.</li>
-      </ul>
+    <div class="modal-panel guide-split-panel">
+      <nav class="guide-nav-sidebar" aria-label="User Guide Topics">
+        <div id="guide-title" class="guide-nav-heading">User Guide</div>
+        <button class="guide-tab-btn is-active" type="button" data-guide-tab="overview">1. Overview & Navigation</button>
+        <button class="guide-tab-btn" type="button" data-guide-tab="logging">2. Logging & Media</button>
+        <button class="guide-tab-btn" type="button" data-guide-tab="lists">3. Lists & Browse</button>
+        <button class="guide-tab-btn" type="button" data-guide-tab="imports">4. Letterboxd Imports</button>
+        <button class="guide-tab-btn" type="button" data-guide-tab="appearance">5. Themes & Avatar</button>
+      </nav>
+      <div class="guide-content-pane">
+        <button id="guide-close" class="modal-close" type="button" aria-label="Close guide">&times;</button>
+
+        <div class="guide-section-block is-active" data-guide-pane="overview">
+          <h4>Overview & Navigation</h4>
+          <p><strong>My Velvet Cinema</strong> is a personal, browser-stored film and television diary with Trakt metadata support.</p>
+          <ul class="guide-list">
+            <li><strong>Movies & Shows:</strong> Switch between your film diary and television archive using the top-left category tabs. Favorite entries appear in the top 5-card spotlight row, while watched entries appear below with instant title search and sorting by Watch Date, Rating, or Release Year.</li>
+            <li><strong>Calendar View:</strong> Displays a monthly grid of everything you logged by watch date. Past years automatically appear as quick filter buttons once entries from those years are logged.</li>
+            <li><strong>Local Persistence:</strong> All logs, custom lists, themes, and uploaded images are saved automatically in your browser's local storage. Use <strong>Export Backup (JSON)</strong> regularly to keep an offline copy.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section-block" data-guide-pane="logging">
+          <h4>Logging, Posters & Banners</h4>
+          <p>Click <strong>+ Log Entry</strong> in the top-right corner to add a movie or show, or click any existing card and choose <strong>Edit Entry</strong>.</p>
+          <ul class="guide-list">
+            <li><strong>Trakt Auto-Fill:</strong> Type a title into the Trakt search box inside the Log modal to automatically populate the release year, poster, widescreen banner, and synopsis.</li>
+            <li><strong>Custom Artwork:</strong> Upload local image files for posters and banners or paste direct image URLs. Use <strong>Load Missing Posters</strong> in the sidebar to batch-fetch missing posters for imported entries.</li>
+            <li><strong>Like & Favorite Toggles:</strong> Toggle the pink heart (<em>Like</em>) to add an entry to Liked Films, or the gold crown (<em>Favorite</em>) to feature it in your top Favorite spotlight.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section-block" data-guide-pane="lists">
+          <h4>Browse Search & Custom Lists</h4>
+          <p>Use the centered search bar at the top of the screen to search movies and shows across Trakt without leaving your archive.</p>
+          <ul class="guide-list">
+            <li><strong>Detail Popup Actions:</strong> Click any search result card to view its synopsis, poster, and banner, then click <strong>Log</strong>, <strong>Add to Watchlist</strong>, or <strong>Add to Lists</strong>.</li>
+            <li><strong>Managing Lists:</strong> Open the <strong>Lists</strong> tab to create custom lists, add titles manually, inspect details of any listed film, or remove items.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section-block" data-guide-pane="imports">
+          <h4>Letterboxd CSV & Backup Imports</h4>
+          <p>Open the left sidebar and click <strong>Import Letterboxd CSV</strong> to view your import history and load files from a Letterboxd data export.</p>
+          <ul class="guide-list">
+            <li><strong>Smart Deduplication:</strong> Importing <code>diary.csv</code>, <code>watched.csv</code>, or <code>ratings.csv</code> merges matching films (by title and year) instead of creating duplicate cards.</li>
+            <li><strong>Likes & Lists:</strong> Importing <code>likes/films.csv</code> marks matching existing entries as liked. Importing <code>watchlist.csv</code> or any Letterboxd list CSV skips metadata headers automatically and creates a clean list.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section-block" data-guide-pane="appearance">
+          <h4>Themes, Backgrounds & Avatar</h4>
+          <p>Customize the look of your cinema archive from the top bar and left sidebar.</p>
+          <ul class="guide-list">
+            <li><strong>Profile Avatar:</strong> Click the circular avatar icon in the top-left corner at any time to upload a custom profile picture. By default, <code>velvetcake.jpg</code> is displayed.</li>
+            <li><strong>Color Themes & Wallpapers:</strong> Open the sidebar's <strong>Appearance</strong> section to switch between Red, Blue, Black, White, and Pink velvet palettes, or upload up to 3 custom wallpaper images.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1609,7 +1761,6 @@
       <button id="log-close" class="modal-close" type="button" aria-label="Close form">&times;</button>
       <h3 id="log-title" class="form-title">Log Entry</h3>
       <p class="form-hint">Search Trakt to auto-fill title, year, poster, banner & description, or enter manually.</p>
-
       <div class="trakt-search-box">
         <div class="trakt-search-label">
           <span>Auto-Fill via Trakt</span>
@@ -1623,7 +1774,6 @@
         />
         <div id="trakt-results" class="trakt-results"></div>
       </div>
-
       <form id="movie-form">
         <div class="form-grid">
           <div class="field">
@@ -1633,27 +1783,22 @@
               <option value="show">Show</option>
             </select>
           </div>
-
           <div class="field">
             <label for="movie-title-input">Title *</label>
             <input id="movie-title-input" type="text" required placeholder="Title" />
           </div>
-
           <div class="field">
             <label for="poster-file-input">Upload Poster</label>
             <input id="poster-file-input" type="file" accept="image/*" />
           </div>
-
           <div class="field">
             <label for="poster-name-input">Poster URL / File Name</label>
             <input id="poster-name-input" type="text" placeholder="Poster URL or filename" />
           </div>
-
           <div class="field">
             <label for="banner-file-input">Upload Banner</label>
             <input id="banner-file-input" type="file" accept="image/*" />
           </div>
-
           <div class="field">
             <label for="banner-url-input">Banner URL</label>
             <div style="display:flex; gap:8px;">
@@ -1661,28 +1806,23 @@
               <button id="remove-banner-btn" class="btn" type="button">Remove Banner</button>
             </div>
           </div>
-
           <div class="field full">
             <div id="entry-banner-preview-wrap" class="entry-banner-preview-wrap">
               <img id="entry-banner-preview" class="entry-banner-preview" alt="Banner preview" />
             </div>
           </div>
-
           <div class="field">
             <label for="year-input">Release Year</label>
             <input id="year-input" type="number" min="1880" max="2099" value="2026" />
           </div>
-
           <div class="field">
             <label for="watch-date-input">Watch Date</label>
             <input id="watch-date-input" type="date" />
           </div>
-
           <div class="field">
             <label for="director-input">Director / Creator</label>
             <input id="director-input" type="text" placeholder="Optional" />
           </div>
-
           <div class="field">
             <label for="rating-input">Rating</label>
             <select id="rating-input">
@@ -1699,17 +1839,14 @@
               <option value="0">No Rating</option>
             </select>
           </div>
-
           <div class="field full">
             <label for="description-input">Description</label>
             <textarea id="description-input" style="min-height:70px;" placeholder="Synopsis or description..."></textarea>
           </div>
-
           <div class="field full">
             <label for="thoughts-input">Your Thoughts</label>
             <textarea id="thoughts-input" placeholder="Your review or notes..."></textarea>
           </div>
-
           <div class="field full">
             <div class="icon-toggles-row">
               <button id="heart-toggle-btn" class="toggle-icon-btn" type="button" aria-pressed="false">
@@ -1718,7 +1855,6 @@
                 </svg>
                 <span>Like</span>
               </button>
-
               <button id="crown-toggle-btn" class="toggle-icon-btn" type="button" aria-pressed="false">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
                   <path d="M2 19h20l-2-11-5 4-3-6-3 6-5-4-2 11z"></path>
@@ -1728,7 +1864,6 @@
             </div>
           </div>
         </div>
-
         <div class="form-submit-row">
           <button id="cancel-log-btn" class="btn" type="button">Cancel</button>
           <button id="submit-movie-btn" class="btn btn-primary" type="submit">Save Entry</button>
@@ -1747,6 +1882,7 @@
     const MOVIES_STORAGE_KEY = "mvc_movies_v1";
     const LISTS_STORAGE_KEY = "mvc_lists_v1";
     const IMPORT_HASHES_KEY = "mvc_import_hashes_v1";
+    const IMPORT_HISTORY_KEY = "mvc_import_history_v1";
 
     const statusBanner = document.getElementById("status-banner");
     function setStatus(msg) {
@@ -1772,20 +1908,44 @@
       return rawUrl.startsWith("http") ? rawUrl : "https://" + rawUrl;
     }
 
-    // Avatar (empty by default, customizable via upload)
+    // Category icon fallback SVG if local png is missing
+    const FALLBACK_NAV_SVGS = {
+      film: `<svg class="nav-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="17" y2="21"/><line x1="2" y1="9" x2="7" y2="9"/><line x1="2" y1="15" x2="7" y2="15"/><line x1="17" y1="9" x2="22" y2="9"/><line x1="17" y1="15" x2="22" y2="15"/></svg>`,
+      tv: `<svg class="nav-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>`,
+      list: `<svg class="nav-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>`,
+      cal: `<svg class="nav-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`
+    };
+    document.querySelectorAll(".nav-cat-icon").forEach((img) => {
+      img.addEventListener("error", () => {
+        const key = img.getAttribute("data-fallback") || "film";
+        const span = document.createElement("span");
+        span.innerHTML = FALLBACK_NAV_SVGS[key] || "";
+        if (span.firstElementChild) img.replaceWith(span.firstElementChild);
+      });
+    });
+
+    // Avatar (uses velvetcake.jpg by default, click top-left avatar circle to change)
+    const topbarAvatarBtn = document.getElementById("topbar-avatar-btn");
     const topbarAvatarInner = document.getElementById("topbar-avatar-inner");
     const avatarUploadInput = document.getElementById("avatar-upload-input");
 
     function applyAvatar() {
       const savedAvatar = localStorage.getItem(AVATAR_STORAGE_KEY) || "";
       topbarAvatarInner.innerHTML = "";
-      if (savedAvatar) {
-        const img = document.createElement("img");
-        img.src = savedAvatar;
-        img.alt = "Custom avatar";
-        topbarAvatarInner.appendChild(img);
-      }
+      const img = document.createElement("img");
+      img.src = savedAvatar || "velvetcake.jpg";
+      img.alt = "User avatar";
+      img.onerror = () => {
+        if (img.src && !img.src.endsWith("velvetcake.jpg")) {
+          img.src = "velvetcake.jpg";
+        }
+      };
+      topbarAvatarInner.appendChild(img);
     }
+
+    topbarAvatarBtn.addEventListener("click", () => {
+      avatarUploadInput.click();
+    });
 
     avatarUploadInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1818,19 +1978,16 @@
       sidebarDrawer.classList.add("is-open");
       sidebarBackdrop.classList.add("is-open");
     }
-
     function closeSidebar() {
       clearTimeout(closeHoverTimer);
       sidebarDrawer.classList.remove("is-open");
       sidebarBackdrop.classList.remove("is-open");
     }
-
     sidebarOpenBtn.addEventListener("click", () => {
       sidebarDrawer.classList.contains("is-open") ? closeSidebar() : openSidebar();
     });
     sidebarCloseBtn.addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
-
     if (supportsHover) {
       hoverEdgeZone.addEventListener("mouseenter", openSidebar);
       sidebarDrawer.addEventListener("mouseenter", () => clearTimeout(closeHoverTimer));
@@ -1839,7 +1996,7 @@
       });
     }
 
-    // Guide Modal
+    // Guide Modal with Persistent Left Nav Tabs
     const guideModal = document.getElementById("guide-modal");
     document.getElementById("open-guide-btn").addEventListener("click", () => {
       closeSidebar();
@@ -1849,11 +2006,19 @@
     guideModal.addEventListener("click", (e) => {
       if (e.target === guideModal) guideModal.classList.remove("is-open");
     });
+    document.querySelectorAll(".guide-tab-btn").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        const target = tabBtn.getAttribute("data-guide-tab");
+        document.querySelectorAll(".guide-tab-btn").forEach((b) => b.classList.toggle("is-active", b === tabBtn));
+        document.querySelectorAll(".guide-section-block").forEach((pane) => {
+          pane.classList.toggle("is-active", pane.getAttribute("data-guide-pane") === target);
+        });
+      });
+    });
 
     // Theme & Backgrounds
     let currentTheme = localStorage.getItem(THEME_STORAGE_KEY) || "red";
     let bgState = { images: [], activeId: null, useImage: false };
-
     try {
       const savedBg = JSON.parse(localStorage.getItem(BG_STORAGE_KEY) || "null");
       if (savedBg && Array.isArray(savedBg.images)) {
@@ -1870,7 +2035,6 @@
       document.querySelectorAll(".swatch-circle").forEach((el) => {
         el.classList.toggle("is-selected", el.getAttribute("data-theme-choice") === currentTheme);
       });
-
       const activeImg = bgState.images.find((item) => item.id === bgState.activeId);
       if (bgState.useImage && activeImg && activeImg.dataUrl) {
         document.body.classList.add("has-custom-bg");
@@ -1896,7 +2060,6 @@
       themeSwatches.classList.toggle("is-open", next);
       changeThemeToggle.setAttribute("aria-expanded", String(next));
     });
-
     document.querySelectorAll(".swatch-circle").forEach((swatch) => {
       swatch.addEventListener("click", () => {
         currentTheme = swatch.getAttribute("data-theme-choice") || "red";
@@ -1912,7 +2075,6 @@
     const bgUploadInput = document.getElementById("bg-upload-input");
     const bgSlotsList = document.getElementById("bg-slots-list");
     const useColorThemeBtn = document.getElementById("use-color-theme-btn");
-
     changeBgToggle.addEventListener("click", () => {
       const next = !bgPanel.classList.contains("is-open");
       bgPanel.classList.toggle("is-open", next);
@@ -1930,7 +2092,6 @@
         const row = document.createElement("div");
         const isSelected = bgState.useImage && bgState.activeId === item.id;
         row.className = "bg-slot-row" + (isSelected ? " is-active" : "");
-
         const selectBtn = document.createElement("button");
         selectBtn.type = "button";
         selectBtn.className = "bg-slot-select";
@@ -1942,7 +2103,6 @@
           applyAppearance();
           renderBgSlots();
         });
-
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "bg-slot-del";
@@ -1957,7 +2117,6 @@
           applyAppearance();
           renderBgSlots();
         });
-
         row.appendChild(selectBtn);
         row.appendChild(delBtn);
         bgSlotsList.appendChild(row);
@@ -1985,14 +2144,12 @@
       reader.readAsDataURL(file);
       e.target.value = "";
     });
-
     useColorThemeBtn.addEventListener("click", () => {
       bgState.useImage = false;
       saveBgState();
       applyAppearance();
       renderBgSlots();
     });
-
     applyAppearance();
     renderBgSlots();
 
@@ -2083,7 +2240,7 @@
     let showsSortMode = "watchDate";
     let showsSearchQuery = "";
     let likedCollapsed = false;
-    let watchedCollapsed = true;
+    let watchedCollapsed = false; // Open by default (Feature #3)
 
     // Confirm Modal
     const confirmModal = document.getElementById("confirm-modal");
@@ -2099,12 +2256,10 @@
       pendingConfirmAction = onYes;
       confirmModal.classList.add("is-open");
     }
-
     confirmCancelBtn.addEventListener("click", () => {
       pendingConfirmAction = null;
       confirmModal.classList.remove("is-open");
     });
-
     confirmYesBtn.addEventListener("click", () => {
       const action = pendingConfirmAction;
       pendingConfirmAction = null;
@@ -2183,7 +2338,6 @@
       calendar: document.getElementById("calendar-view"),
       browse: document.getElementById("browse-view")
     };
-
     const navButtons = {
       home: document.getElementById("home-nav-btn"),
       shows: document.getElementById("shows-nav-btn"),
@@ -2204,13 +2358,12 @@
       if (viewName === "shows") renderShowsView();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
     navButtons.home.addEventListener("click", () => switchView("home"));
     navButtons.shows.addEventListener("click", () => switchView("shows"));
     navButtons.lists.addEventListener("click", () => switchView("lists"));
     navButtons.calendar.addEventListener("click", () => switchView("calendar"));
 
-    // Trakt Search Helper (Movies & Shows)
+    // Trakt Search Helper (Fixed template literal syntax)
     async function fetchTraktSearch(query, mediaType = "movie") {
       if (!TRAKT_CLIENT_ID || !query.trim()) return [];
       const endpoint = mediaType === "show" ? "show" : "movie";
@@ -2242,7 +2395,7 @@
       });
     }
 
-    // Load Missing Posters for existing entries
+    // Load Missing Posters
     async function loadMissingPosters() {
       if (!TRAKT_CLIENT_ID) {
         alert("Add TRAKT_CLIENT_ID in code first to load posters.");
@@ -2273,13 +2426,12 @@
       setStatus(`Loaded ${updated} poster(s).`);
       setTimeout(() => setStatus(""), 3500);
     }
-
     document.getElementById("load-missing-posters-btn").addEventListener("click", () => {
       closeSidebar();
       loadMissingPosters();
     });
 
-    // Top-Bar Browse Search (Movies + Shows, color-coded tags, minimal cards, detail popup)
+    // Top-Bar Browse Search & Detail Popup
     const topBrowseSearch = document.getElementById("top-browse-search");
     const browseHeading = document.getElementById("browse-heading");
     const browseGrid = document.getElementById("browse-grid");
@@ -2302,7 +2454,6 @@
       document.getElementById("bd-meta").textContent = item.year ? `Year: ${item.year}` : "";
       document.getElementById("bd-director").textContent = item.director ? `Director / Creator: ${item.director}` : "";
       document.getElementById("bd-desc").textContent = item.description || "No description available.";
-
       const bannerEl = document.getElementById("bd-banner");
       if (item.bannerUrl) {
         bannerEl.src = item.bannerUrl;
@@ -2313,7 +2464,6 @@
         bannerEl.removeAttribute("src");
         bannerEl.style.display = "none";
       }
-
       const posterEl = document.getElementById("bd-poster");
       posterEl.innerHTML = "";
       if (item.posterUrl) {
@@ -2328,14 +2478,12 @@
       } else {
         posterEl.appendChild(createFallbackPoster(item));
       }
-
       browseDetailModal.classList.add("is-open");
     }
 
     function closeBrowseDetail() {
       browseDetailModal.classList.remove("is-open");
     }
-
     document.getElementById("bd-close").addEventListener("click", closeBrowseDetail);
     browseDetailModal.addEventListener("click", (e) => {
       if (e.target === browseDetailModal) closeBrowseDetail();
@@ -2377,12 +2525,57 @@
       alert(`Added "${activeBrowseCandidate.title}" to Watchlist.`);
     });
 
+    // Add to List Picker Modal (Fixes Bug #3)
+    const addToListModal = document.getElementById("add-to-list-modal");
+    const atlSubtitle = document.getElementById("atl-subtitle");
+    const atlListOptions = document.getElementById("atl-list-options");
+    const atlNewListInput = document.getElementById("atl-new-list-input");
+
+    function openAddToListPicker(cand) {
+      atlSubtitle.textContent = `Select a list for "${cand.title}":`;
+      atlNewListInput.value = "";
+      atlListOptions.innerHTML = "";
+
+      const allDisplayLists = [...lists];
+      if (!allDisplayLists.some((l) => l.name.toLowerCase() === "watchlist")) {
+        allDisplayLists.unshift({ id: "virtual-watchlist", name: "Watchlist", items: [] });
+      }
+
+      allDisplayLists.forEach((lst) => {
+        const alreadyIn = lst.items.some((x) => x.title.toLowerCase() === cand.title.toLowerCase());
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn list-picker-btn" + (alreadyIn ? " is-active" : "");
+        btn.innerHTML = `
+          <span>${escapeHtml(lst.name)}</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">${alreadyIn ? "✓ Added" : `${lst.items.length} item(s)`}</span>
+        `;
+        btn.addEventListener("click", () => {
+          addCandidateToListNamed(cand, lst.name);
+          addToListModal.classList.remove("is-open");
+          alert(`Added "${cand.title}" to "${lst.name}".`);
+        });
+        atlListOptions.appendChild(btn);
+      });
+
+      addToListModal.classList.add("is-open");
+    }
+
     document.getElementById("bd-add-list-btn").addEventListener("click", () => {
       if (!activeBrowseCandidate) return;
-      const chosen = prompt("Enter list name (e.g., Watchlist or a custom list):");
-      if (!chosen || !chosen.trim()) return;
-      addCandidateToListNamed(activeBrowseCandidate, chosen.trim());
-      alert(`Added "${activeBrowseCandidate.title}" to "${chosen.trim()}".`);
+      openAddToListPicker(activeBrowseCandidate);
+    });
+    document.getElementById("atl-close").addEventListener("click", () => addToListModal.classList.remove("is-open"));
+    addToListModal.addEventListener("click", (e) => {
+      if (e.target === addToListModal) addToListModal.classList.remove("is-open");
+    });
+    document.getElementById("atl-create-add-btn").addEventListener("click", () => {
+      if (!activeBrowseCandidate) return;
+      const name = atlNewListInput.value.trim();
+      if (!name) return;
+      addCandidateToListNamed(activeBrowseCandidate, name);
+      addToListModal.classList.remove("is-open");
+      alert(`Added "${activeBrowseCandidate.title}" to "${name}".`);
     });
 
     async function runTopBrowseSearch(query) {
@@ -2394,12 +2587,10 @@
       browseHeading.textContent = `SHOWING MATCHES FOR "${q}"`;
       switchView("browse");
       browseGrid.innerHTML = `<p class="empty-note">Searching...</p>`;
-
       if (!TRAKT_CLIENT_ID) {
         browseGrid.innerHTML = `<p class="empty-note">Add TRAKT_CLIENT_ID in code to browse movies and shows.</p>`;
         return;
       }
-
       try {
         const [movieMatches, showMatches] = await Promise.all([
           fetchTraktSearch(q, "movie"),
@@ -2411,13 +2602,11 @@
           browseGrid.innerHTML = `<p class="empty-note">No matches found.</p>`;
           return;
         }
-
         combined.forEach((item) => {
           const card = document.createElement("button");
           card.type = "button";
           card.className = "movie-card";
           card.appendChild(createPosterFrame({ title: item.title, year: item.year, posterSrc: item.posterUrl }));
-
           const body = document.createElement("div");
           body.className = "card-body";
           const badgeClass = item.type === "show" ? "is-show" : "is-movie";
@@ -2437,7 +2626,6 @@
         browseGrid.innerHTML = `<p class="empty-note">Could not load search results.</p>`;
       }
     }
-
     topBrowseSearch.addEventListener("input", () => {
       clearTimeout(browseTimer);
       browseTimer = setTimeout(() => runTopBrowseSearch(topBrowseSearch.value), 350);
@@ -2514,7 +2702,7 @@
       }, 320);
     });
 
-    // Letterboxd CSV Parser (Handles metadata preamble in list CSVs, watchlist.csv, likes, and diary)
+    // Letterboxd CSV Parser (Fixes Bug #1 list metadata/"Name" row & Bug #2 watched.csv duplicates)
     function parseCsvRows(text) {
       const rows = [];
       let row = [];
@@ -2560,13 +2748,26 @@
     }
 
     function findHeaderRowIndex(rows) {
+      // Letterboxd list CSVs start with a metadata block (Date,Name,URL,Tags,Description)
+      // followed by a blank row and then the actual items table (Position,Name,Year,URL,Description).
+      // Find the LAST header row before item rows so metadata headers are never treated as items.
+      let foundIdx = -1;
       for (let i = 0; i < rows.length; i++) {
         const lower = rows[i].map((c) => c.trim().toLowerCase());
-        if (lower.includes("name") || lower.includes("title")) {
-          return i;
+        const hasNameOrTitle = lower.includes("name") || lower.includes("title");
+        const hasFilmColumns =
+          lower.includes("year") ||
+          lower.includes("position") ||
+          lower.includes("letterboxd uri") ||
+          lower.includes("watched date") ||
+          lower.includes("rating");
+        if (hasNameOrTitle && hasFilmColumns) {
+          foundIdx = i;
+        } else if (foundIdx === -1 && hasNameOrTitle) {
+          foundIdx = i;
         }
       }
-      return -1;
+      return foundIdx;
     }
 
     function simpleHash(str) {
@@ -2595,6 +2796,88 @@
       }
     }
 
+    function getImportHistory() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(IMPORT_HISTORY_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function recordImportHistory(fileName, kind, detailText) {
+      const hist = getImportHistory();
+      const nowStr = new Date().toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+      hist.unshift({ fileName, kind, detailText, importedAt: nowStr });
+      localStorage.setItem(IMPORT_HISTORY_KEY, JSON.stringify(hist.slice(0, 40)));
+    }
+
+    // Import History Modal (Feature #6)
+    const importHistoryModal = document.getElementById("import-history-modal");
+    const importHistoryList = document.getElementById("import-history-list");
+    const ihTitle = document.getElementById("ih-title");
+    let pendingImportMode = "csv";
+
+    function openImportHistoryModal(mode) {
+      pendingImportMode = mode;
+      ihTitle.textContent = mode === "json" ? "Import JSON Backup" : "Import Letterboxd CSV";
+      const hist = getImportHistory();
+      importHistoryList.innerHTML = "";
+      if (hist.length === 0) {
+        importHistoryList.innerHTML = `<div class="empty-note" style="font-size:0.8rem; padding:4px;">No files imported yet.</div>`;
+      } else {
+        hist.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "import-history-item";
+          row.innerHTML = `
+            <div>
+              <strong>${escapeHtml(item.fileName)}</strong>
+              <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(item.detailText || item.kind)}</div>
+            </div>
+            <span style="font-size:0.73rem; color:var(--accent-gold); white-space:nowrap;">${escapeHtml(item.importedAt)}</span>
+          `;
+          importHistoryList.appendChild(row);
+        });
+      }
+      importHistoryModal.classList.add("is-open");
+    }
+
+    document.getElementById("open-csv-import-btn").addEventListener("click", () => {
+      closeSidebar();
+      openImportHistoryModal("csv");
+    });
+    document.getElementById("open-json-import-btn").addEventListener("click", () => {
+      closeSidebar();
+      openImportHistoryModal("json");
+    });
+    document.getElementById("ih-close").addEventListener("click", () => importHistoryModal.classList.remove("is-open"));
+    document.getElementById("ih-cancel-btn").addEventListener("click", () => importHistoryModal.classList.remove("is-open"));
+    importHistoryModal.addEventListener("click", (e) => {
+      if (e.target === importHistoryModal) importHistoryModal.classList.remove("is-open");
+    });
+    document.getElementById("ih-choose-file-btn").addEventListener("click", () => {
+      importHistoryModal.classList.remove("is-open");
+      if (pendingImportMode === "json") {
+        document.getElementById("import-file").click();
+      } else {
+        document.getElementById("letterboxd-csv-file").click();
+      }
+    });
+
+    function findExistingFilmMatch(title, year) {
+      const normTitle = title.trim().toLowerCase();
+      return movies.find((m) => {
+        if ((m.type || "movie") !== "movie") return false;
+        if ((m.title || "").trim().toLowerCase() !== normTitle) return false;
+        if (year && m.year && Number(year) !== Number(m.year)) return false;
+        return true;
+      });
+    }
+
     async function processLetterboxdCsv(csvText, fileName) {
       const cleanText = csvText.replace(/^\uFEFF/, "");
       const rows = parseCsvRows(cleanText);
@@ -2603,7 +2886,6 @@
         alert("Could not find a 'Name' or 'Title' column in this CSV.");
         return;
       }
-
       const headers = rows[headerRowIdx].map((h) => h.trim().toLowerCase());
       const nameIdx = headers.indexOf("name") >= 0 ? headers.indexOf("name") : headers.indexOf("title");
       const yearIdx = headers.indexOf("year");
@@ -2617,15 +2899,27 @@
       const isListImport = isWatchlistImport || /list/i.test(fileName) || headerRowIdx > 0;
 
       if (isListImport) {
+        // Check if row 1 contains the Letterboxd list's real human-readable Name
+        let extractedListName = "";
+        if (headerRowIdx >= 2 && rows[0] && rows[1]) {
+          const metaHeaders = rows[0].map((c) => c.trim().toLowerCase());
+          const metaNameCol = metaHeaders.indexOf("name");
+          if (metaNameCol >= 0 && rows[1][metaNameCol]?.trim()) {
+            extractedListName = rows[1][metaNameCol].trim();
+          }
+        }
         const listTitle = isWatchlistImport
           ? "Watchlist"
-          : fileName.replace(/\.csv$/i, "").replace(/[-_]+/g, " ");
+          : extractedListName || fileName.replace(/\.csv$/i, "").replace(/[-_]+/g, " ");
+
         const items = [];
         for (let r = headerRowIdx + 1; r < rows.length; r++) {
           const title = (rows[r][nameIdx] || "").trim();
           if (!title) continue;
+          const lowerTitle = title.toLowerCase();
+          if (lowerTitle === "name" || lowerTitle === "title") continue;
           const yr = yearIdx >= 0 ? Number(rows[r][yearIdx]) || "" : "";
-          if (!items.some((it) => it.title.toLowerCase() === title.toLowerCase() && String(it.year) === String(yr))) {
+          if (!items.some((it) => it.title.toLowerCase() === lowerTitle && String(it.year) === String(yr))) {
             items.push({ title, year: yr });
           }
         }
@@ -2643,29 +2937,20 @@
         saveLists(lists);
         renderListsView();
         switchView("lists");
+        recordImportHistory(fileName, "List CSV", `Added ${items.length} item(s) to "${listTitle}"`);
         alert(`Added ${items.length} title(s) to "${listTitle}".`);
         return;
       }
 
-      let likedExistingCount = 0;
+      let updatedExistingCount = 0;
       const newEntries = [];
-
       for (let r = headerRowIdx + 1; r < rows.length; r++) {
         const title = (rows[r][nameIdx] || "").trim();
         if (!title) continue;
+        const lowerTitle = title.toLowerCase();
+        if (lowerTitle === "name" || lowerTitle === "title") continue;
+
         const year = yearIdx >= 0 ? Number(rows[r][yearIdx]) || "" : "";
-
-        if (isLikeImport) {
-          const existingMatch = movies.find(
-            (m) => m.title.toLowerCase() === title.toLowerCase() && (!year || !m.year || Number(m.year) === Number(year))
-          );
-          if (existingMatch) {
-            existingMatch.liked = true;
-            likedExistingCount++;
-            continue;
-          }
-        }
-
         const rawRating = ratingIdx >= 0 ? parseFloat(rows[r][ratingIdx]) : 0;
         const rating = Number.isFinite(rawRating) && rawRating > 0 && rawRating <= 5 ? rawRating : 0;
         const watchedDate =
@@ -2673,6 +2958,23 @@
           (dateIdx >= 0 && rows[r][dateIdx]?.trim()) ||
           "";
         const review = reviewIdx >= 0 ? (rows[r][reviewIdx] || "").trim() : "";
+
+        // Merge with existing movie (fixes watched.csv duplicating diary.csv entries)
+        const existingMatch = findExistingFilmMatch(title, year);
+        if (existingMatch) {
+          if (isLikeImport) existingMatch.liked = true;
+          if (!existingMatch.year && year) existingMatch.year = year;
+          if (!existingMatch.rating && rating > 0) existingMatch.rating = rating;
+          if (!existingMatch.watchedDate && watchedDate) existingMatch.watchedDate = watchedDate;
+          if (!existingMatch.review && review) existingMatch.review = review;
+          updatedExistingCount++;
+          continue;
+        }
+
+        // Also deduplicate within the same CSV file
+        if (newEntries.some((n) => n.title.toLowerCase() === lowerTitle && String(n.year) === String(year))) {
+          continue;
+        }
 
         newEntries.push({
           id: "lb-" + Date.now() + "-" + r,
@@ -2697,13 +2999,18 @@
       }
       saveMovies(movies);
       renderAll();
+      recordImportHistory(
+        fileName,
+        "Letterboxd CSV",
+        `${newEntries.length} added, ${updatedExistingCount} merged`
+      );
 
       if (TRAKT_CLIENT_ID && newEntries.length > 0) {
         await loadMissingPosters();
-      } else if (isLikeImport) {
-        alert(`Liked ${likedExistingCount} existing film(s) and added ${newEntries.length} new film(s).`);
       } else {
-        alert(`Imported ${newEntries.length} entry(s) from ${fileName}.`);
+        alert(
+          `Imported ${newEntries.length} new film(s) and merged ${updatedExistingCount} existing film(s) from ${fileName}.`
+        );
       }
     }
 
@@ -2714,7 +3021,6 @@
       reader.onload = () => {
         const text = String(reader.result || "");
         const h = simpleHash(text);
-        closeSidebar();
         const runImport = () => {
           markImportHash(h);
           processLetterboxdCsv(text, file.name);
@@ -2736,24 +3042,20 @@
     // Large Entry View Popup
     const reviewModal = document.getElementById("review-modal");
     const modalBannerImg = document.getElementById("modal-banner-img");
-
     function openReviewModal(movie) {
       activeMovieId = movie.id;
       document.getElementById("modal-title").textContent = movie.title;
-
       const metaParts = [];
       if (movie.year) metaParts.push(movie.year);
       if (movie.director) metaParts.push(movie.director);
       if (movie.watchedDate) metaParts.push(`Watched ${movie.watchedDate}`);
       document.getElementById("modal-sub").textContent = metaParts.join(" · ");
-
       const ratingNum = Number(movie.rating) || 0;
       document.getElementById("modal-rating").textContent =
         ratingNum > 0 ? `${formatStars(ratingNum)} (${ratingNum} / 5)` : "";
       document.getElementById("modal-liked-badge").textContent = movie.liked ? "♥" : "";
       document.getElementById("modal-synopsis").textContent = movie.description || "";
       document.getElementById("modal-review").textContent = movie.review || "No written thoughts yet.";
-
       if (movie.bannerSrc) {
         modalBannerImg.src = movie.bannerSrc;
         modalBannerImg.alt = `${movie.title} banner`;
@@ -2765,7 +3067,6 @@
         modalBannerImg.removeAttribute("src");
         modalBannerImg.style.display = "none";
       }
-
       const posterBox = document.getElementById("modal-poster");
       posterBox.innerHTML = "";
       const src = movie.posterSrc || movie.fileName || "";
@@ -2781,26 +3082,22 @@
       } else {
         posterBox.appendChild(createFallbackPoster(movie));
       }
-
       reviewModal.classList.add("is-open");
     }
 
     function closeReviewModal() {
       reviewModal.classList.remove("is-open");
     }
-
     document.getElementById("review-close").addEventListener("click", () => {
       activeMovieId = null;
       closeReviewModal();
     });
-
     reviewModal.addEventListener("click", (e) => {
       if (e.target === reviewModal) {
         activeMovieId = null;
         closeReviewModal();
       }
     });
-
     document.getElementById("delete-movie-btn").addEventListener("click", () => {
       if (!activeMovieId) return;
       const target = movies.find((m) => m.id === activeMovieId);
@@ -2831,7 +3128,6 @@
     const watchDateInput = document.getElementById("watch-date-input");
     const heartToggleBtn = document.getElementById("heart-toggle-btn");
     const crownToggleBtn = document.getElementById("crown-toggle-btn");
-
     let formLiked = false;
     let formFavorite = false;
 
@@ -2844,19 +3140,16 @@
         entryBannerPreviewWrap.classList.remove("is-visible");
       }
     }
-
     removeBannerBtn.addEventListener("click", () => {
       uploadedBannerDataUrl = "";
       bannerUrlInput.value = "";
       bannerFileInput.value = "";
       syncBannerPreview("");
     });
-
     bannerUrlInput.addEventListener("input", () => {
       uploadedBannerDataUrl = "";
       syncBannerPreview(bannerUrlInput.value.trim());
     });
-
     bannerFileInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -2875,12 +3168,10 @@
       crownToggleBtn.classList.toggle("is-favorite", formFavorite);
       crownToggleBtn.setAttribute("aria-pressed", String(formFavorite));
     }
-
     heartToggleBtn.addEventListener("click", () => {
       formLiked = !formLiked;
       syncIconToggles();
     });
-
     crownToggleBtn.addEventListener("click", () => {
       formFavorite = !formFavorite;
       syncIconToggles();
@@ -2894,7 +3185,6 @@
       traktResultsBox.innerHTML = "";
       traktResultsBox.classList.remove("is-open");
       traktStatus.textContent = TRAKT_CLIENT_ID ? "" : "Set TRAKT_CLIENT_ID for search";
-
       if (entryToEdit) {
         editingMovieId = entryToEdit.id;
         logTitle.textContent = "Edit Entry";
@@ -2920,7 +3210,6 @@
         formLiked = false;
         formFavorite = false;
       }
-
       syncIconToggles();
       logModal.classList.add("is-open");
     }
@@ -2929,14 +3218,12 @@
       editingMovieId = null;
       logModal.classList.remove("is-open");
     }
-
     document.getElementById("open-log-btn").addEventListener("click", () => openLogModal(null));
     document.getElementById("log-close").addEventListener("click", closeLogModal);
     document.getElementById("cancel-log-btn").addEventListener("click", closeLogModal);
     logModal.addEventListener("click", (e) => {
       if (e.target === logModal) closeLogModal();
     });
-
     document.getElementById("edit-movie-btn").addEventListener("click", () => {
       if (!activeMovieId) return;
       const target = movies.find((m) => m.id === activeMovieId);
@@ -2944,7 +3231,6 @@
       closeReviewModal();
       openLogModal(target);
     });
-
     posterFileInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -2960,7 +3246,6 @@
       e.preventDefault();
       const title = document.getElementById("movie-title-input").value.trim();
       if (!title) return;
-
       const typeVal = mediaTypeInput.value === "show" ? "show" : "movie";
       const typedPoster = posterNameInput.value.trim();
       const typedBanner = bannerUrlInput.value.trim();
@@ -2979,7 +3264,6 @@
           let nextPoster = existing.posterSrc;
           if (uploadedPosterDataUrl) nextPoster = uploadedPosterDataUrl;
           else if (typedPoster !== (existing.fileName || existing.posterSrc || "")) nextPoster = typedPoster;
-
           movies[idx] = {
             ...existing,
             type: typeVal,
@@ -3015,7 +3299,6 @@
           review: reviewVal
         });
       }
-
       saveMovies(movies);
       closeLogModal();
       renderAll();
@@ -3043,7 +3326,6 @@
           const rawText = String(reader.result || "");
           const h = simpleHash(rawText);
           const parsed = JSON.parse(rawText);
-          closeSidebar();
           const applyJson = () => {
             markImportHash(h);
             if (Array.isArray(parsed)) {
@@ -3054,6 +3336,7 @@
             }
             saveMovies(movies);
             saveLists(lists);
+            recordImportHistory(file.name, "JSON Backup", `${movies.length} entries loaded`);
             renderAll();
           };
           if (getSeenImportHashes().includes(h)) {
@@ -3116,17 +3399,14 @@
       lists.forEach((lst) => {
         const box = document.createElement("div");
         box.className = "list-box";
-
         const head = document.createElement("div");
         head.style.display = "flex";
         head.style.justifyContent = "space-between";
         head.style.alignItems = "center";
         head.style.gap = "8px";
-
         const titleEl = document.createElement("h3");
         titleEl.className = "list-box-title";
         titleEl.textContent = lst.name;
-
         const addFilmBtn = document.createElement("button");
         addFilmBtn.type = "button";
         addFilmBtn.className = "btn";
@@ -3138,7 +3418,6 @@
           saveLists(lists);
           renderListsView();
         });
-
         head.appendChild(titleEl);
         head.appendChild(addFilmBtn);
         box.appendChild(head);
@@ -3155,16 +3434,13 @@
           li.className = "list-item-row";
           const labelSpan = document.createElement("span");
           labelSpan.textContent = `${it.title}${it.year ? ` (${it.year})` : ""}`;
-
           const actionsDiv = document.createElement("div");
           actionsDiv.className = "list-item-actions";
-
           const detailsBtn = document.createElement("button");
           detailsBtn.type = "button";
           detailsBtn.className = "mini-btn";
           detailsBtn.textContent = "Details";
           detailsBtn.addEventListener("click", () => inspectListItem(it));
-
           const rmBtn = document.createElement("button");
           rmBtn.type = "button";
           rmBtn.className = "bg-slot-del";
@@ -3174,7 +3450,6 @@
             saveLists(lists);
             renderListsView();
           });
-
           actionsDiv.appendChild(detailsBtn);
           actionsDiv.appendChild(rmBtn);
           li.appendChild(labelSpan);
@@ -3196,15 +3471,13 @@
       "July", "August", "September", "October", "November", "December"
     ];
     const WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
     function pad2(n) {
       return String(n).padStart(2, "0");
     }
 
     function renderCalendarView() {
-      calendarBarLabel.textContent = `${activeCalendarYear} Watch Calendar (65% opacity)`;
+      calendarBarLabel.textContent = `${activeCalendarYear} Watch Calendar`;
       calendarYearButtons.innerHTML = "";
-
       const pastYears = Array.from(
         new Set(
           movies
@@ -3212,7 +3485,6 @@
             .filter((y) => Number.isFinite(y) && y < 2026)
         )
       ).sort((a, b) => b - a);
-
       [2026, ...pastYears].forEach((yr) => {
         const b = document.createElement("button");
         b.type = "button";
@@ -3231,7 +3503,6 @@
         const monthMovies = movies.filter((m) => (m.watchedDate || "").startsWith(prefix));
         const block = document.createElement("div");
         block.className = "calendar-month-block";
-
         const title = document.createElement("h3");
         title.className = "calendar-month-title";
         title.textContent = `${MONTH_NAMES[mIdx]} ${activeCalendarYear}`;
@@ -3252,7 +3523,6 @@
         grid.className = "calendar-days";
         const firstDay = new Date(activeCalendarYear, mIdx, 1).getDay();
         const totalDays = new Date(activeCalendarYear, mIdx + 1, 0).getDate();
-
         for (let i = 0; i < firstDay; i++) {
           grid.innerHTML += `<div class="cal-day is-empty"></div>`;
         }
@@ -3295,7 +3565,6 @@
       btn.type = "button";
       btn.className = "movie-card";
       btn.appendChild(createPosterFrame(item));
-
       const body = document.createElement("div");
       body.className = "card-body";
       const starsText = formatStars(item.rating);
@@ -3320,7 +3589,6 @@
       const onlyMovies = movies.filter((m) => (m.type || "movie") === "movie");
       const filtered = q ? onlyMovies.filter((m) => (m.title || "").toLowerCase().includes(q)) : onlyMovies;
       const sorted = sortEntries(filtered, currentSortMode);
-
       if (sorted.length === 0) {
         watchedGrid.innerHTML = `<p class="empty-note">No matching watched films.</p>`;
       } else {
@@ -3333,7 +3601,6 @@
       const watchedShowsGrid = document.getElementById("watched-shows-grid");
       favShowsGrid.innerHTML = "";
       watchedShowsGrid.innerHTML = "";
-
       const onlyShows = movies.filter((m) => m.type === "show");
       const favShows = onlyShows.filter((s) => s.favorite).slice(0, 5);
       if (favShows.length === 0) {
@@ -3341,7 +3608,6 @@
       } else {
         favShows.forEach((s) => favShowsGrid.appendChild(buildCard(s)));
       }
-
       const q = showsSearchQuery.trim().toLowerCase();
       const filteredShows = q ? onlyShows.filter((s) => (s.title || "").toLowerCase().includes(q)) : onlyShows;
       const sortedShows = sortEntries(filteredShows, showsSortMode);
@@ -3357,7 +3623,6 @@
       const likedGrid = document.getElementById("liked-grid");
       favGrid.innerHTML = "";
       likedGrid.innerHTML = "";
-
       const onlyMovies = movies.filter((m) => (m.type || "movie") === "movie");
       const favs = onlyMovies.filter((m) => m.favorite).slice(0, 5);
       if (favs.length === 0) {
@@ -3365,14 +3630,12 @@
       } else {
         favs.forEach((m) => favGrid.appendChild(buildCard(m)));
       }
-
       const liked = onlyMovies.filter((m) => m.liked);
       if (liked.length === 0) {
         likedGrid.innerHTML = `<p class="empty-note">No liked films yet.</p>`;
       } else {
         liked.forEach((m) => likedGrid.appendChild(buildCard(m)));
       }
-
       renderWatchedMovies();
       renderShowsView();
       renderListsView();
@@ -3389,17 +3652,14 @@
       }
       renderWatchedMovies();
     });
-
     document.getElementById("sort-watched-select").addEventListener("change", (e) => {
       currentSortMode = e.target.value;
       renderWatchedMovies();
     });
-
     document.getElementById("shows-search-input").addEventListener("input", (e) => {
       showsSearchQuery = e.target.value;
       renderShowsView();
     });
-
     document.getElementById("sort-shows-select").addEventListener("change", (e) => {
       showsSortMode = e.target.value;
       renderShowsView();
@@ -3434,6 +3694,8 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (confirmModal.classList.contains("is-open")) confirmModal.classList.remove("is-open");
+        else if (importHistoryModal.classList.contains("is-open")) importHistoryModal.classList.remove("is-open");
+        else if (addToListModal.classList.contains("is-open")) addToListModal.classList.remove("is-open");
         else if (guideModal.classList.contains("is-open")) guideModal.classList.remove("is-open");
         else if (browseDetailModal.classList.contains("is-open")) closeBrowseDetail();
         else if (logModal.classList.contains("is-open")) closeLogModal();
