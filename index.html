@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velvet Reel — Personal Film Diary</title>
+  <title>My Velvet Cinema — Personal Film Diary</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -63,7 +63,7 @@
     .lock-screen {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 300;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -73,7 +73,7 @@
       background:
         radial-gradient(circle at 50% 24%, rgba(140, 24, 50, 0.52), transparent 52%),
         radial-gradient(circle at 20% 80%, rgba(92, 12, 32, 0.35), transparent 50%),
-        rgba(14, 4, 8, 0.88);
+        rgba(14, 4, 8, 0.9);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -224,70 +224,55 @@
       animation: shake 0.36s ease;
     }
 
-    /* Main Page */
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 44px 24px 84px;
-    }
-
-    header {
-      text-align: center;
-      padding-bottom: 32px;
-      margin-bottom: 44px;
-      border-bottom: 1px solid var(--border-velvet);
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      background: var(--accent-gold-soft);
-      border: 1px solid var(--border-velvet);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      line-height: 1.1;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      max-width: 560px;
-      margin: 0 auto 22px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .toolbar {
+    /* Top Navigation Bar (Sidebar Icon Left + Log Button Right) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: rgba(18, 5, 9, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border-velvet);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-1px);
     }
 
     .btn {
       font: inherit;
       font-size: 0.86rem;
       font-weight: 600;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       border: 1px solid var(--border-velvet);
       background: var(--surface-elevated);
       color: var(--text-primary);
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .btn:hover {
@@ -311,6 +296,138 @@
       color: #ffd7df;
     }
 
+    /* Slide-Out Sidebar Drawer */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(8, 2, 5, 0.72);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .sidebar-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 290px;
+      max-width: 84vw;
+      z-index: 160;
+      background: linear-gradient(180deg, #270914 0%, #15040a 100%);
+      border-right: 1px solid var(--border-glow);
+      box-shadow: 20px 0 50px rgba(0, 0, 0, 0.75);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateX(-102%);
+      transition: transform 0.28s ease;
+    }
+
+    .sidebar-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-velvet);
+    }
+
+    .sidebar-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .sidebar-item {
+      width: 100%;
+      justify-content: flex-start;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-velvet);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 24px 84px;
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 34px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--border-velvet);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--border-velvet);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .quote-subtitle {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.08rem, 2.2vw, 1.26rem);
+      line-height: 1.55;
+    }
+
+    .quote-author {
+      display: block;
+      margin-top: 6px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-style: normal;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+    }
+
     section {
       margin-bottom: 52px;
     }
@@ -329,6 +446,7 @@
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.85rem;
       font-weight: 600;
+      letter-spacing: 0.03em;
     }
 
     .section-note {
@@ -336,10 +454,11 @@
       color: var(--text-muted);
     }
 
+    /* 5 Favorite Films Row */
     .favorites-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .diary-grid {
@@ -407,21 +526,21 @@
 
     .fallback-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 600;
       line-height: 1.2;
       margin-bottom: 6px;
     }
 
     .fallback-meta {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent-gold);
     }
 
     .card-body {
-      padding: 14px 15px 16px;
+      padding: 13px 14px 15px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -430,13 +549,13 @@
 
     .movie-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 600;
       line-height: 1.2;
     }
 
     .movie-meta {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -447,16 +566,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .stars {
       color: var(--accent-gold);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
     }
 
     .open-hint {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
     }
 
@@ -470,7 +589,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 100;
+      z-index: 200;
     }
 
     .modal-backdrop.is-open {
@@ -498,6 +617,11 @@
 
     .form-panel {
       max-width: 560px;
+    }
+
+    .confirm-panel {
+      max-width: 420px;
+      text-align: center;
     }
 
     .modal-close {
@@ -569,7 +693,7 @@
     }
 
     .modal-actions {
-      margin-top: 14px;
+      margin-top: 16px;
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
@@ -663,13 +787,17 @@
       gap: 10px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 960px) {
       .favorites-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 600px) {
+      .favorites-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .review-panel {
         grid-template-columns: 1fr;
         padding: 22px;
@@ -723,28 +851,57 @@
     <div id="lock-error" class="lock-error" role="alert"></div>
   </div>
 
+  <!-- Top Bar -->
+  <nav class="top-bar" aria-label="Primary actions">
+    <button id="sidebar-open-btn" class="icon-btn" type="button" aria-label="Open menu" title="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <button id="open-log-btn" class="btn btn-primary" type="button">+ Log a Movie</button>
+  </nav>
+
+  <!-- Slide-Out Sidebar -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <aside id="sidebar-drawer" class="sidebar-drawer" aria-label="Archive tools">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Archive Tools</span>
+      <button id="sidebar-close-btn" class="icon-btn" type="button" aria-label="Close menu">&times;</button>
+    </div>
+
+    <label for="letterboxd-csv-file" class="btn sidebar-item" style="margin:0;">Import Letterboxd CSV</label>
+    <input id="letterboxd-csv-file" type="file" accept=".csv,text/csv" hidden />
+
+    <button id="export-btn" class="btn sidebar-item" type="button">Export Backup</button>
+
+    <label for="import-file" class="btn sidebar-item" style="margin:0;">Import Backup</label>
+    <input id="import-file" type="file" accept="application/json" hidden />
+
+    <button id="restore-defaults-btn" class="btn sidebar-item" type="button">Restore Default Films</button>
+
+    <button id="lock-btn" class="btn sidebar-item" type="button">Lock Screen</button>
+
+    <div class="sidebar-footer">
+      All changes save automatically in this browser. Export a backup anytime to keep a copy.
+    </div>
+  </aside>
+
   <div class="container">
     <header>
-      <span class="eyebrow">Private Cinema Archive</span>
-      <h1>Velvet Reel</h1>
-      <p class="subtitle">
-        Log movies, upload custom posters, import Letterboxd CSVs, and save your thoughts right on the page.
+      <span class="eyebrow">PERSONAL SCREENING ROOM</span>
+      <h1>My Velvet Cinema</h1>
+      <p class="quote-subtitle">
+        “Medicine, law, business, engineering, these are all noble pursuits, and necessary to sustain life. But poetry, beauty, romance, love, these are what we stay alive for.”
+        <span class="quote-author">― Dead Poets Society</span>
       </p>
-      <div class="toolbar">
-        <button id="open-log-btn" class="btn btn-primary" type="button">+ Log a Movie</button>
-        <label for="letterboxd-csv-file" class="btn" style="margin:0;">Import Letterboxd CSV</label>
-        <input id="letterboxd-csv-file" type="file" accept=".csv,text/csv" hidden />
-        <button id="export-btn" class="btn" type="button">Export Backup</button>
-        <label for="import-file" class="btn" style="margin:0;">Import Backup</label>
-        <input id="import-file" type="file" accept="application/json" hidden />
-        <button id="lock-btn" class="btn" type="button">Lock Screen</button>
-      </div>
     </header>
 
     <section aria-labelledby="favorites-heading">
       <div class="section-header">
-        <h2 id="favorites-heading">Four Favorites</h2>
-        <span class="section-note">Up to 4 pinned films</span>
+        <h2 id="favorites-heading">FAVORITE FILMS</h2>
       </div>
       <div id="favorites-grid" class="favorites-grid"></div>
     </section>
@@ -769,19 +926,34 @@
         <p id="modal-rating" class="modal-rating"></p>
         <div id="modal-review" class="modal-review"></div>
         <div class="modal-actions">
+          <button id="edit-movie-btn" class="btn btn-primary" type="button">Edit Entry</button>
           <button id="delete-movie-btn" class="btn btn-danger" type="button">Remove Entry</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Add Movie Popup -->
+  <!-- Confirm Delete Popup -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-panel confirm-panel">
+      <h3 id="confirm-title" class="form-title" style="padding-right:0;">Delete Entry?</h3>
+      <p id="confirm-text" class="form-hint" style="margin-top:8px;">
+        Are you sure you want to delete this entry? This cannot be undone unless you have a backup.
+      </p>
+      <div class="form-submit-row" style="justify-content:center;">
+        <button id="confirm-cancel-btn" class="btn" type="button">Cancel</button>
+        <button id="confirm-yes-btn" class="btn btn-danger" type="button">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Log / Edit Movie Popup -->
   <div id="log-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="log-title">
     <div class="modal-panel form-panel">
       <button id="log-close" class="modal-close" type="button" aria-label="Close form">&times;</button>
       <h3 id="log-title" class="form-title">Log a New Movie</h3>
       <p class="form-hint">
-        Saved automatically in this browser. Tip: Keep uploaded poster files reasonably small so browser storage doesn't fill up.
+        Saved automatically in this browser.
       </p>
 
       <form id="movie-form">
@@ -829,6 +1001,7 @@
               <option value="1.5">★½ (1.5 / 5)</option>
               <option value="1">★ (1 / 5)</option>
               <option value="0.5">½ (0.5 / 5)</option>
+              <option value="0">Unrated</option>
             </select>
           </div>
 
@@ -839,13 +1012,13 @@
 
           <div class="field full checkbox-row">
             <input id="favorite-input" type="checkbox" />
-            <label for="favorite-input">Feature in Four Favorites</label>
+            <label for="favorite-input">Feature in FAVORITE FILMS (up to 5)</label>
           </div>
         </div>
 
         <div class="form-submit-row">
           <button id="cancel-log-btn" class="btn" type="button">Cancel</button>
-          <button class="btn btn-primary" type="submit">Save to Diary</button>
+          <button id="submit-movie-btn" class="btn btn-primary" type="submit">Save to Diary</button>
         </div>
       </form>
     </div>
@@ -855,9 +1028,17 @@
     // Personalize your lock screen here:
     const PROFILE_NAME = "Velvet Viewer";
     const PASSCODE = "velvet";
-    // Put a direct image path/URL here (e.g., "profile.jpg"), or leave "" for initial fallback:
-const AVATAR_SRC = "avatar.jpg";
-    
+    // Put your avatar filename or data URL here (e.g., "avatar.jpg"):
+    const AVATAR_SRC = "";
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
     // Lock Screen Logic
     const lockScreen = document.getElementById("lock-screen");
     const unlockForm = document.getElementById("unlock-form");
@@ -869,14 +1050,6 @@ const AVATAR_SRC = "avatar.jpg";
     const lockUserName = document.getElementById("lock-user-name");
 
     lockUserName.textContent = PROFILE_NAME;
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
 
     if (AVATAR_SRC) {
       const img = document.createElement("img");
@@ -907,6 +1080,7 @@ const AVATAR_SRC = "avatar.jpg";
     setInterval(updateLockClock, 15000);
 
     function lockSite() {
+      closeSidebar();
       passwordInput.value = "";
       lockError.textContent = "";
       lockScreen.classList.remove("is-hidden");
@@ -937,6 +1111,26 @@ const AVATAR_SRC = "avatar.jpg";
     lockBtn.addEventListener("click", lockSite);
     setTimeout(() => passwordInput.focus(), 100);
 
+    // Sidebar Logic
+    const sidebarDrawer = document.getElementById("sidebar-drawer");
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+    const sidebarOpenBtn = document.getElementById("sidebar-open-btn");
+    const sidebarCloseBtn = document.getElementById("sidebar-close-btn");
+
+    function openSidebar() {
+      sidebarDrawer.classList.add("is-open");
+      sidebarBackdrop.classList.add("is-open");
+    }
+
+    function closeSidebar() {
+      sidebarDrawer.classList.remove("is-open");
+      sidebarBackdrop.classList.remove("is-open");
+    }
+
+    sidebarOpenBtn.addEventListener("click", openSidebar);
+    sidebarCloseBtn.addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+
     // Diary Data & Storage
     const STORAGE_KEY = "velvet_reel_movies_v1";
 
@@ -951,8 +1145,7 @@ const AVATAR_SRC = "avatar.jpg";
         posterSrc: "au-revoir-les-enfants.jpg",
         fileName: "au-revoir-les-enfants.jpg",
         favorite: true,
-        review:
-          "Quiet, aching, and unforgettable. Malle captures childhood friendship and innocence colliding with history without ever melodramatizing a single frame."
+        review: ""
       },
       {
         id: "seed-2",
@@ -964,19 +1157,18 @@ const AVATAR_SRC = "avatar.jpg";
         posterSrc: "life-is-beautiful.jpg",
         fileName: "life-is-beautiful.jpg",
         favorite: true,
-        review:
-          "Whimsical and devastating in equal measure. Guido's fierce devotion to protecting his son's imagination makes the emotional turn hit even harder."
+        review: ""
       }
     ];
 
     function loadMovies() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return DEFAULT_MOVIES.slice();
+        if (!raw) return DEFAULT_MOVIES.map((m) => ({ ...m }));
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : DEFAULT_MOVIES.slice();
+        return Array.isArray(parsed) ? parsed : DEFAULT_MOVIES.map((m) => ({ ...m }));
       } catch {
-        return DEFAULT_MOVIES.slice();
+        return DEFAULT_MOVIES.map((m) => ({ ...m }));
       }
     }
 
@@ -984,19 +1176,42 @@ const AVATAR_SRC = "avatar.jpg";
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
       } catch {
-        alert("Storage is full (large uploaded posters or very long CSV imports can exceed browser limits). Try Export Backup or a smaller batch.");
+        alert("Storage is full. Try Export Backup or using smaller poster images.");
       }
     }
 
     let movies = loadMovies();
     let activeMovieId = null;
+    let editingMovieId = null;
     let uploadedDataUrl = "";
+
+    document.getElementById("restore-defaults-btn").addEventListener("click", () => {
+      let restoredCount = 0;
+      DEFAULT_MOVIES.forEach((def) => {
+        const exists = movies.some(
+          (m) => m.id === def.id || m.title.toLowerCase() === def.title.toLowerCase()
+        );
+        if (!exists) {
+          movies.push({ ...def });
+          restoredCount++;
+        }
+      });
+      saveMovies(movies);
+      renderAll();
+      closeSidebar();
+      alert(
+        restoredCount > 0
+          ? `Restored ${restoredCount} default film(s) with clean review notes.`
+          : "Both default films are already in your diary."
+      );
+    });
 
     function formatStars(rating) {
       const num = Number(rating) || 0;
+      if (num === 0) return "Unrated";
       const full = Math.floor(num);
       const half = num % 1 >= 0.5 ? "½" : "";
-      return "★".repeat(full) + half + (num === 0 ? "☆" : "");
+      return "★".repeat(full) + half;
     }
 
     function createFallbackPoster(movie) {
@@ -1138,10 +1353,11 @@ const AVATAR_SRC = "avatar.jpg";
       const reader = new FileReader();
       reader.onload = () => {
         const count = importLetterboxdCsvText(String(reader.result || ""));
+        closeSidebar();
         if (count > 0) {
           alert(`Imported ${count} movie entries from ${file.name}.`);
         } else {
-          alert("No movie rows found. Try a Letterboxd CSV file such as diary.csv, ratings.csv, or watched.csv.");
+          alert("No movie rows found. Try diary.csv, ratings.csv, or watched.csv from your Letterboxd export.");
         }
       };
       reader.readAsText(file);
@@ -1151,6 +1367,7 @@ const AVATAR_SRC = "avatar.jpg";
     // Review Modal
     const reviewModal = document.getElementById("review-modal");
     const reviewClose = document.getElementById("review-close");
+    const editMovieBtn = document.getElementById("edit-movie-btn");
     const deleteMovieBtn = document.getElementById("delete-movie-btn");
 
     function openReviewModal(movie) {
@@ -1162,7 +1379,8 @@ const AVATAR_SRC = "avatar.jpg";
       if (movie.watchedDate) metaParts.push(`Watched ${movie.watchedDate}`);
       if (movie.fileName) metaParts.push(`File: ${movie.fileName}`);
       document.getElementById("modal-sub").textContent = metaParts.join(" · ") || "Logged entry";
-      document.getElementById("modal-rating").textContent = `${formatStars(movie.rating)} (${movie.rating} / 5)`;
+      document.getElementById("modal-rating").textContent =
+        Number(movie.rating) > 0 ? `${formatStars(movie.rating)} (${movie.rating} / 5)` : "Unrated";
       document.getElementById("modal-review").textContent = movie.review || "No written thoughts yet.";
 
       const posterBox = document.getElementById("modal-poster");
@@ -1186,24 +1404,57 @@ const AVATAR_SRC = "avatar.jpg";
 
     function closeReviewModal() {
       reviewModal.classList.remove("is-open");
-      activeMovieId = null;
     }
 
-    reviewClose.addEventListener("click", closeReviewModal);
-    reviewModal.addEventListener("click", (e) => {
-      if (e.target === reviewModal) closeReviewModal();
+    reviewClose.addEventListener("click", () => {
+      activeMovieId = null;
+      closeReviewModal();
     });
+
+    reviewModal.addEventListener("click", (e) => {
+      if (e.target === reviewModal) {
+        activeMovieId = null;
+        closeReviewModal();
+      }
+    });
+
+    // Confirm Delete Modal
+    const confirmModal = document.getElementById("confirm-modal");
+    const confirmText = document.getElementById("confirm-text");
+    const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
+    const confirmYesBtn = document.getElementById("confirm-yes-btn");
 
     deleteMovieBtn.addEventListener("click", () => {
       if (!activeMovieId) return;
+      const target = movies.find((m) => m.id === activeMovieId);
+      confirmText.textContent = target
+        ? `Are you sure you want to delete "${target.title}"?`
+        : "Are you sure you want to delete this entry?";
+      confirmModal.classList.add("is-open");
+    });
+
+    confirmCancelBtn.addEventListener("click", () => {
+      confirmModal.classList.remove("is-open");
+    });
+
+    confirmModal.addEventListener("click", (e) => {
+      if (e.target === confirmModal) confirmModal.classList.remove("is-open");
+    });
+
+    confirmYesBtn.addEventListener("click", () => {
+      if (!activeMovieId) return;
       movies = movies.filter((m) => m.id !== activeMovieId);
       saveMovies(movies);
+      activeMovieId = null;
+      confirmModal.classList.remove("is-open");
       closeReviewModal();
       renderAll();
     });
 
-    // Log Modal & Form
+    // Log & Edit Modal
     const logModal = document.getElementById("log-modal");
+    const logTitle = document.getElementById("log-title");
+    const submitMovieBtn = document.getElementById("submit-movie-btn");
     const openLogBtn = document.getElementById("open-log-btn");
     const logClose = document.getElementById("log-close");
     const cancelLogBtn = document.getElementById("cancel-log-btn");
@@ -1212,22 +1463,50 @@ const AVATAR_SRC = "avatar.jpg";
     const posterNameInput = document.getElementById("poster-name-input");
     const watchDateInput = document.getElementById("watch-date-input");
 
-    function openLogModal() {
+    function openLogModal(movieToEdit = null) {
       uploadedDataUrl = "";
       movieForm.reset();
-      watchDateInput.valueAsDate = new Date();
+
+      if (movieToEdit) {
+        editingMovieId = movieToEdit.id;
+        logTitle.textContent = "Edit Entry";
+        submitMovieBtn.textContent = "Save Changes";
+        document.getElementById("movie-title-input").value = movieToEdit.title || "";
+        posterNameInput.value = movieToEdit.fileName || "";
+        document.getElementById("year-input").value = movieToEdit.year || "";
+        watchDateInput.value = movieToEdit.watchedDate || "";
+        document.getElementById("director-input").value = movieToEdit.director || "";
+        document.getElementById("rating-input").value = String(movieToEdit.rating ?? 5);
+        document.getElementById("thoughts-input").value = movieToEdit.review || "";
+        document.getElementById("favorite-input").checked = Boolean(movieToEdit.favorite);
+      } else {
+        editingMovieId = null;
+        logTitle.textContent = "Log a New Movie";
+        submitMovieBtn.textContent = "Save to Diary";
+        watchDateInput.valueAsDate = new Date();
+      }
+
       logModal.classList.add("is-open");
     }
 
     function closeLogModal() {
+      editingMovieId = null;
       logModal.classList.remove("is-open");
     }
 
-    openLogBtn.addEventListener("click", openLogModal);
+    openLogBtn.addEventListener("click", () => openLogModal(null));
     logClose.addEventListener("click", closeLogModal);
     cancelLogBtn.addEventListener("click", closeLogModal);
     logModal.addEventListener("click", (e) => {
       if (e.target === logModal) closeLogModal();
+    });
+
+    editMovieBtn.addEventListener("click", () => {
+      if (!activeMovieId) return;
+      const target = movies.find((m) => m.id === activeMovieId);
+      if (!target) return;
+      closeReviewModal();
+      openLogModal(target);
     });
 
     posterFileInput.addEventListener("change", (e) => {
@@ -1247,20 +1526,52 @@ const AVATAR_SRC = "avatar.jpg";
       if (!title) return;
 
       const typedPath = posterNameInput.value.trim();
-      const newMovie = {
-        id: "movie-" + Date.now(),
-        title,
-        year: Number(document.getElementById("year-input").value) || "",
-        director: document.getElementById("director-input").value.trim(),
-        watchedDate: watchDateInput.value,
-        rating: Number(document.getElementById("rating-input").value),
-        posterSrc: uploadedDataUrl || typedPath,
-        fileName: typedPath,
-        favorite: document.getElementById("favorite-input").checked,
-        review: document.getElementById("thoughts-input").value.trim()
-      };
+      const yearVal = Number(document.getElementById("year-input").value) || "";
+      const directorVal = document.getElementById("director-input").value.trim();
+      const dateVal = watchDateInput.value;
+      const ratingVal = Number(document.getElementById("rating-input").value);
+      const favoriteVal = document.getElementById("favorite-input").checked;
+      const reviewVal = document.getElementById("thoughts-input").value.trim();
 
-      movies.unshift(newMovie);
+      if (editingMovieId) {
+        const idx = movies.findIndex((m) => m.id === editingMovieId);
+        if (idx !== -1) {
+          const existing = movies[idx];
+          let nextPosterSrc = existing.posterSrc;
+          if (uploadedDataUrl) {
+            nextPosterSrc = uploadedDataUrl;
+          } else if (typedPath !== (existing.fileName || "")) {
+            nextPosterSrc = typedPath;
+          }
+
+          movies[idx] = {
+            ...existing,
+            title,
+            year: yearVal,
+            director: directorVal,
+            watchedDate: dateVal,
+            rating: ratingVal,
+            posterSrc: nextPosterSrc,
+            fileName: typedPath,
+            favorite: favoriteVal,
+            review: reviewVal
+          };
+        }
+      } else {
+        movies.unshift({
+          id: "movie-" + Date.now(),
+          title,
+          year: yearVal,
+          director: directorVal,
+          watchedDate: dateVal,
+          rating: ratingVal,
+          posterSrc: uploadedDataUrl || typedPath,
+          fileName: typedPath,
+          favorite: favoriteVal,
+          review: reviewVal
+        });
+      }
+
       saveMovies(movies);
       closeLogModal();
       renderAll();
@@ -1272,9 +1583,10 @@ const AVATAR_SRC = "avatar.jpg";
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "velvet-reel-backup.json";
+      a.download = "my-velvet-cinema-backup.json";
       a.click();
       URL.revokeObjectURL(url);
+      closeSidebar();
     });
 
     document.getElementById("import-file").addEventListener("change", (e) => {
@@ -1288,6 +1600,7 @@ const AVATAR_SRC = "avatar.jpg";
             movies = imported;
             saveMovies(movies);
             renderAll();
+            closeSidebar();
           }
         } catch {
           alert("Could not read that backup file.");
@@ -1299,8 +1612,14 @@ const AVATAR_SRC = "avatar.jpg";
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (logModal.classList.contains("is-open")) closeLogModal();
-        if (reviewModal.classList.contains("is-open")) closeReviewModal();
+        if (confirmModal.classList.contains("is-open")) confirmModal.classList.remove("is-open");
+        else if (logModal.classList.contains("is-open")) closeLogModal();
+        else if (reviewModal.classList.contains("is-open")) {
+          activeMovieId = null;
+          closeReviewModal();
+        } else if (sidebarDrawer.classList.contains("is-open")) {
+          closeSidebar();
+        }
       }
     });
 
@@ -1332,7 +1651,7 @@ const AVATAR_SRC = "avatar.jpg";
       favGrid.innerHTML = "";
       diaryGrid.innerHTML = "";
 
-      const favs = movies.filter((m) => m.favorite).slice(0, 4);
+      const favs = movies.filter((m) => m.favorite).slice(0, 5);
       favs.forEach((m) => favGrid.appendChild(buildCard(m)));
       movies.forEach((m) => diaryGrid.appendChild(buildCard(m)));
       diaryCount.textContent = `${movies.length} ${movies.length === 1 ? "film" : "films"} logged · Click any poster to expand thoughts`;
