@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Velvet Cinema — Personal Film Diary (MVC-v4)</title>
+  <title>My Velvet Cinema — Personal Film Diary (MVC-v5)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -575,6 +575,22 @@
       font-size: 0.8rem;
       letter-spacing: 0.08em;
       color: var(--accent-gold);
+    }
+
+    .import-banner {
+      display: none;
+      margin-bottom: 24px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-glow);
+      color: var(--accent-gold);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .import-banner.is-visible {
+      display: block;
     }
 
     /* Sections */
@@ -1294,7 +1310,7 @@
         <div id="topbar-avatar-inner" class="topbar-avatar-inner">V</div>
       </div>
 
-      <span class="version-tag">MVC-v4</span>
+      <span class="version-tag">MVC-v5</span>
     </div>
 
     <div class="top-right">
@@ -1350,7 +1366,7 @@
     <button id="restore-defaults-btn" class="btn sidebar-item" type="button">Restore Default Films</button>
 
     <div class="sidebar-footer">
-      Build <strong>MVC-v4</strong> · Trakt Auto-Poster + Local Diary.
+      Build <strong>MVC-v5</strong> · Trakt CSV Poster Matcher + Local Diary.
     </div>
   </aside>
 
@@ -1363,6 +1379,8 @@
         <span class="quote-author">― Dead Poets Society</span>
       </p>
     </header>
+
+    <div id="import-banner" class="import-banner" role="status" aria-live="polite"></div>
 
     <!-- Main Home View -->
     <main id="home-view" class="home-view">
@@ -1571,16 +1589,16 @@
   </div>
 
   <script>
-    const VERSION_CODE = "MVC-v4";
+    const VERSION_CODE = "MVC-v5";
     const PROFILE_NAME = "Velvet Viewer";
     const AVATAR_SRC = "avatar.jpg";
 
     // Paste your Trakt Client ID here to enable automatic movie search & default posters:
-    const TRAKT_CLIENT_ID = "4KJUv1JP-DSDKjuI1bBjER6yl8wrukzj_j3wSP67vbk";
+    const TRAKT_CLIENT_ID = "";
 
-    const THEME_STORAGE_KEY = "mvc_v4_theme";
-    const BG_STORAGE_KEY = "mvc_v4_backgrounds";
-    const MOVIES_STORAGE_KEY = "mvc_v4_movies";
+    const THEME_STORAGE_KEY = "mvc_v5_theme";
+    const BG_STORAGE_KEY = "mvc_v5_backgrounds";
+    const MOVIES_STORAGE_KEY = "mvc_v5_movies";
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -2117,11 +2135,54 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // Trakt Movie Search & Default Poster Auto-Fill
+    // Trakt Movie Search & Poster Matching
     const traktSearchInput = document.getElementById("trakt-search-input");
     const traktResultsBox = document.getElementById("trakt-results");
     const traktStatus = document.getElementById("trakt-status");
+    const importBanner = document.getElementById("import-banner");
     let traktDebounceTimer = null;
+
+    function normalizeTraktPosterUrl(rawUrl) {
+      if (!rawUrl) return "";
+      return rawUrl.startsWith("http") ? rawUrl : "https://" + rawUrl;
+    }
+
+    async function fetchTraktCandidates(query) {
+      if (!TRAKT_CLIENT_ID || !query.trim()) return [];
+      const url = `https://api.trakt.tv/search/movie?query=${encodeURIComponent(query.trim())}&extended=full,images`;
+      const response = await fetch(url, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "trakt-api-version": "2",
+          "trakt-api-key": TRAKT_CLIENT_ID
+        }
+      });
+      if (!response.ok) return [];
+      const data = await response.json();
+      if (!Array.isArray(data)) return [];
+      return data.map((entry) => {
+        const m = entry.movie || {};
+        const posterList = m.images?.poster || [];
+        return {
+          title: m.title || "",
+          year: Number(m.year) || "",
+          posterUrl: normalizeTraktPosterUrl(posterList[0] || "")
+        };
+      });
+    }
+
+    async function findBestTraktPoster(title, year) {
+      const candidates = await fetchTraktCandidates(title);
+      const withPosters = candidates.filter((c) => Boolean(c.posterUrl));
+      if (withPosters.length === 0) return "";
+
+      if (year) {
+        const exactYear = withPosters.find((c) => Number(c.year) === Number(year));
+        if (exactYear) return exactYear.posterUrl;
+      }
+      return withPosters[0].posterUrl;
+    }
 
     async function searchTraktMovies(query) {
       const clean = query.trim();
@@ -2139,36 +2200,7 @@
 
       traktStatus.textContent = "Searching...";
       try {
-        const url = `https://api.trakt.tv/search/movie?query=${encodeURIComponent(clean)}&extended=full,images`;
-        const response = await fetch(url, {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            "trakt-api-version": "2",
-            "trakt-api-key": TRAKT_CLIENT_ID
-          }
-        });
-
-        if (!response.ok) {
-          traktStatus.textContent = "Trakt lookup failed";
-          return;
-        }
-
-        const data = await response.json();
-        const items = data.slice(0, 6).map((entry) => {
-          const m = entry.movie || {};
-          const posterList = m.images?.poster || [];
-          let posterUrl = posterList[0] || "";
-          if (posterUrl && !posterUrl.startsWith("http")) {
-            posterUrl = "https://" + posterUrl;
-          }
-          return {
-            title: m.title || "",
-            year: m.year || "",
-            posterUrl
-          };
-        });
-
+        const items = (await fetchTraktCandidates(clean)).slice(0, 6);
         traktResultsBox.innerHTML = "";
         if (items.length === 0) {
           traktStatus.textContent = "No results";
@@ -2224,7 +2256,7 @@
       }, 340);
     });
 
-    // Letterboxd CSV Parser
+    // Letterboxd CSV Parser + Automatic Trakt Poster Matching
     function parseCsvRows(text) {
       const rows = [];
       let currentRow = [];
@@ -2275,13 +2307,58 @@
       return rows;
     }
 
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    async function matchPostersForImportedEntries(entries) {
+      if (!TRAKT_CLIENT_ID || entries.length === 0) return 0;
+
+      let matchedCount = 0;
+      importBanner.classList.add("is-visible");
+
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        importBanner.textContent = `Matching Trakt posters for imported films (${i + 1} / ${entries.length})...`;
+
+        if (!entry.posterSrc && !entry.fileName) {
+          try {
+            const posterUrl = await findBestTraktPoster(entry.title, entry.year);
+            if (posterUrl) {
+              const target = movies.find((m) => m.id === entry.id);
+              if (target) {
+                target.posterSrc = posterUrl;
+                target.fileName = posterUrl;
+                matchedCount++;
+              }
+            }
+          } catch {
+            // Continue smoothly if a single lookup fails
+          }
+        }
+
+        if (i < entries.length - 1) {
+          await sleep(240);
+        }
+      }
+
+      saveMovies(movies);
+      renderAll();
+      importBanner.textContent = `Letterboxd import complete: matched ${matchedCount} of ${entries.length} film poster(s) via Trakt.`;
+      setTimeout(() => {
+        importBanner.classList.remove("is-visible");
+      }, 6000);
+
+      return matchedCount;
+    }
+
     function importLetterboxdCsvText(csvText) {
       const rows = parseCsvRows(csvText.replace(/^\uFEFF/, ""));
-      if (rows.length < 2) return 0;
+      if (rows.length < 2) return [];
 
       const headers = rows[0].map((h) => h.trim().toLowerCase());
       const nameIdx = headers.indexOf("name");
-      if (nameIdx === -1) return 0;
+      if (nameIdx === -1) return [];
 
       const yearIdx = headers.indexOf("year");
       const ratingIdx = headers.indexOf("rating");
@@ -2324,9 +2401,10 @@
         movies = importedEntries.concat(movies);
         saveMovies(movies);
         renderAll();
+        matchPostersForImportedEntries(importedEntries);
       }
 
-      return importedEntries.length;
+      return importedEntries;
     }
 
     document.getElementById("letterboxd-csv-file").addEventListener("change", (e) => {
@@ -2334,10 +2412,14 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        const count = importLetterboxdCsvText(String(reader.result || ""));
+        const imported = importLetterboxdCsvText(String(reader.result || ""));
         closeSidebar();
-        if (count > 0) {
-          alert(`Imported ${count} movie entries from ${file.name}.`);
+        if (imported.length > 0) {
+          alert(
+            TRAKT_CLIENT_ID
+              ? `Imported ${imported.length} movie(s) from ${file.name}. Matching Trakt posters now...`
+              : `Imported ${imported.length} movie(s) from ${file.name}. (Set TRAKT_CLIENT_ID in code to auto-match posters.)`
+          );
         } else {
           alert("No movie rows found. Try diary.csv, ratings.csv, or watched.csv from your Letterboxd export.");
         }
