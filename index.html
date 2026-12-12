@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Velvet Cinema — Personal Film Diary (MVC-v5)</title>
+  <title>My Velvet Cinema — Personal Film Diary (MVC-v6)</title>
+  <link rel="icon" type="image/jpeg" href="velvetcake.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -12,16 +13,15 @@
   />
   <style>
     :root {
-      /* Default Theme: 1. Red (Velvet) */
       --bg-base: #120509;
       --bg-grad-1: rgba(128, 20, 44, 0.42);
       --bg-grad-2: rgba(92, 12, 32, 0.35);
       --bg-end: #100307;
       --surface-card: #1d0810;
-      --surface-card-75: rgba(29, 8, 16, 0.75);
+      --surface-card-65: rgba(29, 8, 16, 0.65);
       --surface-elevated: #2c0c18;
       --surface-input: #16040a;
-      --surface-input-75: rgba(22, 4, 10, 0.75);
+      --surface-input-65: rgba(22, 4, 10, 0.65);
       --border-velvet: rgba(212, 163, 115, 0.22);
       --border-glow: rgba(240, 194, 139, 0.55);
       --text-primary: #f7efe8;
@@ -30,7 +30,7 @@
       --accent-gold-soft: rgba(230, 184, 125, 0.14);
       --accent-pink: #ff6fa5;
       --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.55);
-      --topbar-bg: rgba(18, 5, 9, 0.84);
+      --topbar-bg: rgba(18, 5, 9, 0.86);
       --custom-bg-image: none;
     }
 
@@ -40,10 +40,10 @@
       --bg-grad-2: rgba(16, 40, 82, 0.38);
       --bg-end: #050c18;
       --surface-card: #0d1d36;
-      --surface-card-75: rgba(13, 29, 54, 0.75);
+      --surface-card-65: rgba(13, 29, 54, 0.65);
       --surface-elevated: #142a4d;
       --surface-input: #091426;
-      --surface-input-75: rgba(9, 20, 38, 0.75);
+      --surface-input-65: rgba(9, 20, 38, 0.65);
       --border-velvet: rgba(154, 194, 240, 0.24);
       --border-glow: rgba(186, 216, 252, 0.55);
       --text-primary: #eef4fc;
@@ -51,7 +51,7 @@
       --accent-gold: #9ec5f8;
       --accent-gold-soft: rgba(158, 197, 248, 0.14);
       --shadow-card: 0 14px 34px rgba(2, 7, 16, 0.65);
-      --topbar-bg: rgba(7, 17, 34, 0.86);
+      --topbar-bg: rgba(7, 17, 34, 0.88);
     }
 
     body[data-theme="black"] {
@@ -60,10 +60,10 @@
       --bg-grad-2: rgba(48, 50, 56, 0.32);
       --bg-end: #121316;
       --surface-card: #1f2126;
-      --surface-card-75: rgba(31, 33, 38, 0.75);
+      --surface-card-65: rgba(31, 33, 38, 0.65);
       --surface-elevated: #2a2d34;
       --surface-input: #141518;
-      --surface-input-75: rgba(20, 21, 24, 0.75);
+      --surface-input-65: rgba(20, 21, 24, 0.65);
       --border-velvet: rgba(220, 215, 206, 0.18);
       --border-glow: rgba(235, 226, 208, 0.48);
       --text-primary: #f2f0ec;
@@ -71,7 +71,7 @@
       --accent-gold: #dfc396;
       --accent-gold-soft: rgba(223, 195, 150, 0.14);
       --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.5);
-      --topbar-bg: rgba(22, 23, 26, 0.88);
+      --topbar-bg: rgba(22, 23, 26, 0.9);
     }
 
     body[data-theme="white"] {
@@ -80,10 +80,10 @@
       --bg-grad-2: transparent;
       --bg-end: #fbfaf7;
       --surface-card: #ffffff;
-      --surface-card-75: rgba(255, 255, 255, 0.75);
+      --surface-card-65: rgba(255, 255, 255, 0.65);
       --surface-elevated: #f5f2ec;
       --surface-input: #f7f5f0;
-      --surface-input-75: rgba(247, 245, 240, 0.75);
+      --surface-input-65: rgba(247, 245, 240, 0.65);
       --border-velvet: rgba(45, 36, 32, 0.16);
       --border-glow: rgba(45, 36, 32, 0.38);
       --text-primary: #231c1a;
@@ -91,7 +91,7 @@
       --accent-gold: #8c5c2b;
       --accent-gold-soft: rgba(140, 92, 43, 0.1);
       --shadow-card: 0 10px 26px rgba(35, 28, 26, 0.08);
-      --topbar-bg: rgba(251, 250, 247, 0.9);
+      --topbar-bg: rgba(251, 250, 247, 0.92);
     }
 
     body[data-theme="pink"] {
@@ -100,10 +100,10 @@
       --bg-grad-2: rgba(232, 132, 176, 0.28);
       --bg-end: #220e17;
       --surface-card: #381826;
-      --surface-card-75: rgba(56, 24, 38, 0.75);
+      --surface-card-65: rgba(56, 24, 38, 0.65);
       --surface-elevated: #492032;
       --surface-input: #240f18;
-      --surface-input-75: rgba(36, 15, 24, 0.75);
+      --surface-input-65: rgba(36, 15, 24, 0.65);
       --border-velvet: rgba(255, 194, 220, 0.28);
       --border-glow: rgba(255, 214, 232, 0.62);
       --text-primary: #fff6fa;
@@ -111,7 +111,7 @@
       --accent-gold: #ffc2dc;
       --accent-gold-soft: rgba(255, 194, 220, 0.16);
       --shadow-card: 0 14px 34px rgba(24, 7, 14, 0.5);
-      --topbar-bg: rgba(42, 19, 29, 0.88);
+      --topbar-bg: rgba(42, 19, 29, 0.9);
     }
 
     * {
@@ -136,7 +136,7 @@
 
     body.has-custom-bg {
       background-image:
-        linear-gradient(180deg, rgba(14, 4, 8, 0.45), rgba(14, 4, 8, 0.58)),
+        linear-gradient(180deg, rgba(14, 4, 8, 0.42), rgba(14, 4, 8, 0.56)),
         var(--custom-bg-image);
       background-size: cover;
       background-position: center;
@@ -144,22 +144,6 @@
       background-attachment: fixed;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.04;
-      background-image: radial-gradient(#ffffff 0.6px, transparent 0.6px);
-      background-size: 4px 4px;
-      z-index: 0;
-    }
-
-    body.has-custom-bg::before {
-      display: none;
-    }
-
-    /* Hover trigger strip on left edge for desktop pointer devices */
     .hover-edge-zone {
       position: fixed;
       top: 0;
@@ -183,25 +167,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 12px 24px;
+      gap: 12px;
+      padding: 11px 22px;
       background: var(--topbar-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-velvet);
+      flex-wrap: wrap;
     }
 
     .top-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       border: 1px solid var(--border-velvet);
       background: var(--surface-elevated);
       color: var(--text-primary);
@@ -218,15 +203,13 @@
       transform: translateY(-1px);
     }
 
-    /* Circular Avatar right next to sidebar icon (non-clickable) */
     .topbar-avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       padding: 2px;
       background: linear-gradient(135deg, var(--accent-gold), rgba(140, 24, 50, 0.85));
       flex-shrink: 0;
-      pointer-events: none;
       user-select: none;
     }
 
@@ -239,10 +222,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--accent-gold);
+      font-size: 0.72rem;
+      color: var(--text-muted);
     }
 
     .topbar-avatar-inner img {
@@ -263,19 +244,40 @@
       white-space: nowrap;
     }
 
+    .top-center-search {
+      flex: 1 1 200px;
+      max-width: 280px;
+    }
+
+    .top-search-input {
+      width: 100%;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-velvet);
+      background: var(--surface-input);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.82rem;
+    }
+
+    .top-search-input:focus {
+      outline: none;
+      border-color: var(--border-glow);
+    }
+
     .top-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
 
     .btn {
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--border-velvet);
       background: var(--surface-elevated);
@@ -285,7 +287,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       white-space: nowrap;
     }
 
@@ -335,7 +337,6 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
     .toggle-btn:hover {
@@ -365,16 +366,16 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 300px;
-      max-width: 86vw;
+      width: 310px;
+      max-width: 88vw;
       z-index: 160;
       background: var(--surface-card);
       border-right: 1px solid var(--border-glow);
       box-shadow: 20px 0 50px rgba(0, 0, 0, 0.65);
-      padding: 22px 18px;
+      padding: 20px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       overflow-y: auto;
       transform: translateX(-102%);
       transition: transform 0.26s ease;
@@ -388,8 +389,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 4px;
+      padding-bottom: 10px;
+      margin-bottom: 2px;
       border-bottom: 1px solid var(--border-velvet);
     }
 
@@ -403,20 +404,19 @@
     .sidebar-item {
       width: 100%;
       justify-content: flex-start;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.86rem;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 0.84rem;
       text-align: left;
     }
 
-    /* Theme Color Swatches Row */
     .theme-swatches {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       padding: 8px 12px;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--surface-input);
       border: 1px solid var(--border-velvet);
     }
@@ -426,16 +426,11 @@
     }
 
     .swatch-circle {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.35);
       cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-    }
-
-    .swatch-circle:hover {
-      transform: scale(1.1);
     }
 
     .swatch-circle.is-selected {
@@ -449,13 +444,12 @@
     .swatch-white { background: #fbfaf7; border-color: rgba(0, 0, 0, 0.25); }
     .swatch-pink { background: #f59ec4; }
 
-    /* Background Panel inside Sidebar */
     .bg-panel {
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--surface-input);
       border: 1px solid var(--border-velvet);
     }
@@ -512,9 +506,9 @@
 
     .sidebar-footer {
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border-velvet);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
 
@@ -524,13 +518,13 @@
       z-index: 1;
       max-width: 1140px;
       margin: 0 auto;
-      padding: 36px 24px 84px;
+      padding: 32px 24px 84px;
     }
 
     header {
       text-align: center;
-      padding-bottom: 34px;
-      margin-bottom: 36px;
+      padding-bottom: 30px;
+      margin-bottom: 32px;
       border-bottom: 1px solid var(--border-velvet);
     }
 
@@ -545,16 +539,15 @@
       border: 1px solid var(--border-velvet);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
       font-weight: 600;
-      letter-spacing: 0.02em;
       line-height: 1.1;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .quote-subtitle {
@@ -563,7 +556,7 @@
       color: var(--text-muted);
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-size: clamp(1.08rem, 2.2vw, 1.26rem);
+      font-size: clamp(1.06rem, 2.1vw, 1.24rem);
       line-height: 1.55;
     }
 
@@ -572,14 +565,14 @@
       margin-top: 6px;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-style: normal;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.08em;
       color: var(--accent-gold);
     }
 
     .import-banner {
       display: none;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       padding: 10px 16px;
       border-radius: 12px;
       background: var(--surface-elevated);
@@ -593,19 +586,12 @@
       display: block;
     }
 
-    /* Sections */
+    .view-panel.is-hidden {
+      display: none;
+    }
+
     section {
-      margin-bottom: 48px;
-    }
-
-    #favorites-section {
-      margin-top: 0;
-    }
-
-    #favorites-section .section-header {
-      border-bottom: none;
-      padding-bottom: 0;
-      margin-bottom: 20px;
+      margin-bottom: 44px;
     }
 
     .section-header {
@@ -614,9 +600,15 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-velvet);
+    }
+
+    #favorites-section .section-header,
+    #fav-shows-section .section-header {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     .section-heading {
@@ -635,7 +627,7 @@
     }
 
     .watched-search-input {
-      width: 210px;
+      width: 200px;
       padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border-velvet);
@@ -650,10 +642,6 @@
       border-color: var(--border-glow);
     }
 
-    .watched-search-input::placeholder {
-      color: var(--text-muted);
-    }
-
     .sort-select {
       padding: 6px 12px;
       border-radius: 999px;
@@ -665,11 +653,6 @@
       cursor: pointer;
     }
 
-    .sort-select:focus {
-      outline: none;
-      border-color: var(--border-glow);
-    }
-
     .collapsible-content.is-collapsed {
       display: none;
     }
@@ -677,10 +660,9 @@
     .empty-note {
       font-size: 0.86rem;
       color: var(--text-muted);
-      padding: 12px 0;
+      padding: 10px 0;
     }
 
-    /* 5 Favorite Films Row */
     .favorites-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -690,7 +672,7 @@
     .poster-wall-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 24px;
+      gap: 22px;
     }
 
     .movie-card {
@@ -700,7 +682,7 @@
       overflow: hidden;
       cursor: pointer;
       box-shadow: var(--shadow-card);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease;
       display: flex;
       flex-direction: column;
       text-align: left;
@@ -710,7 +692,7 @@
 
     .movie-card:hover,
     .movie-card:focus-visible {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: var(--border-glow);
       outline: none;
     }
@@ -728,17 +710,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .movie-card:hover .poster-frame img {
-      transform: scale(1.04);
     }
 
     .poster-fallback {
       width: 100%;
       height: 100%;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -749,7 +726,7 @@
 
     .fallback-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 600;
       line-height: 1.2;
       margin-bottom: 6px;
@@ -757,28 +734,28 @@
 
     .fallback-meta {
       font-size: 0.72rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-gold);
     }
 
     .card-body {
-      padding: 13px 14px 15px;
+      padding: 12px 14px 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex: 1;
     }
 
     .movie-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 600;
       line-height: 1.2;
     }
 
     .movie-meta {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
@@ -788,32 +765,88 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .stars {
       color: var(--accent-gold);
-      letter-spacing: 0.06em;
     }
 
     .pink-heart {
       color: var(--accent-pink);
-      font-size: 0.92rem;
     }
 
-    /* Monthly Calendar View (75% Opacity so background shows through) */
-    .calendar-view.is-hidden,
-    .home-view.is-hidden {
-      display: none;
+    /* Lists View */
+    .lists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
     }
 
+    .list-box {
+      background: var(--surface-card);
+      border: 1px solid var(--border-velvet);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .list-box-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .list-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+
+    .list-item-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface-input);
+    }
+
+    /* Top-Bar Browse Matches View ("SHOWING MATCHES FOR 'movie name'") */
+    .browse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .browse-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-velvet);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .browse-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    /* Calendar View (65% Opacity so background shows through) */
     .calendar-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
@@ -825,26 +858,26 @@
     }
 
     .calendar-month-block {
-      background: var(--surface-card-75);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: var(--surface-card-65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--border-velvet);
       border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 22px;
+      padding: 18px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-card);
     }
 
     .calendar-month-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 600;
       color: var(--accent-gold);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .calendar-empty-month {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       font-style: italic;
     }
@@ -855,9 +888,8 @@
       gap: 8px;
       margin-bottom: 8px;
       text-align: center;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
@@ -869,11 +901,11 @@
     }
 
     .cal-day {
-      min-height: 90px;
-      background: var(--surface-input-75);
+      min-height: 88px;
+      background: var(--surface-input-65);
       border: 1px solid var(--border-velvet);
       border-radius: 10px;
-      padding: 8px;
+      padding: 7px;
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -885,7 +917,7 @@
     }
 
     .cal-day-num {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -895,17 +927,11 @@
       background: var(--accent-gold-soft);
       color: var(--text-primary);
       border-radius: 6px;
-      padding: 4px 6px;
+      padding: 3px 6px;
       font: inherit;
-      font-size: 0.73rem;
-      line-height: 1.25;
+      font-size: 0.72rem;
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.2s ease;
-    }
-
-    .cal-movie-chip:hover {
-      border-color: var(--border-glow);
     }
 
     /* Modals */
@@ -938,18 +964,62 @@
       padding: 28px;
     }
 
+    /* 25% larger entry window (560px -> 700px) */
+    .form-panel {
+      max-width: 700px;
+      padding: 34px;
+    }
+
+    .guide-panel {
+      max-width: 680px;
+    }
+
+    .guide-list {
+      margin: 10px 0 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .view-banner-img {
+      width: 100%;
+      aspect-ratio: 16 / 6;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border-velvet);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .entry-banner-preview-wrap {
+      margin-top: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .entry-banner-preview-wrap.is-visible {
+      display: flex;
+    }
+
+    .entry-banner-preview {
+      width: 100%;
+      max-height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border-velvet);
+    }
+
     .review-panel {
       display: grid;
       grid-template-columns: 200px 1fr;
       gap: 24px;
     }
 
-    .form-panel {
-      max-width: 560px;
-    }
-
     .confirm-panel {
-      max-width: 420px;
+      max-width: 440px;
       text-align: center;
     }
 
@@ -965,10 +1035,6 @@
       color: var(--text-primary);
       font-size: 1.2rem;
       cursor: pointer;
-    }
-
-    .modal-close:hover {
-      border-color: var(--border-glow);
     }
 
     .modal-poster {
@@ -1040,13 +1106,11 @@
     .form-hint {
       font-size: 0.82rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    /* Trakt Search inside Log/Edit Modal */
     .trakt-search-box {
-      position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding: 12px;
       border-radius: 12px;
       background: var(--surface-elevated);
@@ -1074,7 +1138,7 @@
       display: none;
       flex-direction: column;
       gap: 6px;
-      max-height: 220px;
+      max-height: 210px;
       overflow-y: auto;
     }
 
@@ -1096,7 +1160,6 @@
       font: inherit;
       font-size: 0.84rem;
       cursor: pointer;
-      transition: border-color 0.18s ease;
     }
 
     .trakt-result-btn:hover {
@@ -1108,12 +1171,11 @@
       height: 45px;
       border-radius: 4px;
       object-fit: cover;
-      background: var(--surface-elevated);
       flex-shrink: 0;
     }
 
     .trakt-result-meta {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
 
@@ -1137,7 +1199,6 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--accent-gold);
-      letter-spacing: 0.04em;
     }
 
     input[type="text"],
@@ -1156,24 +1217,11 @@
       font-size: 0.9rem;
     }
 
-    input[type="file"] {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--border-glow);
-    }
-
     textarea {
       min-height: 105px;
       resize: vertical;
     }
 
-    /* Heart & Crown Icon Toggles */
     .icon-toggles-row {
       display: flex;
       align-items: center;
@@ -1195,11 +1243,6 @@
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .toggle-icon-btn:hover {
-      border-color: var(--border-glow);
     }
 
     .toggle-icon-btn.is-liked {
@@ -1229,6 +1272,7 @@
       display: flex;
       justify-content: flex-end;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     @media (max-width: 960px) {
@@ -1237,54 +1281,13 @@
       }
     }
 
-    @media (max-width: 680px) {
-      .top-bar {
-        padding: 10px 14px;
-      }
-
-      .version-tag {
-        display: none;
-      }
-
-      .watched-search-input {
-        width: 165px;
-      }
-
-      .calendar-days,
-      .calendar-weekdays {
-        gap: 4px;
-      }
-
-      .cal-day {
-        min-height: 70px;
-        padding: 5px;
-      }
-    }
-
     @media (max-width: 580px) {
       .favorites-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
       .review-panel {
         grid-template-columns: 1fr;
-        padding: 22px;
       }
-
-      .modal-poster {
-        max-width: 180px;
-        margin: 0 auto;
-      }
-
-      .modal-details {
-        padding-right: 0;
-        text-align: center;
-      }
-
-      .modal-review {
-        text-align: left;
-      }
-
       .form-grid {
         grid-template-columns: 1fr;
       }
@@ -1292,10 +1295,8 @@
   </style>
 </head>
 <body data-theme="red">
-  <!-- Hover edge zone for pointer devices -->
   <div id="hover-edge-zone" class="hover-edge-zone" aria-hidden="true"></div>
 
-  <!-- Top Navigation Bar -->
   <nav class="top-bar" aria-label="Primary actions">
     <div class="top-left">
       <button id="sidebar-open-btn" class="icon-btn" type="button" aria-label="Open menu" title="Menu">
@@ -1306,17 +1307,30 @@
         </svg>
       </button>
 
-      <div class="topbar-avatar" aria-label="User profile icon">
-        <div id="topbar-avatar-inner" class="topbar-avatar-inner">V</div>
+      <div class="topbar-avatar" aria-label="User avatar">
+        <div id="topbar-avatar-inner" class="topbar-avatar-inner"></div>
       </div>
 
-      <span class="version-tag">MVC-v5</span>
+      <span class="version-tag">MVC-v6</span>
+    </div>
+
+    <div class="top-center-search">
+      <input
+        id="top-browse-search"
+        class="top-search-input"
+        type="search"
+        placeholder="Browse movies (Trakt)..."
+        aria-label="Browse movies on Trakt"
+        autocomplete="off"
+      />
     </div>
 
     <div class="top-right">
-      <button id="home-nav-btn" class="btn is-active" type="button">Home</button>
-      <button id="calendar-nav-btn" class="btn" type="button">Calendar</button>
-      <button id="open-log-btn" class="btn btn-primary" type="button">+ Log a Movie</button>
+      <button id="home-nav-btn" class="btn is-active" type="button" data-view="home">Movies</button>
+      <button id="shows-nav-btn" class="btn" type="button" data-view="shows">Shows</button>
+      <button id="lists-nav-btn" class="btn" type="button" data-view="lists">Lists</button>
+      <button id="calendar-nav-btn" class="btn" type="button" data-view="calendar">Calendar</button>
+      <button id="open-log-btn" class="btn btn-primary" type="button">+ Log Entry</button>
     </div>
   </nav>
 
@@ -1328,23 +1342,26 @@
       <button id="sidebar-close-btn" class="icon-btn" type="button" aria-label="Close menu">&times;</button>
     </div>
 
-    <!-- Change Theme Toggle + Circle Swatches -->
+    <button id="open-guide-btn" class="btn sidebar-item" type="button">User Guide</button>
+
+    <label for="avatar-upload-input" class="btn sidebar-item" style="margin:0;">Upload Avatar Icon</label>
+    <input id="avatar-upload-input" type="file" accept="image/*" hidden />
+
     <button id="change-theme-toggle" class="btn sidebar-item" type="button" aria-expanded="false">
       Change Theme
     </button>
-    <div id="theme-swatches" class="theme-swatches" aria-label="Color themes">
-      <button class="swatch-circle swatch-red" type="button" data-theme-choice="red" aria-label="Theme 1"></button>
-      <button class="swatch-circle swatch-blue" type="button" data-theme-choice="blue" aria-label="Theme 2"></button>
-      <button class="swatch-circle swatch-black" type="button" data-theme-choice="black" aria-label="Theme 3"></button>
-      <button class="swatch-circle swatch-white" type="button" data-theme-choice="white" aria-label="Theme 4"></button>
-      <button class="swatch-circle swatch-pink" type="button" data-theme-choice="pink" aria-label="Theme 5"></button>
+    <div id="theme-swatches" class="theme-swatches">
+      <button class="swatch-circle swatch-red" type="button" data-theme-choice="red" aria-label="Red theme"></button>
+      <button class="swatch-circle swatch-blue" type="button" data-theme-choice="blue" aria-label="Blue theme"></button>
+      <button class="swatch-circle swatch-black" type="button" data-theme-choice="black" aria-label="Black theme"></button>
+      <button class="swatch-circle swatch-white" type="button" data-theme-choice="white" aria-label="White theme"></button>
+      <button class="swatch-circle swatch-pink" type="button" data-theme-choice="pink" aria-label="Pink theme"></button>
     </div>
 
-    <!-- Change Background Toggle + Up to 3 Image Slots -->
     <button id="change-bg-toggle" class="btn sidebar-item" type="button" aria-expanded="false">
       Change Background
     </button>
-    <div id="bg-panel" class="bg-panel" aria-label="Custom background images">
+    <div id="bg-panel" class="bg-panel">
       <label for="bg-upload-input" class="btn" style="font-size:0.78rem; padding:7px 10px; margin:0;">
         Upload Background Image (Max 3)
       </label>
@@ -1364,9 +1381,10 @@
     <input id="import-file" type="file" accept="application/json" hidden />
 
     <button id="restore-defaults-btn" class="btn sidebar-item" type="button">Restore Default Films</button>
+    <button id="delete-all-films-btn" class="btn btn-danger sidebar-item" type="button">Delete All Films</button>
 
     <div class="sidebar-footer">
-      Build <strong>MVC-v5</strong> · Trakt CSV Poster Matcher + Local Diary.
+      Build <strong>MVC-v6</strong> · Persistent Storage + Trakt Metadata.
     </div>
   </aside>
 
@@ -1382,9 +1400,17 @@
 
     <div id="import-banner" class="import-banner" role="status" aria-live="polite"></div>
 
-    <!-- Main Home View -->
-    <main id="home-view" class="home-view">
-      <!-- 1. FAVORITE FILMS (up to 5, no divider above, shown by default) -->
+    <!-- Top-Bar Trakt Browse Matches View -->
+    <section id="browse-view" class="view-panel is-hidden" aria-label="Search matches">
+      <div class="section-header">
+        <h2 id="browse-heading" class="section-heading">SHOWING MATCHES FOR ""</h2>
+        <button id="browse-back-btn" class="btn" type="button">Back</button>
+      </div>
+      <div id="browse-grid" class="browse-grid"></div>
+    </section>
+
+    <!-- 1. Movies View -->
+    <main id="home-view" class="view-panel">
       <section id="favorites-section" aria-labelledby="favorites-heading">
         <div class="section-header">
           <h2 id="favorites-heading" class="section-heading">FAVORITE FILMS</h2>
@@ -1392,7 +1418,6 @@
         <div id="favorites-grid" class="favorites-grid"></div>
       </section>
 
-      <!-- 2. LIKED FILMS (shown by default, toggleable) -->
       <section id="liked-section" aria-labelledby="liked-heading">
         <div class="section-header">
           <h2 id="liked-heading" class="section-heading">LIKED FILMS</h2>
@@ -1408,7 +1433,6 @@
         </div>
       </section>
 
-      <!-- 3. WATCHED FILMS (hidden by default, Open/Hide left of Sort, search filters grid directly) -->
       <section id="watched-section" aria-labelledby="watched-heading">
         <div class="section-header">
           <h2 id="watched-heading" class="section-heading">WATCHED FILMS</h2>
@@ -1418,7 +1442,7 @@
               class="watched-search-input"
               type="search"
               placeholder="Search films..."
-              aria-label="Search films..."
+              aria-label="Search films"
               autocomplete="off"
             />
             <button id="toggle-watched-btn" class="toggle-btn" type="button" aria-expanded="false">
@@ -1438,60 +1462,118 @@
       </section>
     </main>
 
-    <!-- Monthly Calendar View (75% opaque, all months of 2026 + dynamic previous year buttons) -->
-    <section id="calendar-view" class="calendar-view is-hidden" aria-label="Monthly watch calendar">
+    <!-- 2. Shows View (Favorite Shows & Watched Shows only, with search & sort) -->
+    <section id="shows-view" class="view-panel is-hidden" aria-label="Shows archive">
+      <section id="fav-shows-section">
+        <div class="section-header">
+          <h2 class="section-heading">FAVORITE SHOWS</h2>
+        </div>
+        <div id="fav-shows-grid" class="favorites-grid"></div>
+      </section>
+
+      <section id="watched-shows-section">
+        <div class="section-header">
+          <h2 class="section-heading">WATCHED SHOWS</h2>
+          <div class="section-controls">
+            <input
+              id="shows-search-input"
+              class="watched-search-input"
+              type="search"
+              placeholder="Search shows..."
+              aria-label="Search shows"
+              autocomplete="off"
+            />
+            <select id="sort-shows-select" class="sort-select" aria-label="Sort watched shows">
+              <option value="watchDate">Sort: Watch Date</option>
+              <option value="rating">Sort: Rating</option>
+              <option value="releaseYear">Sort: Release Year</option>
+            </select>
+          </div>
+        </div>
+        <div id="watched-shows-grid" class="poster-wall-grid"></div>
+      </section>
+    </section>
+
+    <!-- 3. Lists View -->
+    <section id="lists-view" class="view-panel is-hidden" aria-label="Film lists">
+      <div class="section-header">
+        <h2 class="section-heading">LISTS</h2>
+        <button id="new-list-btn" class="btn btn-primary" type="button">+ New List</button>
+      </div>
+      <div id="lists-grid" class="lists-grid"></div>
+    </section>
+
+    <!-- 4. Monthly Calendar View (65% opacity) -->
+    <section id="calendar-view" class="view-panel is-hidden" aria-label="Monthly watch calendar">
       <div class="calendar-top-bar">
-        <span id="calendar-bar-label" class="section-note">2026 Watch Calendar · Click any movie to view notes</span>
+        <span id="calendar-bar-label" class="section-note">2026 Watch Calendar</span>
         <div id="calendar-year-buttons" class="calendar-year-buttons"></div>
       </div>
-
       <div id="calendar-months-container"></div>
     </section>
   </div>
 
-  <!-- Review Popup -->
+  <!-- Review / View Entry Modal -->
   <div id="review-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel review-panel">
+    <div class="modal-panel">
       <button id="review-close" class="modal-close" type="button" aria-label="Close popup">&times;</button>
-      <div id="modal-poster" class="modal-poster"></div>
-      <div class="modal-details">
-        <h3 id="modal-title" class="modal-title"></h3>
-        <p id="modal-sub" class="modal-sub"></p>
-        <div class="modal-rating-line">
-          <span id="modal-rating"></span>
-          <span id="modal-liked-badge" class="pink-heart"></span>
-        </div>
-        <div id="modal-review" class="modal-review"></div>
-        <div class="modal-actions">
-          <button id="edit-movie-btn" class="btn btn-primary" type="button">Edit Entry</button>
-          <button id="delete-movie-btn" class="btn btn-danger" type="button">Remove Entry</button>
+      <img id="modal-banner-img" class="view-banner-img" alt="" style="display:none;" />
+      <div class="review-panel">
+        <div id="modal-poster" class="modal-poster"></div>
+        <div class="modal-details">
+          <h3 id="modal-title" class="modal-title"></h3>
+          <p id="modal-sub" class="modal-sub"></p>
+          <div class="modal-rating-line">
+            <span id="modal-rating"></span>
+            <span id="modal-liked-badge" class="pink-heart"></span>
+          </div>
+          <p id="modal-synopsis" class="modal-sub"></p>
+          <div id="modal-review" class="modal-review"></div>
+          <div class="modal-actions">
+            <button id="edit-movie-btn" class="btn btn-primary" type="button">Edit Entry</button>
+            <button id="delete-movie-btn" class="btn btn-danger" type="button">Remove Entry</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Confirm Delete Popup -->
+  <!-- Confirm Modal (Delete Single, Delete All, Duplicate Import) -->
   <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="modal-panel confirm-panel">
-      <h3 id="confirm-title" class="form-title" style="padding-right:0;">Delete Entry?</h3>
-      <p id="confirm-text" class="form-hint" style="margin-top:8px;">
-        Are you sure you want to delete this entry?
-      </p>
+      <h3 id="confirm-title" class="form-title" style="padding-right:0;">Confirm</h3>
+      <p id="confirm-text" class="form-hint" style="margin-top:8px;"></p>
       <div class="form-submit-row" style="justify-content:center;">
         <button id="confirm-cancel-btn" class="btn" type="button">Cancel</button>
-        <button id="confirm-yes-btn" class="btn btn-danger" type="button">Yes, Delete</button>
+        <button id="confirm-yes-btn" class="btn btn-danger" type="button">Confirm</button>
       </div>
     </div>
   </div>
 
-  <!-- Log / Edit Movie Popup -->
+  <!-- User Guide Modal -->
+  <div id="guide-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-panel guide-panel">
+      <button id="guide-close" class="modal-close" type="button" aria-label="Close guide">&times;</button>
+      <h3 id="guide-title" class="form-title">User Guide</h3>
+      <ul class="guide-list">
+        <li><strong>Movies & Shows:</strong> Use the top bar to switch between <strong>Movies</strong> (Favorites, Liked, Watched) and <strong>Shows</strong> (Favorite Shows & Watched Shows), each with search and sorting.</li>
+        <li><strong>Top-Bar Browse Search:</strong> Type a film title in the top search bar to see Trakt matches (poster, year, description) and log your next watch.</li>
+        <li><strong>Lists:</strong> Create custom lists or import a Letterboxd list CSV—imported list items go into <strong>Lists</strong> instead of duplicating your watched movies.</li>
+        <li><strong>Banners & Posters:</strong> In Log/Edit, Trakt search can auto-fill poster, banner (fanart), and description, or you can upload/set/remove your own poster and banner. Banners appear in the view popup only when set.</li>
+        <li><strong>Avatar, Favicon & Themes:</strong> Upload a custom avatar in the sidebar (empty by default). The site uses <code>velvetcake.jpg</code> as its icon. Customize themes or up to 3 background images; the calendar stays 65% visible so backgrounds show through.</li>
+        <li><strong>Importing from Letterboxd:</strong> Export your data from Letterboxd and import <code>diary.csv</code>, <code>ratings.csv</code>, <code>watched.csv</code>, <code>likes/films.csv</code>, or a list CSV. <code>diary.csv</code> and <code>ratings.csv</code> are best for watch dates, ratings, and reviews; liked films automatically like matching existing entries instead of duplicating them.</li>
+        <li><strong>Warnings & Reset:</strong> Re-importing the same file triggers a warning confirmation. Use <strong>Delete All Films</strong> in the sidebar (with confirmation) to clear all film entries.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Log / Edit Movie or Show Modal (25% larger) -->
   <div id="log-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="log-title">
     <div class="modal-panel form-panel">
       <button id="log-close" class="modal-close" type="button" aria-label="Close form">&times;</button>
-      <h3 id="log-title" class="form-title">Log a New Movie</h3>
-      <p class="form-hint">Search Trakt to auto-fill title, year & default poster, or upload your own custom poster.</p>
+      <h3 id="log-title" class="form-title">Log Entry</h3>
+      <p class="form-hint">Search Trakt to auto-fill title, year, poster, banner & description, or enter them manually.</p>
 
-      <!-- Trakt Movie Search Box -->
       <div class="trakt-search-box">
         <div class="trakt-search-label">
           <span>Auto-Fill via Trakt</span>
@@ -1500,7 +1582,7 @@
         <input
           id="trakt-search-input"
           type="search"
-          placeholder="Type a film title to fetch default poster..."
+          placeholder="Search title on Trakt..."
           autocomplete="off"
         />
         <div id="trakt-results" class="trakt-results"></div>
@@ -1508,19 +1590,46 @@
 
       <form id="movie-form">
         <div class="form-grid">
-          <div class="field full">
-            <label for="movie-title-input">Movie Title *</label>
+          <div class="field">
+            <label for="media-type-input">Type</label>
+            <select id="media-type-input">
+              <option value="movie">Movie</option>
+              <option value="show">Show</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="movie-title-input">Title *</label>
             <input id="movie-title-input" type="text" required placeholder="e.g., Portrait of a Lady on Fire" />
           </div>
 
           <div class="field">
-            <label for="poster-file-input">Upload Custom Poster</label>
+            <label for="poster-file-input">Upload Poster</label>
             <input id="poster-file-input" type="file" accept="image/*" />
           </div>
 
           <div class="field">
             <label for="poster-name-input">Poster URL / File Name</label>
-            <input id="poster-name-input" type="text" placeholder="Auto-filled by Trakt or filename" />
+            <input id="poster-name-input" type="text" placeholder="Poster URL or filename" />
+          </div>
+
+          <div class="field">
+            <label for="banner-file-input">Upload Banner</label>
+            <input id="banner-file-input" type="file" accept="image/*" />
+          </div>
+
+          <div class="field">
+            <label for="banner-url-input">Banner URL</label>
+            <div style="display:flex; gap:8px;">
+              <input id="banner-url-input" type="text" placeholder="Banner image URL (optional)" />
+              <button id="remove-banner-btn" class="btn" type="button">Remove Banner</button>
+            </div>
+          </div>
+
+          <div class="field full">
+            <div id="entry-banner-preview-wrap" class="entry-banner-preview-wrap">
+              <img id="entry-banner-preview" class="entry-banner-preview" alt="Banner preview" />
+            </div>
           </div>
 
           <div class="field">
@@ -1534,8 +1643,8 @@
           </div>
 
           <div class="field">
-            <label for="director-input">Director</label>
-            <input id="director-input" type="text" placeholder="Director name" />
+            <label for="director-input">Director / Creator</label>
+            <input id="director-input" type="text" placeholder="Optional" />
           </div>
 
           <div class="field">
@@ -1556,11 +1665,15 @@
           </div>
 
           <div class="field full">
-            <label for="thoughts-input">Your Thoughts</label>
-            <textarea id="thoughts-input" placeholder="Write what stood out to you, favorite scenes, or how it made you feel..."></textarea>
+            <label for="description-input">Description</label>
+            <textarea id="description-input" style="min-height:70px;" placeholder="Synopsis or description..."></textarea>
           </div>
 
-          <!-- Heart & Crown Icon Toggles -->
+          <div class="field full">
+            <label for="thoughts-input">Your Thoughts</label>
+            <textarea id="thoughts-input" placeholder="Your review or notes..."></textarea>
+          </div>
+
           <div class="field full">
             <div class="icon-toggles-row">
               <button id="heart-toggle-btn" class="toggle-icon-btn" type="button" aria-pressed="false">
@@ -1582,23 +1695,23 @@
 
         <div class="form-submit-row">
           <button id="cancel-log-btn" class="btn" type="button">Cancel</button>
-          <button id="submit-movie-btn" class="btn btn-primary" type="submit">Save to Diary</button>
+          <button id="submit-movie-btn" class="btn btn-primary" type="submit">Save Entry</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    const VERSION_CODE = "MVC-v5";
-    const PROFILE_NAME = "Velvet Viewer";
-    const AVATAR_SRC = "avatar.jpg";
-
-    // Paste your Trakt Client ID here to enable automatic movie search & default posters:
+    // Paste your Trakt Client ID here to enable search, posters, banners & descriptions:
     const TRAKT_CLIENT_ID = "4KJUv1JP-DSDKjuI1bBjER6yl8wrukzj_j3wSP67vbk";
 
-    const THEME_STORAGE_KEY = "mvc_v5_theme";
-    const BG_STORAGE_KEY = "mvc_v5_backgrounds";
-    const MOVIES_STORAGE_KEY = "mvc_v5_movies";
+    // Unified storage keys across updates (with fallback migration from older keys)
+    const THEME_STORAGE_KEY = "mvc_theme_v1";
+    const BG_STORAGE_KEY = "mvc_backgrounds_v1";
+    const AVATAR_STORAGE_KEY = "mvc_avatar_v1";
+    const MOVIES_STORAGE_KEY = "mvc_movies_v1";
+    const LISTS_STORAGE_KEY = "mvc_lists_v1";
+    const IMPORT_HASHES_KEY = "mvc_import_hashes_v1";
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1608,29 +1721,50 @@
         .replaceAll('"', "&quot;");
     }
 
-    // Top-bar circular avatar (non-clickable)
-    const topbarAvatarInner = document.getElementById("topbar-avatar-inner");
-    if (AVATAR_SRC) {
-      const avatarImg = document.createElement("img");
-      avatarImg.src = AVATAR_SRC;
-      avatarImg.alt = `${PROFILE_NAME} profile icon`;
-      avatarImg.addEventListener("error", () => {
-        topbarAvatarInner.textContent = PROFILE_NAME.charAt(0).toUpperCase() || "V";
-      });
-      topbarAvatarInner.innerHTML = "";
-      topbarAvatarInner.appendChild(avatarImg);
-    } else {
-      topbarAvatarInner.textContent = PROFILE_NAME.charAt(0).toUpperCase() || "V";
+    function normalizeTraktUrl(rawUrl) {
+      if (!rawUrl) return "";
+      return rawUrl.startsWith("http") ? rawUrl : "https://" + rawUrl;
     }
 
-    // Sidebar Logic (Hover on desktop/pointer + click/backdrop fallback)
+    // Avatar (empty by default, customizable via upload)
+    const topbarAvatarInner = document.getElementById("topbar-avatar-inner");
+    const avatarUploadInput = document.getElementById("avatar-upload-input");
+
+    function applyAvatar() {
+      const savedAvatar = localStorage.getItem(AVATAR_STORAGE_KEY) || "";
+      topbarAvatarInner.innerHTML = "";
+      if (savedAvatar) {
+        const img = document.createElement("img");
+        img.src = savedAvatar;
+        img.alt = "Custom avatar";
+        topbarAvatarInner.appendChild(img);
+      }
+    }
+
+    avatarUploadInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(AVATAR_STORAGE_KEY, String(reader.result || ""));
+          applyAvatar();
+        } catch {
+          alert("Avatar image is too large for browser storage.");
+        }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+    applyAvatar();
+
+    // Sidebar Logic
     const sidebarDrawer = document.getElementById("sidebar-drawer");
     const sidebarBackdrop = document.getElementById("sidebar-backdrop");
     const sidebarOpenBtn = document.getElementById("sidebar-open-btn");
     const sidebarCloseBtn = document.getElementById("sidebar-close-btn");
     const hoverEdgeZone = document.getElementById("hover-edge-zone");
     const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
     let closeHoverTimer = null;
 
     function openSidebar() {
@@ -1645,20 +1779,8 @@
       sidebarBackdrop.classList.remove("is-open");
     }
 
-    function scheduleHoverClose() {
-      if (!supportsHover) return;
-      clearTimeout(closeHoverTimer);
-      closeHoverTimer = setTimeout(() => {
-        closeSidebar();
-      }, 180);
-    }
-
     sidebarOpenBtn.addEventListener("click", () => {
-      if (sidebarDrawer.classList.contains("is-open")) {
-        closeSidebar();
-      } else {
-        openSidebar();
-      }
+      sidebarDrawer.classList.contains("is-open") ? closeSidebar() : openSidebar();
     });
     sidebarCloseBtn.addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
@@ -1666,10 +1788,23 @@
     if (supportsHover) {
       hoverEdgeZone.addEventListener("mouseenter", openSidebar);
       sidebarDrawer.addEventListener("mouseenter", () => clearTimeout(closeHoverTimer));
-      sidebarDrawer.addEventListener("mouseleave", scheduleHoverClose);
+      sidebarDrawer.addEventListener("mouseleave", () => {
+        closeHoverTimer = setTimeout(closeSidebar, 180);
+      });
     }
 
-    // Theme & Custom Background State (up to 3 images)
+    // Guide Modal
+    const guideModal = document.getElementById("guide-modal");
+    document.getElementById("open-guide-btn").addEventListener("click", () => {
+      closeSidebar();
+      guideModal.classList.add("is-open");
+    });
+    document.getElementById("guide-close").addEventListener("click", () => guideModal.classList.remove("is-open"));
+    guideModal.addEventListener("click", (e) => {
+      if (e.target === guideModal) guideModal.classList.remove("is-open");
+    });
+
+    // Theme & Custom Background
     let currentTheme = localStorage.getItem(THEME_STORAGE_KEY) || "red";
     let bgState = { images: [], activeId: null, useImage: false };
 
@@ -1682,9 +1817,7 @@
           useImage: Boolean(savedBg.useImage)
         };
       }
-    } catch {
-      bgState = { images: [], activeId: null, useImage: false };
-    }
+    } catch {}
 
     function applyAppearance() {
       document.body.setAttribute("data-theme", currentTheme);
@@ -1706,17 +1839,16 @@
       try {
         localStorage.setItem(BG_STORAGE_KEY, JSON.stringify(bgState));
       } catch {
-        alert("Background image is too large for browser storage. Try a smaller image.");
+        alert("Background image is too large for browser storage.");
       }
     }
 
     const changeThemeToggle = document.getElementById("change-theme-toggle");
     const themeSwatches = document.getElementById("theme-swatches");
-
     changeThemeToggle.addEventListener("click", () => {
-      const nextOpen = !themeSwatches.classList.contains("is-open");
-      themeSwatches.classList.toggle("is-open", nextOpen);
-      changeThemeToggle.setAttribute("aria-expanded", String(nextOpen));
+      const next = !themeSwatches.classList.contains("is-open");
+      themeSwatches.classList.toggle("is-open", next);
+      changeThemeToggle.setAttribute("aria-expanded", String(next));
     });
 
     document.querySelectorAll(".swatch-circle").forEach((swatch) => {
@@ -1736,21 +1868,16 @@
     const useColorThemeBtn = document.getElementById("use-color-theme-btn");
 
     changeBgToggle.addEventListener("click", () => {
-      const nextOpen = !bgPanel.classList.contains("is-open");
-      bgPanel.classList.toggle("is-open", nextOpen);
-      changeBgToggle.setAttribute("aria-expanded", String(nextOpen));
+      const next = !bgPanel.classList.contains("is-open");
+      bgPanel.classList.toggle("is-open", next);
+      changeBgToggle.setAttribute("aria-expanded", String(next));
       renderBgSlots();
     });
 
     function renderBgSlots() {
       bgSlotsList.innerHTML = "";
       if (bgState.images.length === 0) {
-        const p = document.createElement("div");
-        p.className = "empty-note";
-        p.style.padding = "4px 2px";
-        p.style.fontSize = "0.76rem";
-        p.textContent = "No custom images uploaded yet (0/3).";
-        bgSlotsList.appendChild(p);
+        bgSlotsList.innerHTML = `<div class="empty-note" style="font-size:0.76rem;">No custom images uploaded yet (0/3).</div>`;
         return;
       }
 
@@ -1774,7 +1901,6 @@
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "bg-slot-del";
-        delBtn.setAttribute("aria-label", `Delete ${item.name}`);
         delBtn.textContent = "×";
         delBtn.addEventListener("click", () => {
           bgState.images = bgState.images.filter((img) => img.id !== item.id);
@@ -1797,19 +1923,14 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       if (bgState.images.length >= 3) {
-        alert("You can store up to 3 background images. Delete one first to upload another.");
+        alert("Maximum 3 background images allowed.");
         e.target.value = "";
         return;
       }
-
       const reader = new FileReader();
       reader.onload = () => {
         const newId = "bg-" + Date.now();
-        bgState.images.push({
-          id: newId,
-          name: file.name,
-          dataUrl: String(reader.result || "")
-        });
+        bgState.images.push({ id: newId, name: file.name, dataUrl: String(reader.result || "") });
         bgState.activeId = newId;
         bgState.useImage = true;
         saveBgState();
@@ -1830,10 +1951,11 @@
     applyAppearance();
     renderBgSlots();
 
-    // Diary Data & Storage
+    // Persistent Entries & Lists (migrates older keys automatically)
     const DEFAULT_MOVIES = [
       {
         id: "seed-1",
+        type: "movie",
         title: "Au revoir les enfants",
         year: 1987,
         director: "Louis Malle",
@@ -1841,12 +1963,15 @@
         rating: 5,
         posterSrc: "au-revoir-les-enfants.jpg",
         fileName: "au-revoir-les-enfants.jpg",
+        bannerSrc: "",
+        description: "",
         favorite: true,
         liked: true,
         review: ""
       },
       {
         id: "seed-2",
+        type: "movie",
         title: "Life Is Beautiful",
         year: 1997,
         director: "Roberto Benigni",
@@ -1854,6 +1979,8 @@
         rating: 4.5,
         posterSrc: "life-is-beautiful.jpg",
         fileName: "life-is-beautiful.jpg",
+        bannerSrc: "",
+        description: "",
         favorite: true,
         liked: true,
         review: ""
@@ -1862,10 +1989,15 @@
 
     function loadMovies() {
       try {
-        const raw = localStorage.getItem(MOVIES_STORAGE_KEY);
+        let raw = localStorage.getItem(MOVIES_STORAGE_KEY);
+        if (!raw) {
+          raw = localStorage.getItem("mvc_v5_movies") || localStorage.getItem("mvc_v4_movies");
+          if (raw) localStorage.setItem(MOVIES_STORAGE_KEY, raw);
+        }
         if (!raw) return DEFAULT_MOVIES.map((m) => ({ ...m }));
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : DEFAULT_MOVIES.map((m) => ({ ...m }));
+        if (!Array.isArray(parsed)) return DEFAULT_MOVIES.map((m) => ({ ...m }));
+        return parsed.map((m) => ({ type: "movie", bannerSrc: "", description: "", ...m }));
       } catch {
         return DEFAULT_MOVIES.map((m) => ({ ...m }));
       }
@@ -1875,38 +2007,93 @@
       try {
         localStorage.setItem(MOVIES_STORAGE_KEY, JSON.stringify(list));
       } catch {
-        alert("Browser storage limit reached. Try Export Backup or using smaller custom poster images.");
+        alert("Browser storage limit reached. Export a JSON backup or use smaller images.");
       }
     }
 
+    function loadLists() {
+      try {
+        const raw = localStorage.getItem(LISTS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLists(list) {
+      try {
+        localStorage.setItem(LISTS_STORAGE_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
     let movies = loadMovies();
+    let lists = loadLists();
     let activeMovieId = null;
     let editingMovieId = null;
-    let uploadedDataUrl = "";
+    let uploadedPosterDataUrl = "";
+    let uploadedBannerDataUrl = "";
     let currentSortMode = "watchDate";
     let watchedSearchQuery = "";
+    let showsSortMode = "watchDate";
+    let showsSearchQuery = "";
     let likedCollapsed = false;
     let watchedCollapsed = true;
 
+    // Confirmation Dialog Helper
+    const confirmModal = document.getElementById("confirm-modal");
+    const confirmTitle = document.getElementById("confirm-title");
+    const confirmText = document.getElementById("confirm-text");
+    const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
+    const confirmYesBtn = document.getElementById("confirm-yes-btn");
+    let pendingConfirmAction = null;
+
+    function askConfirm(title, message, onYes) {
+      confirmTitle.textContent = title;
+      confirmText.textContent = message;
+      pendingConfirmAction = onYes;
+      confirmModal.classList.add("is-open");
+    }
+
+    confirmCancelBtn.addEventListener("click", () => {
+      pendingConfirmAction = null;
+      confirmModal.classList.remove("is-open");
+    });
+
+    confirmYesBtn.addEventListener("click", () => {
+      const action = pendingConfirmAction;
+      pendingConfirmAction = null;
+      confirmModal.classList.remove("is-open");
+      if (typeof action === "function") action();
+    });
+
+    // Delete All Films Button
+    document.getElementById("delete-all-films-btn").addEventListener("click", () => {
+      closeSidebar();
+      askConfirm(
+        "Delete All Films?",
+        "This will permanently remove all films from your diary.",
+        () => {
+          movies = movies.filter((m) => m.type === "show");
+          saveMovies(movies);
+          renderAll();
+        }
+      );
+    });
+
     document.getElementById("restore-defaults-btn").addEventListener("click", () => {
-      let restoredCount = 0;
+      let restored = 0;
       DEFAULT_MOVIES.forEach((def) => {
-        const exists = movies.some(
-          (m) => m.id === def.id || m.title.toLowerCase() === def.title.toLowerCase()
-        );
+        const exists = movies.some((m) => m.title.toLowerCase() === def.title.toLowerCase());
         if (!exists) {
           movies.push({ ...def });
-          restoredCount++;
+          restored++;
         }
       });
       saveMovies(movies);
       renderAll();
       closeSidebar();
-      alert(
-        restoredCount > 0
-          ? `Restored ${restoredCount} default film(s) with clean review notes.`
-          : "Both default films are already in your watched films."
-      );
+      alert(restored > 0 ? `Restored ${restored} default film(s).` : "Default films are already present.");
     });
 
     function formatStars(rating) {
@@ -1922,7 +2109,7 @@
       div.className = "poster-fallback";
       div.innerHTML = `
         <span class="fallback-title">${escapeHtml(movie.title)}</span>
-        <span class="fallback-meta">${escapeHtml(movie.year || movie.fileName || "")}</span>
+        <span class="fallback-meta">${escapeHtml(movie.year || "")}</span>
       `;
       return div;
     }
@@ -1936,9 +2123,7 @@
         img.src = src;
         img.alt = `${movie.title} poster`;
         img.loading = "lazy";
-        img.addEventListener("error", () => {
-          img.replaceWith(createFallbackPoster(movie));
-        });
+        img.addEventListener("error", () => img.replaceWith(createFallbackPoster(movie)));
         frame.appendChild(img);
       } else {
         frame.appendChild(createFallbackPoster(movie));
@@ -1946,210 +2131,45 @@
       return frame;
     }
 
-    function getFilteredAndSortedWatchedMovies() {
-      const q = watchedSearchQuery.trim().toLowerCase();
-      const filtered = q
-        ? movies.filter((m) => (m.title || "").toLowerCase().includes(q))
-        : movies.slice();
+    // View Switcher (Movies, Shows, Lists, Calendar, Browse)
+    const viewSections = {
+      home: document.getElementById("home-view"),
+      shows: document.getElementById("shows-view"),
+      lists: document.getElementById("lists-view"),
+      calendar: document.getElementById("calendar-view"),
+      browse: document.getElementById("browse-view")
+    };
 
-      if (currentSortMode === "rating") {
-        filtered.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
-      } else if (currentSortMode === "releaseYear") {
-        filtered.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
-      } else {
-        filtered.sort((a, b) => {
-          const da = a.watchedDate || "";
-          const db = b.watchedDate || "";
-          if (da === db) return 0;
-          if (!da) return 1;
-          if (!db) return -1;
-          return db.localeCompare(da);
-        });
-      }
-      return filtered;
-    }
+    const navButtons = {
+      home: document.getElementById("home-nav-btn"),
+      shows: document.getElementById("shows-nav-btn"),
+      lists: document.getElementById("lists-nav-btn"),
+      calendar: document.getElementById("calendar-nav-btn")
+    };
 
-    // Search input inside WATCHED FILMS
-    const watchedSearchInput = document.getElementById("watched-search-input");
-    watchedSearchInput.addEventListener("input", () => {
-      watchedSearchQuery = watchedSearchInput.value;
-      if (watchedSearchQuery.trim() && watchedCollapsed) {
-        watchedCollapsed = false;
-        syncWatchedToggleUi();
-      }
-      renderWatchedSection();
-    });
-
-    // Home & Calendar Navigation
-    const homeView = document.getElementById("home-view");
-    const calendarView = document.getElementById("calendar-view");
-    const homeNavBtn = document.getElementById("home-nav-btn");
-    const calendarNavBtn = document.getElementById("calendar-nav-btn");
-    const calendarMonthsContainer = document.getElementById("calendar-months-container");
-    const calendarYearButtons = document.getElementById("calendar-year-buttons");
-    const calendarBarLabel = document.getElementById("calendar-bar-label");
-
-    let activeCalendarYear = 2026;
-
-    const MONTH_NAMES = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
-    ];
-    const WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-    function pad2(n) {
-      return String(n).padStart(2, "0");
-    }
-
-    function getPastYearsWithFilms() {
-      const yearsSet = new Set();
-      movies.forEach((m) => {
-        if (!m.watchedDate) return;
-        const y = Number(String(m.watchedDate).slice(0, 4));
-        if (Number.isFinite(y) && y < 2026) {
-          yearsSet.add(y);
-        }
+    function switchView(viewName) {
+      Object.entries(viewSections).forEach(([key, el]) => {
+        el.classList.toggle("is-hidden", key !== viewName);
       });
-      return Array.from(yearsSet).sort((a, b) => b - a);
-    }
-
-    function renderCalendarYearButtons() {
-      calendarYearButtons.innerHTML = "";
-      calendarBarLabel.textContent = `${activeCalendarYear} Watch Calendar · Click any movie to view notes`;
-
-      const btn2026 = document.createElement("button");
-      btn2026.type = "button";
-      btn2026.className = "btn" + (activeCalendarYear === 2026 ? " is-active" : "");
-      btn2026.textContent = "2026";
-      btn2026.addEventListener("click", () => {
-        activeCalendarYear = 2026;
-        renderCalendarView();
+      Object.entries(navButtons).forEach(([key, btn]) => {
+        btn.classList.toggle("is-active", key === viewName);
       });
-      calendarYearButtons.appendChild(btn2026);
-
-      const pastYears = getPastYearsWithFilms();
-      pastYears.forEach((yr) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "btn" + (activeCalendarYear === yr ? " is-active" : "");
-        b.textContent = String(yr);
-        b.addEventListener("click", () => {
-          activeCalendarYear = yr;
-          renderCalendarView();
-        });
-        calendarYearButtons.appendChild(b);
-      });
-    }
-
-    function buildMonthCalendarBlock(year, monthIndex) {
-      const prefix = `${year}-${pad2(monthIndex + 1)}-`;
-      const monthMovies = movies.filter((m) => (m.watchedDate || "").startsWith(prefix));
-
-      const block = document.createElement("div");
-      block.className = "calendar-month-block";
-
-      const title = document.createElement("h3");
-      title.className = "calendar-month-title";
-      title.textContent = `${MONTH_NAMES[monthIndex]} ${year}`;
-      block.appendChild(title);
-
-      if (monthMovies.length === 0) {
-        const emptyLine = document.createElement("p");
-        emptyLine.className = "calendar-empty-month";
-        emptyLine.textContent = `no watched films in ${MONTH_NAMES[monthIndex]} ${year}`;
-        block.appendChild(emptyLine);
-        return block;
-      }
-
-      const weekdaysRow = document.createElement("div");
-      weekdaysRow.className = "calendar-weekdays";
-      WEEKDAY_NAMES.forEach((d) => {
-        const cell = document.createElement("div");
-        cell.textContent = d;
-        weekdaysRow.appendChild(cell);
-      });
-      block.appendChild(weekdaysRow);
-
-      const daysGrid = document.createElement("div");
-      daysGrid.className = "calendar-days";
-
-      const firstWeekday = new Date(year, monthIndex, 1).getDay();
-      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
-
-      for (let i = 0; i < firstWeekday; i++) {
-        const emptyCell = document.createElement("div");
-        emptyCell.className = "cal-day is-empty";
-        daysGrid.appendChild(emptyCell);
-      }
-
-      for (let day = 1; day <= daysInMonth; day++) {
-        const dateStr = `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`;
-        const dayMovies = monthMovies.filter((m) => m.watchedDate === dateStr);
-
-        const dayCell = document.createElement("div");
-        dayCell.className = "cal-day";
-
-        const numEl = document.createElement("div");
-        numEl.className = "cal-day-num";
-        numEl.textContent = String(day);
-        dayCell.appendChild(numEl);
-
-        dayMovies.forEach((movie) => {
-          const chip = document.createElement("button");
-          chip.type = "button";
-          chip.className = "cal-movie-chip";
-          chip.textContent = movie.title;
-          chip.addEventListener("click", () => openReviewModal(movie));
-          dayCell.appendChild(chip);
-        });
-
-        daysGrid.appendChild(dayCell);
-      }
-
-      block.appendChild(daysGrid);
-      return block;
-    }
-
-    function renderCalendarView() {
-      renderCalendarYearButtons();
-      calendarMonthsContainer.innerHTML = "";
-      for (let mIdx = 11; mIdx >= 0; mIdx--) {
-        calendarMonthsContainer.appendChild(buildMonthCalendarBlock(activeCalendarYear, mIdx));
-      }
-    }
-
-    homeNavBtn.addEventListener("click", () => {
-      calendarView.classList.add("is-hidden");
-      homeView.classList.remove("is-hidden");
-      homeNavBtn.classList.add("is-active");
-      calendarNavBtn.classList.remove("is-active");
+      if (viewName === "calendar") renderCalendarView();
+      if (viewName === "lists") renderListsView();
+      if (viewName === "shows") renderShowsView();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    calendarNavBtn.addEventListener("click", () => {
-      homeView.classList.add("is-hidden");
-      calendarView.classList.remove("is-hidden");
-      calendarNavBtn.classList.add("is-active");
-      homeNavBtn.classList.remove("is-active");
-      renderCalendarView();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    // Trakt Movie Search & Poster Matching
-    const traktSearchInput = document.getElementById("trakt-search-input");
-    const traktResultsBox = document.getElementById("trakt-results");
-    const traktStatus = document.getElementById("trakt-status");
-    const importBanner = document.getElementById("import-banner");
-    let traktDebounceTimer = null;
-
-    function normalizeTraktPosterUrl(rawUrl) {
-      if (!rawUrl) return "";
-      return rawUrl.startsWith("http") ? rawUrl : "https://" + rawUrl;
     }
 
-    async function fetchTraktCandidates(query) {
+    navButtons.home.addEventListener("click", () => switchView("home"));
+    navButtons.shows.addEventListener("click", () => switchView("shows"));
+    navButtons.lists.addEventListener("click", () => switchView("lists"));
+    navButtons.calendar.addEventListener("click", () => switchView("calendar"));
+
+    // Trakt Search Helper (Movies & Shows: poster, fanart banner, overview description)
+    async function fetchTraktSearch(query, mediaType = "movie") {
       if (!TRAKT_CLIENT_ID || !query.trim()) return [];
-      const url = `https://api.trakt.tv/search/movie?query=${encodeURIComponent(query.trim())}&extended=full,images`;
+      const endpoint = mediaType === "show" ? "show" : "movie";
+      const url = `https://api.trakt.tv/search/${endpoint}?query=${encodeURIComponent(query.trim())}&extended=full`;
       const response = await fetch(url, {
         method: "GET",
         headers: {
@@ -2162,58 +2182,144 @@
       const data = await response.json();
       if (!Array.isArray(data)) return [];
       return data.map((entry) => {
-        const m = entry.movie || {};
-        const posterList = m.images?.poster || [];
+        const item = entry[endpoint] || entry.movie || entry.show || {};
+        const posterList = item.images?.poster || [];
+        const fanartList = item.images?.fanart || [];
         return {
-          title: m.title || "",
-          year: Number(m.year) || "",
-          posterUrl: normalizeTraktPosterUrl(posterList[0] || "")
+          title: item.title || "",
+          year: Number(item.year) || "",
+          description: item.overview || "",
+          posterUrl: normalizeTraktUrl(posterList[0] || ""),
+          bannerUrl: normalizeTraktUrl(fanartList[0] || "")
         };
       });
     }
 
-    async function findBestTraktPoster(title, year) {
-      const candidates = await fetchTraktCandidates(title);
-      const withPosters = candidates.filter((c) => Boolean(c.posterUrl));
-      if (withPosters.length === 0) return "";
+    // Top-Bar Browse Search ("SHOWING MATCHES FOR 'movie name'")
+    const topBrowseSearch = document.getElementById("top-browse-search");
+    const browseHeading = document.getElementById("browse-heading");
+    const browseGrid = document.getElementById("browse-grid");
+    let browseTimer = null;
 
-      if (year) {
-        const exactYear = withPosters.find((c) => Number(c.year) === Number(year));
-        if (exactYear) return exactYear.posterUrl;
-      }
-      return withPosters[0].posterUrl;
-    }
+    document.getElementById("browse-back-btn").addEventListener("click", () => {
+      topBrowseSearch.value = "";
+      switchView("home");
+    });
 
-    async function searchTraktMovies(query) {
-      const clean = query.trim();
-      if (!clean) {
-        traktResultsBox.classList.remove("is-open");
-        traktResultsBox.innerHTML = "";
-        traktStatus.textContent = "";
+    async function runTopBrowseSearch(query) {
+      const q = query.trim();
+      if (!q) {
+        switchView("home");
         return;
       }
+      browseHeading.textContent = `SHOWING MATCHES FOR "${q}"`;
+      switchView("browse");
+      browseGrid.innerHTML = `<p class="empty-note">Searching...</p>`;
 
       if (!TRAKT_CLIENT_ID) {
-        traktStatus.textContent = "Add TRAKT_CLIENT_ID in code to search";
+        browseGrid.innerHTML = `<p class="empty-note">Add TRAKT_CLIENT_ID in code to search movies and descriptions.</p>`;
         return;
       }
 
-      traktStatus.textContent = "Searching...";
       try {
-        const items = (await fetchTraktCandidates(clean)).slice(0, 6);
-        traktResultsBox.innerHTML = "";
-        if (items.length === 0) {
-          traktStatus.textContent = "No results";
-          traktResultsBox.classList.remove("is-open");
+        const matches = (await fetchTraktSearch(q, "movie")).slice(0, 12);
+        browseGrid.innerHTML = "";
+        if (matches.length === 0) {
+          browseGrid.innerHTML = `<p class="empty-note">No matches found.</p>`;
           return;
         }
 
-        traktStatus.textContent = `${items.length} matches`;
+        matches.forEach((m) => {
+          const card = document.createElement("div");
+          card.className = "browse-card";
+
+          const frame = document.createElement("div");
+          frame.className = "poster-frame";
+          if (m.posterUrl) {
+            const img = document.createElement("img");
+            img.src = m.posterUrl;
+            img.alt = `${m.title} poster`;
+            img.loading = "lazy";
+            frame.appendChild(img);
+          } else {
+            frame.appendChild(createFallbackPoster(m));
+          }
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+          body.innerHTML = `
+            <div class="movie-title">${escapeHtml(m.title)}</div>
+            <div class="movie-meta">${escapeHtml(m.year || "")}</div>
+            <p class="browse-desc">${escapeHtml(m.description || "No description available.")}</p>
+          `;
+
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "btn btn-primary";
+          addBtn.style.marginTop = "8px";
+          addBtn.textContent = "Log This Film";
+          addBtn.addEventListener("click", () => {
+            openLogModal(null);
+            document.getElementById("media-type-input").value = "movie";
+            document.getElementById("movie-title-input").value = m.title;
+            if (m.year) document.getElementById("year-input").value = m.year;
+            if (m.posterUrl) document.getElementById("poster-name-input").value = m.posterUrl;
+            if (m.bannerUrl) {
+              document.getElementById("banner-url-input").value = m.bannerUrl;
+              syncBannerPreview(m.bannerUrl);
+            }
+            if (m.description) document.getElementById("description-input").value = m.description;
+          });
+
+          body.appendChild(addBtn);
+          card.appendChild(frame);
+          card.appendChild(body);
+          browseGrid.appendChild(card);
+        });
+      } catch {
+        browseGrid.innerHTML = `<p class="empty-note">Could not load search results.</p>`;
+      }
+    }
+
+    topBrowseSearch.addEventListener("input", () => {
+      clearTimeout(browseTimer);
+      browseTimer = setTimeout(() => runTopBrowseSearch(topBrowseSearch.value), 350);
+    });
+
+    // Entry Modal Trakt Search
+    const traktSearchInput = document.getElementById("trakt-search-input");
+    const traktResultsBox = document.getElementById("trakt-results");
+    const traktStatus = document.getElementById("trakt-status");
+    const mediaTypeInput = document.getElementById("media-type-input");
+    let traktDebounceTimer = null;
+
+    traktSearchInput.addEventListener("input", () => {
+      clearTimeout(traktDebounceTimer);
+      traktDebounceTimer = setTimeout(async () => {
+        const clean = traktSearchInput.value.trim();
+        if (!clean) {
+          traktResultsBox.classList.remove("is-open");
+          traktResultsBox.innerHTML = "";
+          traktStatus.textContent = "";
+          return;
+        }
+        if (!TRAKT_CLIENT_ID) {
+          traktStatus.textContent = "Set TRAKT_CLIENT_ID";
+          return;
+        }
+        traktStatus.textContent = "Searching...";
+        const items = (await fetchTraktSearch(clean, mediaTypeInput.value)).slice(0, 6);
+        traktResultsBox.innerHTML = "";
+        if (items.length === 0) {
+          traktStatus.textContent = "No matches";
+          traktResultsBox.classList.remove("is-open");
+          return;
+        }
+        traktStatus.textContent = `${items.length} found`;
         items.forEach((item) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "trakt-result-btn";
-
           if (item.posterUrl) {
             const img = document.createElement("img");
             img.src = item.posterUrl;
@@ -2221,144 +2327,121 @@
             img.className = "trakt-thumb";
             btn.appendChild(img);
           }
-
           const info = document.createElement("div");
           info.innerHTML = `
             <div><strong>${escapeHtml(item.title)}</strong></div>
-            <div class="trakt-result-meta">${escapeHtml(item.year || "")}${item.posterUrl ? " · Default poster ready" : " · No poster image"}</div>
+            <div class="trakt-result-meta">${escapeHtml(item.year || "")}${item.bannerUrl ? " · Banner ready" : ""}</div>
           `;
           btn.appendChild(info);
-
           btn.addEventListener("click", () => {
             document.getElementById("movie-title-input").value = item.title;
             if (item.year) document.getElementById("year-input").value = item.year;
             if (item.posterUrl) {
-              uploadedDataUrl = "";
+              uploadedPosterDataUrl = "";
               document.getElementById("poster-name-input").value = item.posterUrl;
             }
+            if (item.bannerUrl) {
+              uploadedBannerDataUrl = "";
+              document.getElementById("banner-url-input").value = item.bannerUrl;
+              syncBannerPreview(item.bannerUrl);
+            }
+            if (item.description) {
+              document.getElementById("description-input").value = item.description;
+            }
             traktResultsBox.classList.remove("is-open");
-            traktStatus.textContent = "Filled!";
+            traktStatus.textContent = "Filled";
           });
-
           traktResultsBox.appendChild(btn);
         });
-
         traktResultsBox.classList.add("is-open");
-      } catch {
-        traktStatus.textContent = "Network/CORS error";
-      }
-    }
-
-    traktSearchInput.addEventListener("input", () => {
-      clearTimeout(traktDebounceTimer);
-      traktDebounceTimer = setTimeout(() => {
-        searchTraktMovies(traktSearchInput.value);
-      }, 340);
+      }, 320);
     });
 
-    // Letterboxd CSV Parser + Automatic Trakt Poster Matching
+    // Letterboxd CSV Parser (Handles diary/ratings/watched, likes, and lists + duplicate import warning)
     function parseCsvRows(text) {
       const rows = [];
-      let currentRow = [];
-      let currentField = "";
+      let row = [];
+      let field = "";
       let inQuotes = false;
-
       for (let i = 0; i < text.length; i++) {
         const ch = text[i];
         const next = text[i + 1];
-
         if (inQuotes) {
           if (ch === '"' && next === '"') {
-            currentField += '"';
+            field += '"';
             i++;
           } else if (ch === '"') {
             inQuotes = false;
           } else {
-            currentField += ch;
+            field += ch;
           }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(field);
+          field = "";
+        } else if (ch === "\r" && next === "\n") {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+          i++;
+        } else if (ch === "\n" || ch === "\r") {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
         } else {
-          if (ch === '"') {
-            inQuotes = true;
-          } else if (ch === ",") {
-            currentRow.push(currentField);
-            currentField = "";
-          } else if (ch === "\r" && next === "\n") {
-            currentRow.push(currentField);
-            rows.push(currentRow);
-            currentRow = [];
-            currentField = "";
-            i++;
-          } else if (ch === "\n" || ch === "\r") {
-            currentRow.push(currentField);
-            rows.push(currentRow);
-            currentRow = [];
-            currentField = "";
-          } else {
-            currentField += ch;
-          }
+          field += ch;
         }
       }
-
-      if (currentField.length > 0 || currentRow.length > 0) {
-        currentRow.push(currentField);
-        rows.push(currentRow);
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
       }
-
       return rows;
     }
 
-    function sleep(ms) {
-      return new Promise((resolve) => setTimeout(resolve, ms));
-    }
-
-    async function matchPostersForImportedEntries(entries) {
-      if (!TRAKT_CLIENT_ID || entries.length === 0) return 0;
-
-      let matchedCount = 0;
-      importBanner.classList.add("is-visible");
-
-      for (let i = 0; i < entries.length; i++) {
-        const entry = entries[i];
-        importBanner.textContent = `Matching Trakt posters for imported films (${i + 1} / ${entries.length})...`;
-
-        if (!entry.posterSrc && !entry.fileName) {
-          try {
-            const posterUrl = await findBestTraktPoster(entry.title, entry.year);
-            if (posterUrl) {
-              const target = movies.find((m) => m.id === entry.id);
-              if (target) {
-                target.posterSrc = posterUrl;
-                target.fileName = posterUrl;
-                matchedCount++;
-              }
-            }
-          } catch {
-            // Continue smoothly if a single lookup fails
-          }
-        }
-
-        if (i < entries.length - 1) {
-          await sleep(240);
-        }
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
       }
-
-      saveMovies(movies);
-      renderAll();
-      importBanner.textContent = `Letterboxd import complete: matched ${matchedCount} of ${entries.length} film poster(s) via Trakt.`;
-      setTimeout(() => {
-        importBanner.classList.remove("is-visible");
-      }, 6000);
-
-      return matchedCount;
+      return String(h >>> 0);
     }
 
-    function importLetterboxdCsvText(csvText) {
-      const rows = parseCsvRows(csvText.replace(/^\uFEFF/, ""));
-      if (rows.length < 2) return [];
+    function getSeenImportHashes() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(IMPORT_HASHES_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function markImportHash(hash) {
+      const seen = getSeenImportHashes();
+      if (!seen.includes(hash)) {
+        seen.push(hash);
+        localStorage.setItem(IMPORT_HASHES_KEY, JSON.stringify(seen));
+      }
+    }
+
+    function processLetterboxdCsv(csvText, fileName) {
+      const cleanText = csvText.replace(/^\uFEFF/, "");
+      const rows = parseCsvRows(cleanText);
+      if (rows.length < 2) {
+        alert("No rows found in CSV.");
+        return;
+      }
 
       const headers = rows[0].map((h) => h.trim().toLowerCase());
       const nameIdx = headers.indexOf("name");
-      if (nameIdx === -1) return [];
+      if (nameIdx === -1) {
+        alert("Missing 'Name' column in CSV.");
+        return;
+      }
 
       const yearIdx = headers.indexOf("year");
       const ratingIdx = headers.indexOf("rating");
@@ -2366,24 +2449,68 @@
       const dateIdx = headers.indexOf("date");
       const reviewIdx = headers.indexOf("review");
 
-      const importedEntries = [];
+      const isLikeImport = /like/i.test(fileName);
+      const isListImport = /list/i.test(fileName);
+
+      if (isListImport) {
+        const listTitle = fileName.replace(/\.csv$/i, "").replace(/[-_]+/g, " ");
+        const items = [];
+        for (let r = 1; r < rows.length; r++) {
+          const title = (rows[r][nameIdx] || "").trim();
+          if (!title) continue;
+          const yr = yearIdx >= 0 ? Number(rows[r][yearIdx]) || "" : "";
+          if (!items.some((it) => it.title.toLowerCase() === title.toLowerCase() && String(it.year) === String(yr))) {
+            items.push({ title, year: yr });
+          }
+        }
+        const existingList = lists.find((l) => l.name.toLowerCase() === listTitle.toLowerCase());
+        if (existingList) {
+          items.forEach((it) => {
+            if (!existingList.items.some((x) => x.title.toLowerCase() === it.title.toLowerCase())) {
+              existingList.items.push(it);
+            }
+          });
+        } else {
+          lists.unshift({ id: "list-" + Date.now(), name: listTitle || "Imported List", items });
+        }
+        saveLists(lists);
+        renderListsView();
+        switchView("lists");
+        alert(`Updated list "${listTitle}" with ${items.length} title(s) without duplicating watched movies.`);
+        return;
+      }
+
+      let likedExistingCount = 0;
+      const newEntries = [];
 
       for (let r = 1; r < rows.length; r++) {
-        const row = rows[r];
-        const title = (row[nameIdx] || "").trim();
+        const title = (rows[r][nameIdx] || "").trim();
         if (!title) continue;
+        const year = yearIdx >= 0 ? Number(rows[r][yearIdx]) || "" : "";
 
-        const rawRating = ratingIdx >= 0 ? parseFloat(row[ratingIdx]) : 0;
+        // If importing liked films, like existing matching film instead of duplicating
+        if (isLikeImport) {
+          const existingMatch = movies.find(
+            (m) => m.title.toLowerCase() === title.toLowerCase() && (!year || !m.year || Number(m.year) === Number(year))
+          );
+          if (existingMatch) {
+            existingMatch.liked = true;
+            likedExistingCount++;
+            continue;
+          }
+        }
+
+        const rawRating = ratingIdx >= 0 ? parseFloat(rows[r][ratingIdx]) : 0;
         const rating = Number.isFinite(rawRating) && rawRating >= 0 && rawRating <= 5 ? rawRating : 0;
-        const year = yearIdx >= 0 ? Number(row[yearIdx]) || "" : "";
         const watchedDate =
-          (watchedDateIdx >= 0 && row[watchedDateIdx]?.trim()) ||
-          (dateIdx >= 0 && row[dateIdx]?.trim()) ||
+          (watchedDateIdx >= 0 && rows[r][watchedDateIdx]?.trim()) ||
+          (dateIdx >= 0 && rows[r][dateIdx]?.trim()) ||
           "";
-        const review = reviewIdx >= 0 ? (row[reviewIdx] || "").trim() : "";
+        const review = reviewIdx >= 0 ? (rows[r][reviewIdx] || "").trim() : "";
 
-        importedEntries.push({
+        newEntries.push({
           id: "lb-" + Date.now() + "-" + r,
+          type: "movie",
           title,
           year,
           director: "",
@@ -2391,20 +2518,25 @@
           rating,
           posterSrc: "",
           fileName: "",
+          bannerSrc: "",
+          description: "",
           favorite: false,
-          liked: false,
+          liked: isLikeImport,
           review
         });
       }
 
-      if (importedEntries.length > 0) {
-        movies = importedEntries.concat(movies);
-        saveMovies(movies);
-        renderAll();
-        matchPostersForImportedEntries(importedEntries);
+      if (newEntries.length > 0) {
+        movies = newEntries.concat(movies);
       }
+      saveMovies(movies);
+      renderAll();
 
-      return importedEntries;
+      if (isLikeImport) {
+        alert(`Liked ${likedExistingCount} existing film(s) and added ${newEntries.length} new film(s).`);
+      } else {
+        alert(`Imported ${newEntries.length} entry(s) from ${fileName}.`);
+      }
     }
 
     document.getElementById("letterboxd-csv-file").addEventListener("change", (e) => {
@@ -2412,27 +2544,30 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        const imported = importLetterboxdCsvText(String(reader.result || ""));
+        const text = String(reader.result || "");
+        const h = simpleHash(text);
         closeSidebar();
-        if (imported.length > 0) {
-          alert(
-            TRAKT_CLIENT_ID
-              ? `Imported ${imported.length} movie(s) from ${file.name}. Matching Trakt posters now...`
-              : `Imported ${imported.length} movie(s) from ${file.name}. (Set TRAKT_CLIENT_ID in code to auto-match posters.)`
+        const runImport = () => {
+          markImportHash(h);
+          processLetterboxdCsv(text, file.name);
+        };
+        if (getSeenImportHashes().includes(h)) {
+          askConfirm(
+            "Duplicate Import Warning",
+            `You have already imported "${file.name}" before. Import it again anyway?`,
+            runImport
           );
         } else {
-          alert("No movie rows found. Try diary.csv, ratings.csv, or watched.csv from your Letterboxd export.");
+          runImport();
         }
       };
       reader.readAsText(file);
       e.target.value = "";
     });
 
-    // Review Popup
+    // Review / View Popup (shows banner ONLY when present)
     const reviewModal = document.getElementById("review-modal");
-    const reviewClose = document.getElementById("review-close");
-    const editMovieBtn = document.getElementById("edit-movie-btn");
-    const deleteMovieBtn = document.getElementById("delete-movie-btn");
+    const modalBannerImg = document.getElementById("modal-banner-img");
 
     function openReviewModal(movie) {
       activeMovieId = movie.id;
@@ -2440,16 +2575,28 @@
 
       const metaParts = [];
       if (movie.year) metaParts.push(movie.year);
-      if (movie.director) metaParts.push(`Dir. ${movie.director}`);
+      if (movie.director) metaParts.push(movie.director);
       if (movie.watchedDate) metaParts.push(`Watched ${movie.watchedDate}`);
-      document.getElementById("modal-sub").textContent = metaParts.join(" · ") || "Logged entry";
+      document.getElementById("modal-sub").textContent = metaParts.join(" · ");
 
       const ratingNum = Number(movie.rating) || 0;
       document.getElementById("modal-rating").textContent =
         ratingNum > 0 ? `${formatStars(ratingNum)} (${ratingNum} / 5)` : "Unrated";
-
       document.getElementById("modal-liked-badge").textContent = movie.liked ? "♥" : "";
+      document.getElementById("modal-synopsis").textContent = movie.description || "";
       document.getElementById("modal-review").textContent = movie.review || "No written thoughts yet.";
+
+      if (movie.bannerSrc) {
+        modalBannerImg.src = movie.bannerSrc;
+        modalBannerImg.alt = `${movie.title} banner`;
+        modalBannerImg.style.display = "block";
+        modalBannerImg.onerror = () => {
+          modalBannerImg.style.display = "none";
+        };
+      } else {
+        modalBannerImg.removeAttribute("src");
+        modalBannerImg.style.display = "none";
+      }
 
       const posterBox = document.getElementById("modal-poster");
       posterBox.innerHTML = "";
@@ -2458,10 +2605,10 @@
         const img = document.createElement("img");
         img.src = src;
         img.alt = `${movie.title} poster`;
-        img.addEventListener("error", () => {
+        img.onerror = () => {
           posterBox.innerHTML = "";
           posterBox.appendChild(createFallbackPoster(movie));
-        });
+        };
         posterBox.appendChild(img);
       } else {
         posterBox.appendChild(createFallbackPoster(movie));
@@ -2474,7 +2621,7 @@
       reviewModal.classList.remove("is-open");
     }
 
-    reviewClose.addEventListener("click", () => {
+    document.getElementById("review-close").addEventListener("click", () => {
       activeMovieId = null;
       closeReviewModal();
     });
@@ -2486,49 +2633,33 @@
       }
     });
 
-    // Confirm Delete Popup
-    const confirmModal = document.getElementById("confirm-modal");
-    const confirmText = document.getElementById("confirm-text");
-    const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
-    const confirmYesBtn = document.getElementById("confirm-yes-btn");
-
-    deleteMovieBtn.addEventListener("click", () => {
+    document.getElementById("delete-movie-btn").addEventListener("click", () => {
       if (!activeMovieId) return;
       const target = movies.find((m) => m.id === activeMovieId);
-      confirmText.textContent = target
-        ? `Are you sure you want to delete "${target.title}"?`
-        : "Are you sure you want to delete this entry?";
-      confirmModal.classList.add("is-open");
+      askConfirm(
+        "Delete Entry?",
+        target ? `Delete "${target.title}"?` : "Delete this entry?",
+        () => {
+          movies = movies.filter((m) => m.id !== activeMovieId);
+          saveMovies(movies);
+          activeMovieId = null;
+          closeReviewModal();
+          renderAll();
+        }
+      );
     });
 
-    confirmCancelBtn.addEventListener("click", () => {
-      confirmModal.classList.remove("is-open");
-    });
-
-    confirmModal.addEventListener("click", (e) => {
-      if (e.target === confirmModal) confirmModal.classList.remove("is-open");
-    });
-
-    confirmYesBtn.addEventListener("click", () => {
-      if (!activeMovieId) return;
-      movies = movies.filter((m) => m.id !== activeMovieId);
-      saveMovies(movies);
-      activeMovieId = null;
-      confirmModal.classList.remove("is-open");
-      closeReviewModal();
-      renderAll();
-    });
-
-    // Log & Edit Popup
+    // Log / Edit Modal (Add, Change, Remove Banner)
     const logModal = document.getElementById("log-modal");
     const logTitle = document.getElementById("log-title");
-    const submitMovieBtn = document.getElementById("submit-movie-btn");
-    const openLogBtn = document.getElementById("open-log-btn");
-    const logClose = document.getElementById("log-close");
-    const cancelLogBtn = document.getElementById("cancel-log-btn");
     const movieForm = document.getElementById("movie-form");
     const posterFileInput = document.getElementById("poster-file-input");
     const posterNameInput = document.getElementById("poster-name-input");
+    const bannerFileInput = document.getElementById("banner-file-input");
+    const bannerUrlInput = document.getElementById("banner-url-input");
+    const removeBannerBtn = document.getElementById("remove-banner-btn");
+    const entryBannerPreviewWrap = document.getElementById("entry-banner-preview-wrap");
+    const entryBannerPreview = document.getElementById("entry-banner-preview");
     const watchDateInput = document.getElementById("watch-date-input");
     const heartToggleBtn = document.getElementById("heart-toggle-btn");
     const crownToggleBtn = document.getElementById("crown-toggle-btn");
@@ -2536,10 +2667,43 @@
     let formLiked = false;
     let formFavorite = false;
 
+    function syncBannerPreview(src) {
+      if (src) {
+        entryBannerPreview.src = src;
+        entryBannerPreviewWrap.classList.add("is-visible");
+      } else {
+        entryBannerPreview.removeAttribute("src");
+        entryBannerPreviewWrap.classList.remove("is-visible");
+      }
+    }
+
+    removeBannerBtn.addEventListener("click", () => {
+      uploadedBannerDataUrl = "";
+      bannerUrlInput.value = "";
+      bannerFileInput.value = "";
+      syncBannerPreview("");
+    });
+
+    bannerUrlInput.addEventListener("input", () => {
+      uploadedBannerDataUrl = "";
+      syncBannerPreview(bannerUrlInput.value.trim());
+    });
+
+    bannerFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      bannerUrlInput.value = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedBannerDataUrl = String(reader.result || "");
+        syncBannerPreview(uploadedBannerDataUrl);
+      };
+      reader.readAsDataURL(file);
+    });
+
     function syncIconToggles() {
       heartToggleBtn.classList.toggle("is-liked", formLiked);
       heartToggleBtn.setAttribute("aria-pressed", String(formLiked));
-
       crownToggleBtn.classList.toggle("is-favorite", formFavorite);
       crownToggleBtn.setAttribute("aria-pressed", String(formFavorite));
     }
@@ -2554,32 +2718,37 @@
       syncIconToggles();
     });
 
-    function openLogModal(movieToEdit = null) {
-      uploadedDataUrl = "";
+    function openLogModal(entryToEdit = null) {
+      uploadedPosterDataUrl = "";
+      uploadedBannerDataUrl = "";
       movieForm.reset();
       traktSearchInput.value = "";
       traktResultsBox.innerHTML = "";
       traktResultsBox.classList.remove("is-open");
       traktStatus.textContent = TRAKT_CLIENT_ID ? "" : "Set TRAKT_CLIENT_ID for search";
 
-      if (movieToEdit) {
-        editingMovieId = movieToEdit.id;
+      if (entryToEdit) {
+        editingMovieId = entryToEdit.id;
         logTitle.textContent = "Edit Entry";
-        submitMovieBtn.textContent = "Save Changes";
-        document.getElementById("movie-title-input").value = movieToEdit.title || "";
-        posterNameInput.value = movieToEdit.fileName || movieToEdit.posterSrc || "";
-        document.getElementById("year-input").value = movieToEdit.year || "";
-        watchDateInput.value = movieToEdit.watchedDate || "";
-        document.getElementById("director-input").value = movieToEdit.director || "";
-        document.getElementById("rating-input").value = String(movieToEdit.rating ?? 5);
-        document.getElementById("thoughts-input").value = movieToEdit.review || "";
-        formLiked = Boolean(movieToEdit.liked);
-        formFavorite = Boolean(movieToEdit.favorite);
+        mediaTypeInput.value = entryToEdit.type || "movie";
+        document.getElementById("movie-title-input").value = entryToEdit.title || "";
+        posterNameInput.value = entryToEdit.fileName || entryToEdit.posterSrc || "";
+        bannerUrlInput.value = entryToEdit.bannerSrc || "";
+        syncBannerPreview(entryToEdit.bannerSrc || "");
+        document.getElementById("year-input").value = entryToEdit.year || "";
+        watchDateInput.value = entryToEdit.watchedDate || "";
+        document.getElementById("director-input").value = entryToEdit.director || "";
+        document.getElementById("rating-input").value = String(entryToEdit.rating ?? 5);
+        document.getElementById("description-input").value = entryToEdit.description || "";
+        document.getElementById("thoughts-input").value = entryToEdit.review || "";
+        formLiked = Boolean(entryToEdit.liked);
+        formFavorite = Boolean(entryToEdit.favorite);
       } else {
         editingMovieId = null;
-        logTitle.textContent = "Log a New Movie";
-        submitMovieBtn.textContent = "Save to Diary";
+        logTitle.textContent = "Log Entry";
+        mediaTypeInput.value = viewSections.shows && !viewSections.shows.classList.contains("is-hidden") ? "show" : "movie";
         watchDateInput.valueAsDate = new Date();
+        syncBannerPreview("");
         formLiked = false;
         formFavorite = false;
       }
@@ -2593,14 +2762,14 @@
       logModal.classList.remove("is-open");
     }
 
-    openLogBtn.addEventListener("click", () => openLogModal(null));
-    logClose.addEventListener("click", closeLogModal);
-    cancelLogBtn.addEventListener("click", closeLogModal);
+    document.getElementById("open-log-btn").addEventListener("click", () => openLogModal(null));
+    document.getElementById("log-close").addEventListener("click", closeLogModal);
+    document.getElementById("cancel-log-btn").addEventListener("click", closeLogModal);
     logModal.addEventListener("click", (e) => {
       if (e.target === logModal) closeLogModal();
     });
 
-    editMovieBtn.addEventListener("click", () => {
+    document.getElementById("edit-movie-btn").addEventListener("click", () => {
       if (!activeMovieId) return;
       const target = movies.find((m) => m.id === activeMovieId);
       if (!target) return;
@@ -2614,7 +2783,7 @@
       posterNameInput.value = file.name;
       const reader = new FileReader();
       reader.onload = () => {
-        uploadedDataUrl = String(reader.result || "");
+        uploadedPosterDataUrl = String(reader.result || "");
       };
       reader.readAsDataURL(file);
     });
@@ -2624,33 +2793,37 @@
       const title = document.getElementById("movie-title-input").value.trim();
       if (!title) return;
 
-      const typedPath = posterNameInput.value.trim();
+      const typeVal = mediaTypeInput.value === "show" ? "show" : "movie";
+      const typedPoster = posterNameInput.value.trim();
+      const typedBanner = bannerUrlInput.value.trim();
+      const finalBanner = uploadedBannerDataUrl || typedBanner;
       const yearVal = Number(document.getElementById("year-input").value) || "";
       const directorVal = document.getElementById("director-input").value.trim();
       const dateVal = watchDateInput.value;
       const ratingVal = Number(document.getElementById("rating-input").value);
+      const descVal = document.getElementById("description-input").value.trim();
       const reviewVal = document.getElementById("thoughts-input").value.trim();
 
       if (editingMovieId) {
         const idx = movies.findIndex((m) => m.id === editingMovieId);
         if (idx !== -1) {
           const existing = movies[idx];
-          let nextPosterSrc = existing.posterSrc;
-          if (uploadedDataUrl) {
-            nextPosterSrc = uploadedDataUrl;
-          } else if (typedPath !== (existing.fileName || existing.posterSrc || "")) {
-            nextPosterSrc = typedPath;
-          }
+          let nextPoster = existing.posterSrc;
+          if (uploadedPosterDataUrl) nextPoster = uploadedPosterDataUrl;
+          else if (typedPoster !== (existing.fileName || existing.posterSrc || "")) nextPoster = typedPoster;
 
           movies[idx] = {
             ...existing,
+            type: typeVal,
             title,
             year: yearVal,
             director: directorVal,
             watchedDate: dateVal,
             rating: ratingVal,
-            posterSrc: nextPosterSrc,
-            fileName: typedPath,
+            posterSrc: nextPoster,
+            fileName: typedPoster,
+            bannerSrc: finalBanner,
+            description: descVal,
             liked: formLiked,
             favorite: formFavorite,
             review: reviewVal
@@ -2658,14 +2831,17 @@
         }
       } else {
         movies.unshift({
-          id: "movie-" + Date.now(),
+          id: typeVal + "-" + Date.now(),
+          type: typeVal,
           title,
           year: yearVal,
           director: directorVal,
           watchedDate: dateVal,
           rating: ratingVal,
-          posterSrc: uploadedDataUrl || typedPath,
-          fileName: typedPath,
+          posterSrc: uploadedPosterDataUrl || typedPoster,
+          fileName: typedPoster,
+          bannerSrc: finalBanner,
+          description: descVal,
           liked: formLiked,
           favorite: formFavorite,
           review: reviewVal
@@ -2677,9 +2853,10 @@
       renderAll();
     });
 
-    // JSON Backup Export & Import
+    // JSON Backup Export & Import (with duplicate check)
     document.getElementById("export-btn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(movies, null, 2)], { type: "application/json" });
+      const payload = JSON.stringify({ movies, lists }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -2695,40 +2872,341 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const imported = JSON.parse(String(reader.result || "[]"));
-          if (Array.isArray(imported)) {
-            movies = imported;
+          const rawText = String(reader.result || "");
+          const h = simpleHash(rawText);
+          const parsed = JSON.parse(rawText);
+          closeSidebar();
+          const applyJson = () => {
+            markImportHash(h);
+            if (Array.isArray(parsed)) {
+              movies = parsed;
+            } else if (parsed && Array.isArray(parsed.movies)) {
+              movies = parsed.movies;
+              if (Array.isArray(parsed.lists)) lists = parsed.lists;
+            }
             saveMovies(movies);
+            saveLists(lists);
             renderAll();
-            closeSidebar();
+          };
+          if (getSeenImportHashes().includes(h)) {
+            askConfirm(
+              "Duplicate Backup Warning",
+              `You have already imported "${file.name}" before. Import it again?`,
+              applyJson
+            );
+          } else {
+            applyJson();
           }
         } catch {
-          alert("Could not read that backup file.");
+          alert("Could not read backup JSON.");
         }
       };
       reader.readAsText(file);
       e.target.value = "";
     });
 
-    // Section Toggles & Sort
-    const sortWatchedSelect = document.getElementById("sort-watched-select");
-    sortWatchedSelect.addEventListener("change", () => {
-      currentSortMode = sortWatchedSelect.value;
-      renderWatchedSection();
+    // Lists View
+    document.getElementById("new-list-btn").addEventListener("click", () => {
+      const name = prompt("List name:");
+      if (!name || !name.trim()) return;
+      lists.unshift({ id: "list-" + Date.now(), name: name.trim(), items: [] });
+      saveLists(lists);
+      renderListsView();
+    });
+
+    function renderListsView() {
+      const grid = document.getElementById("lists-grid");
+      grid.innerHTML = "";
+      if (lists.length === 0) {
+        grid.innerHTML = `<p class="empty-note">No lists yet. Click "+ New List" or import a Letterboxd list CSV.</p>`;
+        return;
+      }
+      lists.forEach((lst) => {
+        const box = document.createElement("div");
+        box.className = "list-box";
+
+        const head = document.createElement("div");
+        head.style.display = "flex";
+        head.style.justifyContent = "space-between";
+        head.style.alignItems = "center";
+        head.style.gap = "8px";
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "list-box-title";
+        titleEl.style.marginBottom = "0";
+        titleEl.textContent = lst.name;
+
+        const addFilmBtn = document.createElement("button");
+        addFilmBtn.type = "button";
+        addFilmBtn.className = "btn";
+        addFilmBtn.textContent = "+ Add";
+        addFilmBtn.addEventListener("click", () => {
+          const filmTitle = prompt(`Add film to "${lst.name}":`);
+          if (!filmTitle || !filmTitle.trim()) return;
+          lst.items.push({ title: filmTitle.trim(), year: "" });
+          saveLists(lists);
+          renderListsView();
+        });
+
+        head.appendChild(titleEl);
+        head.appendChild(addFilmBtn);
+        box.appendChild(head);
+
+        const meta = document.createElement("div");
+        meta.className = "movie-meta";
+        meta.textContent = `${lst.items.length} film(s)`;
+        box.appendChild(meta);
+
+        const ul = document.createElement("ul");
+        ul.className = "list-items";
+        lst.items.forEach((it, idx) => {
+          const li = document.createElement("li");
+          li.className = "list-item-row";
+          li.innerHTML = `<span>${escapeHtml(it.title)}${it.year ? ` (${escapeHtml(it.year)})` : ""}</span>`;
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "bg-slot-del";
+          rm.textContent = "×";
+          rm.addEventListener("click", () => {
+            lst.items.splice(idx, 1);
+            saveLists(lists);
+            renderListsView();
+          });
+          li.appendChild(rm);
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        grid.appendChild(box);
+      });
+    }
+
+    // Calendar View (65% Opacity)
+    const calendarMonthsContainer = document.getElementById("calendar-months-container");
+    const calendarYearButtons = document.getElementById("calendar-year-buttons");
+    const calendarBarLabel = document.getElementById("calendar-bar-label");
+    let activeCalendarYear = 2026;
+    const MONTH_NAMES = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    const WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function renderCalendarView() {
+      calendarBarLabel.textContent = `${activeCalendarYear} Watch Calendar (65% opacity)`;
+      calendarYearButtons.innerHTML = "";
+
+      const pastYears = Array.from(
+        new Set(
+          movies
+            .map((m) => Number(String(m.watchedDate || "").slice(0, 4)))
+            .filter((y) => Number.isFinite(y) && y < 2026)
+        )
+      ).sort((a, b) => b - a);
+
+      [2026, ...pastYears].forEach((yr) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn" + (activeCalendarYear === yr ? " is-active" : "");
+        b.textContent = String(yr);
+        b.addEventListener("click", () => {
+          activeCalendarYear = yr;
+          renderCalendarView();
+        });
+        calendarYearButtons.appendChild(b);
+      });
+
+      calendarMonthsContainer.innerHTML = "";
+      for (let mIdx = 11; mIdx >= 0; mIdx--) {
+        const prefix = `${activeCalendarYear}-${pad2(mIdx + 1)}-`;
+        const monthMovies = movies.filter((m) => (m.watchedDate || "").startsWith(prefix));
+        const block = document.createElement("div");
+        block.className = "calendar-month-block";
+
+        const title = document.createElement("h3");
+        title.className = "calendar-month-title";
+        title.textContent = `${MONTH_NAMES[mIdx]} ${activeCalendarYear}`;
+        block.appendChild(title);
+
+        if (monthMovies.length === 0) {
+          block.innerHTML += `<p class="calendar-empty-month">No entries in ${MONTH_NAMES[mIdx]} ${activeCalendarYear}</p>`;
+          calendarMonthsContainer.appendChild(block);
+          continue;
+        }
+
+        const wd = document.createElement("div");
+        wd.className = "calendar-weekdays";
+        WEEKDAY_NAMES.forEach((d) => (wd.innerHTML += `<div>${d}</div>`));
+        block.appendChild(wd);
+
+        const grid = document.createElement("div");
+        grid.className = "calendar-days";
+        const firstDay = new Date(activeCalendarYear, mIdx, 1).getDay();
+        const totalDays = new Date(activeCalendarYear, mIdx + 1, 0).getDate();
+
+        for (let i = 0; i < firstDay; i++) {
+          grid.innerHTML += `<div class="cal-day is-empty"></div>`;
+        }
+        for (let d = 1; d <= totalDays; d++) {
+          const dateStr = `${activeCalendarYear}-${pad2(mIdx + 1)}-${pad2(d)}`;
+          const dayItems = monthMovies.filter((m) => m.watchedDate === dateStr);
+          const cell = document.createElement("div");
+          cell.className = "cal-day";
+          cell.innerHTML = `<div class="cal-day-num">${d}</div>`;
+          dayItems.forEach((item) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "cal-movie-chip";
+            chip.textContent = item.title;
+            chip.addEventListener("click", () => openReviewModal(item));
+            cell.appendChild(chip);
+          });
+          grid.appendChild(cell);
+        }
+        block.appendChild(grid);
+        calendarMonthsContainer.appendChild(block);
+      }
+    }
+
+    // Sorting & Rendering for Movies and Shows
+    function sortEntries(list, mode) {
+      const copy = list.slice();
+      if (mode === "rating") {
+        copy.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+      } else if (mode === "releaseYear") {
+        copy.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
+      } else {
+        copy.sort((a, b) => (b.watchedDate || "").localeCompare(a.watchedDate || ""));
+      }
+      return copy;
+    }
+
+    function buildCard(item) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "movie-card";
+      btn.appendChild(createPosterFrame(item));
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+      const heartHtml = item.liked ? `<span class="pink-heart">♥</span>` : "";
+      body.innerHTML = `
+        <div class="movie-title">${escapeHtml(item.title)}</div>
+        <div class="movie-meta">${escapeHtml(item.year || "")}${item.director ? " · " + escapeHtml(item.director) : ""}</div>
+        <div class="rating-row">
+          <span class="stars">${formatStars(item.rating)}</span>
+          ${heartHtml}
+        </div>
+      `;
+      btn.addEventListener("click", () => openReviewModal(item));
+      btn.appendChild(body);
+      return btn;
+    }
+
+    function renderWatchedMovies() {
+      const watchedGrid = document.getElementById("watched-grid");
+      watchedGrid.innerHTML = "";
+      const q = watchedSearchQuery.trim().toLowerCase();
+      const onlyMovies = movies.filter((m) => (m.type || "movie") === "movie");
+      const filtered = q ? onlyMovies.filter((m) => (m.title || "").toLowerCase().includes(q)) : onlyMovies;
+      const sorted = sortEntries(filtered, currentSortMode);
+
+      if (sorted.length === 0) {
+        watchedGrid.innerHTML = `<p class="empty-note">No matching watched films.</p>`;
+      } else {
+        sorted.forEach((m) => watchedGrid.appendChild(buildCard(m)));
+      }
+    }
+
+    function renderShowsView() {
+      const favShowsGrid = document.getElementById("fav-shows-grid");
+      const watchedShowsGrid = document.getElementById("watched-shows-grid");
+      favShowsGrid.innerHTML = "";
+      watchedShowsGrid.innerHTML = "";
+
+      const onlyShows = movies.filter((m) => m.type === "show");
+      const favShows = onlyShows.filter((s) => s.favorite).slice(0, 5);
+      if (favShows.length === 0) {
+        favShowsGrid.innerHTML = `<p class="empty-note">No favorite shows yet.</p>`;
+      } else {
+        favShows.forEach((s) => favShowsGrid.appendChild(buildCard(s)));
+      }
+
+      const q = showsSearchQuery.trim().toLowerCase();
+      const filteredShows = q ? onlyShows.filter((s) => (s.title || "").toLowerCase().includes(q)) : onlyShows;
+      const sortedShows = sortEntries(filteredShows, showsSortMode);
+      if (sortedShows.length === 0) {
+        watchedShowsGrid.innerHTML = `<p class="empty-note">No matching watched shows.</p>`;
+      } else {
+        sortedShows.forEach((s) => watchedShowsGrid.appendChild(buildCard(s)));
+      }
+    }
+
+    function renderAll() {
+      const favGrid = document.getElementById("favorites-grid");
+      const likedGrid = document.getElementById("liked-grid");
+      favGrid.innerHTML = "";
+      likedGrid.innerHTML = "";
+
+      const onlyMovies = movies.filter((m) => (m.type || "movie") === "movie");
+      const favs = onlyMovies.filter((m) => m.favorite).slice(0, 5);
+      if (favs.length === 0) {
+        favGrid.innerHTML = `<p class="empty-note">No favorite films selected yet.</p>`;
+      } else {
+        favs.forEach((m) => favGrid.appendChild(buildCard(m)));
+      }
+
+      const liked = onlyMovies.filter((m) => m.liked);
+      if (liked.length === 0) {
+        likedGrid.innerHTML = `<p class="empty-note">No liked films yet.</p>`;
+      } else {
+        liked.forEach((m) => likedGrid.appendChild(buildCard(m)));
+      }
+
+      renderWatchedMovies();
+      renderShowsView();
+      renderListsView();
+      if (!viewSections.calendar.classList.contains("is-hidden")) {
+        renderCalendarView();
+      }
+    }
+
+    // Controls
+    document.getElementById("watched-search-input").addEventListener("input", (e) => {
+      watchedSearchQuery = e.target.value;
+      if (watchedSearchQuery.trim() && watchedCollapsed) {
+        watchedCollapsed = false;
+        syncWatchedToggleUi();
+      }
+      renderWatchedMovies();
+    });
+
+    document.getElementById("sort-watched-select").addEventListener("change", (e) => {
+      currentSortMode = e.target.value;
+      renderWatchedMovies();
+    });
+
+    document.getElementById("shows-search-input").addEventListener("input", (e) => {
+      showsSearchQuery = e.target.value;
+      renderShowsView();
+    });
+
+    document.getElementById("sort-shows-select").addEventListener("change", (e) => {
+      showsSortMode = e.target.value;
+      renderShowsView();
     });
 
     const toggleLikedBtn = document.getElementById("toggle-liked-btn");
     const likedCollapsible = document.getElementById("liked-collapsible");
-    const toggleLikedArrow = document.getElementById("toggle-liked-arrow");
-    const toggleLikedLabel = document.getElementById("toggle-liked-label");
-
     function syncLikedToggleUi() {
       likedCollapsible.classList.toggle("is-collapsed", likedCollapsed);
       toggleLikedBtn.setAttribute("aria-expanded", String(!likedCollapsed));
-      toggleLikedArrow.textContent = likedCollapsed ? "▸" : "▾";
-      toggleLikedLabel.textContent = likedCollapsed ? "Open" : "Hide";
+      document.getElementById("toggle-liked-arrow").textContent = likedCollapsed ? "▸" : "▾";
+      document.getElementById("toggle-liked-label").textContent = likedCollapsed ? "Open" : "Hide";
     }
-
     toggleLikedBtn.addEventListener("click", () => {
       likedCollapsed = !likedCollapsed;
       syncLikedToggleUi();
@@ -2736,16 +3214,12 @@
 
     const toggleWatchedBtn = document.getElementById("toggle-watched-btn");
     const watchedCollapsible = document.getElementById("watched-collapsible");
-    const toggleWatchedArrow = document.getElementById("toggle-watched-arrow");
-    const toggleWatchedLabel = document.getElementById("toggle-watched-label");
-
     function syncWatchedToggleUi() {
       watchedCollapsible.classList.toggle("is-collapsed", watchedCollapsed);
       toggleWatchedBtn.setAttribute("aria-expanded", String(!watchedCollapsed));
-      toggleWatchedArrow.textContent = watchedCollapsed ? "▸" : "▾";
-      toggleWatchedLabel.textContent = watchedCollapsed ? "Open" : "Hide";
+      document.getElementById("toggle-watched-arrow").textContent = watchedCollapsed ? "▸" : "▾";
+      document.getElementById("toggle-watched-label").textContent = watchedCollapsed ? "Open" : "Hide";
     }
-
     toggleWatchedBtn.addEventListener("click", () => {
       watchedCollapsed = !watchedCollapsed;
       syncWatchedToggleUi();
@@ -2754,6 +3228,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (confirmModal.classList.contains("is-open")) confirmModal.classList.remove("is-open");
+        else if (guideModal.classList.contains("is-open")) guideModal.classList.remove("is-open");
         else if (logModal.classList.contains("is-open")) closeLogModal();
         else if (reviewModal.classList.contains("is-open")) {
           activeMovieId = null;
@@ -2763,68 +3238,6 @@
         }
       }
     });
-
-    function buildCard(movie) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "movie-card";
-      btn.appendChild(createPosterFrame(movie));
-
-      const body = document.createElement("div");
-      body.className = "card-body";
-      const heartHtml = movie.liked ? `<span class="pink-heart" title="Liked film">♥</span>` : "";
-
-      body.innerHTML = `
-        <div class="movie-title">${escapeHtml(movie.title)}</div>
-        <div class="movie-meta">${escapeHtml(movie.year || "")}${movie.director ? " · " + escapeHtml(movie.director) : ""}</div>
-        <div class="rating-row">
-          <span class="stars">${formatStars(movie.rating)}</span>
-          ${heartHtml}
-        </div>
-      `;
-      btn.addEventListener("click", () => openReviewModal(movie));
-      btn.appendChild(body);
-      return btn;
-    }
-
-    function renderWatchedSection() {
-      const watchedGrid = document.getElementById("watched-grid");
-      watchedGrid.innerHTML = "";
-      const list = getFilteredAndSortedWatchedMovies();
-      if (list.length === 0) {
-        watchedGrid.innerHTML = `<p class="empty-note">No matching watched films.</p>`;
-      } else {
-        list.forEach((m) => watchedGrid.appendChild(buildCard(m)));
-      }
-    }
-
-    function renderAll() {
-      const favGrid = document.getElementById("favorites-grid");
-      const likedGrid = document.getElementById("liked-grid");
-
-      favGrid.innerHTML = "";
-      likedGrid.innerHTML = "";
-
-      const favs = movies.filter((m) => m.favorite).slice(0, 5);
-      if (favs.length === 0) {
-        favGrid.innerHTML = `<p class="empty-note">No favorite films selected yet.</p>`;
-      } else {
-        favs.forEach((m) => favGrid.appendChild(buildCard(m)));
-      }
-
-      const likedMovies = movies.filter((m) => m.liked);
-      if (likedMovies.length === 0) {
-        likedGrid.innerHTML = `<p class="empty-note">No liked films yet.</p>`;
-      } else {
-        likedMovies.forEach((m) => likedGrid.appendChild(buildCard(m)));
-      }
-
-      renderWatchedSection();
-
-      if (!calendarView.classList.contains("is-hidden")) {
-        renderCalendarView();
-      }
-    }
 
     syncLikedToggleUi();
     syncWatchedToggleUi();
