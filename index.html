@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Velvet Cinema — Personal Film Diary (MVC-v6)</title>
+  <title>My Velvet Cinema — Personal Film Diary (MVC-v7)</title>
   <link rel="icon" type="image/jpeg" href="velvetcake.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -159,7 +159,7 @@
       }
     }
 
-    /* Top Navigation Bar */
+    /* Top Bar */
     .top-bar {
       position: sticky;
       top: 0;
@@ -195,12 +195,10 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .icon-btn:hover {
       border-color: var(--border-glow);
-      transform: translateY(-1px);
     }
 
     .topbar-avatar {
@@ -210,7 +208,6 @@
       padding: 2px;
       background: linear-gradient(135deg, var(--accent-gold), rgba(140, 24, 50, 0.85));
       flex-shrink: 0;
-      user-select: none;
     }
 
     .topbar-avatar-inner {
@@ -222,8 +219,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
-      color: var(--text-muted);
     }
 
     .topbar-avatar-inner img {
@@ -245,8 +240,8 @@
     }
 
     .top-center-search {
-      flex: 1 1 200px;
-      max-width: 280px;
+      flex: 1 1 220px;
+      max-width: 310px;
     }
 
     .top-search-input {
@@ -283,7 +278,7 @@
       background: var(--surface-elevated);
       color: var(--text-primary);
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -306,10 +301,6 @@
       background: linear-gradient(135deg, #d9a76a, #b87c3e);
       color: #18050b;
       border-color: transparent;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.06);
     }
 
     .btn-danger {
@@ -336,15 +327,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      white-space: nowrap;
     }
 
-    .toggle-btn:hover {
-      border-color: var(--border-glow);
-      color: var(--text-primary);
-    }
-
-    /* Slide-Out Sidebar Drawer */
+    /* Sidebar */
     .sidebar-backdrop {
       position: fixed;
       inset: 0;
@@ -366,7 +351,7 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 310px;
+      width: 315px;
       max-width: 88vw;
       z-index: 160;
       background: var(--surface-card);
@@ -390,7 +375,6 @@
       align-items: center;
       justify-content: space-between;
       padding-bottom: 10px;
-      margin-bottom: 2px;
       border-bottom: 1px solid var(--border-velvet);
     }
 
@@ -512,7 +496,7 @@
       color: var(--text-muted);
     }
 
-    /* Main Container */
+    /* Main Container & Header */
     .container {
       position: relative;
       z-index: 1;
@@ -521,7 +505,11 @@
       padding: 32px 24px 84px;
     }
 
-    header {
+    .site-hero-header.is-hidden {
+      display: none;
+    }
+
+    header.site-hero-header {
       text-align: center;
       padding-bottom: 30px;
       margin-bottom: 32px;
@@ -570,9 +558,9 @@
       color: var(--accent-gold);
     }
 
-    .import-banner {
+    .status-banner {
       display: none;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       padding: 10px 16px;
       border-radius: 12px;
       background: var(--surface-elevated);
@@ -582,7 +570,7 @@
       text-align: center;
     }
 
-    .import-banner.is-visible {
+    .status-banner.is-visible {
       display: block;
     }
 
@@ -635,11 +623,6 @@
       color: var(--text-primary);
       font: inherit;
       font-size: 0.8rem;
-    }
-
-    .watched-search-input:focus {
-      outline: none;
-      border-color: var(--border-glow);
     }
 
     .sort-select {
@@ -747,11 +730,40 @@
       flex: 1;
     }
 
+    .title-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
     .movie-title {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.18rem;
       font-weight: 600;
       line-height: 1.2;
+    }
+
+    .media-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .media-badge.is-movie {
+      background: rgba(230, 184, 125, 0.2);
+      color: #f3c688;
+      border: 1px solid rgba(230, 184, 125, 0.45);
+    }
+
+    .media-badge.is-show {
+      background: rgba(96, 188, 255, 0.2);
+      color: #8fd2ff;
+      border: 1px solid rgba(96, 188, 255, 0.45);
     }
 
     .movie-meta {
@@ -779,7 +791,7 @@
     /* Lists View */
     .lists-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 20px;
     }
 
@@ -795,52 +807,51 @@
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 1.5rem;
       color: var(--accent-gold);
-      margin-bottom: 8px;
     }
 
     .list-items {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-top: 10px;
+      gap: 8px;
+      margin-top: 12px;
       font-size: 0.86rem;
     }
 
     .list-item-row {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 8px;
+      padding: 7px 10px;
       border-radius: 8px;
       background: var(--surface-input);
     }
 
-    /* Top-Bar Browse Matches View ("SHOWING MATCHES FOR 'movie name'") */
-    .browse-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .browse-card {
-      background: var(--surface-card);
-      border: 1px solid var(--border-velvet);
-      border-radius: 12px;
-      overflow: hidden;
+    .list-item-actions {
       display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-card);
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .browse-desc {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-      margin-top: 4px;
+    .mini-btn {
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-velvet);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
     }
 
-    /* Calendar View (65% Opacity so background shows through) */
+    .mini-btn:hover {
+      border-color: var(--border-glow);
+    }
+
+    /* Calendar View (65% Opacity) */
     .calendar-top-bar {
       display: flex;
       align-items: center;
@@ -964,7 +975,12 @@
       padding: 28px;
     }
 
-    /* 25% larger entry window (560px -> 700px) */
+    /* Extra-large movie/entry view popup */
+    .view-popup-panel {
+      max-width: 900px;
+      padding: 34px;
+    }
+
     .form-panel {
       max-width: 700px;
       padding: 34px;
@@ -980,7 +996,6 @@
       flex-direction: column;
       gap: 7px;
       font-size: 0.88rem;
-      color: var(--text-primary);
     }
 
     .view-banner-img {
@@ -989,7 +1004,7 @@
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--border-velvet);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       display: block;
     }
 
@@ -1014,8 +1029,8 @@
 
     .review-panel {
       display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 24px;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
     }
 
     .confirm-panel {
@@ -1061,13 +1076,13 @@
 
     .modal-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 2rem;
+      font-size: 2.15rem;
       font-weight: 600;
       line-height: 1.15;
     }
 
     .modal-sub {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
@@ -1160,10 +1175,6 @@
       font: inherit;
       font-size: 0.84rem;
       cursor: pointer;
-    }
-
-    .trakt-result-btn:hover {
-      border-color: var(--border-glow);
     }
 
     .trakt-thumb {
@@ -1281,7 +1292,7 @@
       }
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 640px) {
       .favorites-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1311,7 +1322,7 @@
         <div id="topbar-avatar-inner" class="topbar-avatar-inner"></div>
       </div>
 
-      <span class="version-tag">MVC-v6</span>
+      <span class="version-tag">MVC-v7</span>
     </div>
 
     <div class="top-center-search">
@@ -1319,8 +1330,8 @@
         id="top-browse-search"
         class="top-search-input"
         type="search"
-        placeholder="Browse movies (Trakt)..."
-        aria-label="Browse movies on Trakt"
+        placeholder="Browse movies & shows..."
+        aria-label="Browse movies and shows"
         autocomplete="off"
       />
     </div>
@@ -1334,7 +1345,7 @@
     </div>
   </nav>
 
-  <!-- Slide-Out Sidebar -->
+  <!-- Sidebar -->
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <aside id="sidebar-drawer" class="sidebar-drawer" aria-label="Archive tools">
     <div class="sidebar-header">
@@ -1372,6 +1383,8 @@
       </button>
     </div>
 
+    <button id="load-missing-posters-btn" class="btn sidebar-item" type="button">Load Missing Posters</button>
+
     <label for="letterboxd-csv-file" class="btn sidebar-item" style="margin:0;">Import Letterboxd CSV</label>
     <input id="letterboxd-csv-file" type="file" accept=".csv,text/csv" hidden />
 
@@ -1384,12 +1397,12 @@
     <button id="delete-all-films-btn" class="btn btn-danger sidebar-item" type="button">Delete All Films</button>
 
     <div class="sidebar-footer">
-      Build <strong>MVC-v6</strong> · Persistent Storage + Trakt Metadata.
+      Build <strong>MVC-v7</strong> · Persistent Storage + Trakt Metadata.
     </div>
   </aside>
 
   <div class="container">
-    <header>
+    <header id="site-hero-header" class="site-hero-header">
       <span class="eyebrow">PERSONAL CINEMA ARCHIVE</span>
       <h1>My Velvet Cinema</h1>
       <p class="quote-subtitle">
@@ -1398,15 +1411,15 @@
       </p>
     </header>
 
-    <div id="import-banner" class="import-banner" role="status" aria-live="polite"></div>
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
 
-    <!-- Top-Bar Trakt Browse Matches View -->
+    <!-- Top-Bar Search Matches View (Minimal cards like Watched Films, hidden hero header) -->
     <section id="browse-view" class="view-panel is-hidden" aria-label="Search matches">
       <div class="section-header">
         <h2 id="browse-heading" class="section-heading">SHOWING MATCHES FOR ""</h2>
         <button id="browse-back-btn" class="btn" type="button">Back</button>
       </div>
-      <div id="browse-grid" class="browse-grid"></div>
+      <div id="browse-grid" class="poster-wall-grid"></div>
     </section>
 
     <!-- 1. Movies View -->
@@ -1462,7 +1475,7 @@
       </section>
     </main>
 
-    <!-- 2. Shows View (Favorite Shows & Watched Shows only, with search & sort) -->
+    <!-- 2. Shows View (Favorite Shows & Watched Shows open by default, with search & sort) -->
     <section id="shows-view" class="view-panel is-hidden" aria-label="Shows archive">
       <section id="fav-shows-section">
         <div class="section-header">
@@ -1495,7 +1508,7 @@
     </section>
 
     <!-- 3. Lists View -->
-    <section id="lists-view" class="view-panel is-hidden" aria-label="Film lists">
+    <section id="lists-view" class="view-panel is-hidden" aria-label="Lists">
       <div class="section-header">
         <h2 class="section-heading">LISTS</h2>
         <button id="new-list-btn" class="btn btn-primary" type="button">+ New List</button>
@@ -1513,9 +1526,9 @@
     </section>
   </div>
 
-  <!-- Review / View Entry Modal -->
+  <!-- Large Entry View Popup -->
   <div id="review-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel">
+    <div class="modal-panel view-popup-panel">
       <button id="review-close" class="modal-close" type="button" aria-label="Close popup">&times;</button>
       <img id="modal-banner-img" class="view-banner-img" alt="" style="display:none;" />
       <div class="review-panel">
@@ -1529,7 +1542,7 @@
           </div>
           <p id="modal-synopsis" class="modal-sub"></p>
           <div id="modal-review" class="modal-review"></div>
-          <div class="modal-actions">
+          <div id="modal-actions" class="modal-actions">
             <button id="edit-movie-btn" class="btn btn-primary" type="button">Edit Entry</button>
             <button id="delete-movie-btn" class="btn btn-danger" type="button">Remove Entry</button>
           </div>
@@ -1538,7 +1551,32 @@
     </div>
   </div>
 
-  <!-- Confirm Modal (Delete Single, Delete All, Duplicate Import) -->
+  <!-- Browse Item Detail Modal (Description, Director, Log, Add to Watchlist, Add to Lists) -->
+  <div id="browse-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bd-title">
+    <div class="modal-panel view-popup-panel">
+      <button id="bd-close" class="modal-close" type="button" aria-label="Close details">&times;</button>
+      <img id="bd-banner" class="view-banner-img" alt="" style="display:none;" />
+      <div class="review-panel">
+        <div id="bd-poster" class="modal-poster"></div>
+        <div class="modal-details">
+          <div class="title-line">
+            <h3 id="bd-title" class="modal-title"></h3>
+            <span id="bd-badge" class="media-badge"></span>
+          </div>
+          <p id="bd-meta" class="modal-sub"></p>
+          <p id="bd-director" class="modal-sub"></p>
+          <div id="bd-desc" class="modal-review" style="border-top:none; padding-top:4px; margin-top:0;"></div>
+          <div class="modal-actions">
+            <button id="bd-log-btn" class="btn btn-primary" type="button">Log</button>
+            <button id="bd-watchlist-btn" class="btn" type="button">Add to Watchlist</button>
+            <button id="bd-add-list-btn" class="btn" type="button">Add to Lists</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
   <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="modal-panel confirm-panel">
       <h3 id="confirm-title" class="form-title" style="padding-right:0;">Confirm</h3>
@@ -1556,23 +1594,21 @@
       <button id="guide-close" class="modal-close" type="button" aria-label="Close guide">&times;</button>
       <h3 id="guide-title" class="form-title">User Guide</h3>
       <ul class="guide-list">
-        <li><strong>Movies & Shows:</strong> Use the top bar to switch between <strong>Movies</strong> (Favorites, Liked, Watched) and <strong>Shows</strong> (Favorite Shows & Watched Shows), each with search and sorting.</li>
-        <li><strong>Top-Bar Browse Search:</strong> Type a film title in the top search bar to see Trakt matches (poster, year, description) and log your next watch.</li>
-        <li><strong>Lists:</strong> Create custom lists or import a Letterboxd list CSV—imported list items go into <strong>Lists</strong> instead of duplicating your watched movies.</li>
-        <li><strong>Banners & Posters:</strong> In Log/Edit, Trakt search can auto-fill poster, banner (fanart), and description, or you can upload/set/remove your own poster and banner. Banners appear in the view popup only when set.</li>
-        <li><strong>Avatar, Favicon & Themes:</strong> Upload a custom avatar in the sidebar (empty by default). The site uses <code>velvetcake.jpg</code> as its icon. Customize themes or up to 3 background images; the calendar stays 65% visible so backgrounds show through.</li>
-        <li><strong>Importing from Letterboxd:</strong> Export your data from Letterboxd and import <code>diary.csv</code>, <code>ratings.csv</code>, <code>watched.csv</code>, <code>likes/films.csv</code>, or a list CSV. <code>diary.csv</code> and <code>ratings.csv</code> are best for watch dates, ratings, and reviews; liked films automatically like matching existing entries instead of duplicating them.</li>
-        <li><strong>Warnings & Reset:</strong> Re-importing the same file triggers a warning confirmation. Use <strong>Delete All Films</strong> in the sidebar (with confirmation) to clear all film entries.</li>
+        <li><strong>Movies & Shows:</strong> Switch between <strong>Movies</strong> and <strong>Shows</strong> in the top bar. Shows displays Favorite Shows and Watched Shows (open by default) with search and sorting.</li>
+        <li><strong>Browse Search:</strong> Search movies and shows from the top bar. Results show title, year, and color-coded type badges; click any card to view details or click <strong>Log</strong>, <strong>Add to Watchlist</strong>, or <strong>Add to Lists</strong>.</li>
+        <li><strong>Lists & Watchlist:</strong> Create lists in <strong>Lists</strong> or import a Letterboxd list/watchlist CSV. <code>watchlist.csv</code> goes straight into your <strong>Watchlist</strong> list.</li>
+        <li><strong>Posters & Banners:</strong> Add/change/remove posters and banners in Log/Edit, or click <strong>Load Missing Posters</strong> in the sidebar to fetch posters for entries that lack one.</li>
+        <li><strong>Letterboxd Import:</strong> Import <code>diary.csv</code>, <code>ratings.csv</code>, <code>watched.csv</code>, <code>likes/films.csv</code>, <code>watchlist.csv</code>, or list CSVs. Liked imports update matching existing entries instead of duplicating them.</li>
       </ul>
     </div>
   </div>
 
-  <!-- Log / Edit Movie or Show Modal (25% larger) -->
+  <!-- Log / Edit Modal -->
   <div id="log-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="log-title">
     <div class="modal-panel form-panel">
       <button id="log-close" class="modal-close" type="button" aria-label="Close form">&times;</button>
       <h3 id="log-title" class="form-title">Log Entry</h3>
-      <p class="form-hint">Search Trakt to auto-fill title, year, poster, banner & description, or enter them manually.</p>
+      <p class="form-hint">Search Trakt to auto-fill title, year, poster, banner & description, or enter manually.</p>
 
       <div class="trakt-search-box">
         <div class="trakt-search-label">
@@ -1582,7 +1618,7 @@
         <input
           id="trakt-search-input"
           type="search"
-          placeholder="Search title on Trakt..."
+          placeholder="Search movie or show on Trakt..."
           autocomplete="off"
         />
         <div id="trakt-results" class="trakt-results"></div>
@@ -1600,7 +1636,7 @@
 
           <div class="field">
             <label for="movie-title-input">Title *</label>
-            <input id="movie-title-input" type="text" required placeholder="e.g., Portrait of a Lady on Fire" />
+            <input id="movie-title-input" type="text" required placeholder="Title" />
           </div>
 
           <div class="field">
@@ -1621,7 +1657,7 @@
           <div class="field">
             <label for="banner-url-input">Banner URL</label>
             <div style="display:flex; gap:8px;">
-              <input id="banner-url-input" type="text" placeholder="Banner image URL (optional)" />
+              <input id="banner-url-input" type="text" placeholder="Banner URL (optional)" />
               <button id="remove-banner-btn" class="btn" type="button">Remove Banner</button>
             </div>
           </div>
@@ -1660,7 +1696,7 @@
               <option value="1.5">★½ (1.5 / 5)</option>
               <option value="1">★ (1 / 5)</option>
               <option value="0.5">½ (0.5 / 5)</option>
-              <option value="0">Unrated</option>
+              <option value="0">No Rating</option>
             </select>
           </div>
 
@@ -1702,16 +1738,26 @@
   </div>
 
   <script>
-    // Paste your Trakt Client ID here to enable search, posters, banners & descriptions:
-    const TRAKT_CLIENT_ID = "4KJUv1JP-DSDKjuI1bBjER6yl8wrukzj_j3wSP67vbk";
+    // Paste your Trakt Client ID here to enable poster/banner/description lookup:
+    const TRAKT_CLIENT_ID = "";
 
-    // Unified storage keys across updates (with fallback migration from older keys)
     const THEME_STORAGE_KEY = "mvc_theme_v1";
     const BG_STORAGE_KEY = "mvc_backgrounds_v1";
     const AVATAR_STORAGE_KEY = "mvc_avatar_v1";
     const MOVIES_STORAGE_KEY = "mvc_movies_v1";
     const LISTS_STORAGE_KEY = "mvc_lists_v1";
     const IMPORT_HASHES_KEY = "mvc_import_hashes_v1";
+
+    const statusBanner = document.getElementById("status-banner");
+    function setStatus(msg) {
+      if (!msg) {
+        statusBanner.textContent = "";
+        statusBanner.classList.remove("is-visible");
+      } else {
+        statusBanner.textContent = msg;
+        statusBanner.classList.add("is-visible");
+      }
+    }
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1758,7 +1804,7 @@
     });
     applyAvatar();
 
-    // Sidebar Logic
+    // Sidebar
     const sidebarDrawer = document.getElementById("sidebar-drawer");
     const sidebarBackdrop = document.getElementById("sidebar-backdrop");
     const sidebarOpenBtn = document.getElementById("sidebar-open-btn");
@@ -1804,7 +1850,7 @@
       if (e.target === guideModal) guideModal.classList.remove("is-open");
     });
 
-    // Theme & Custom Background
+    // Theme & Backgrounds
     let currentTheme = localStorage.getItem(THEME_STORAGE_KEY) || "red";
     let bgState = { images: [], activeId: null, useImage: false };
 
@@ -1880,7 +1926,6 @@
         bgSlotsList.innerHTML = `<div class="empty-note" style="font-size:0.76rem;">No custom images uploaded yet (0/3).</div>`;
         return;
       }
-
       bgState.images.forEach((item, idx) => {
         const row = document.createElement("div");
         const isSelected = bgState.useImage && bgState.activeId === item.id;
@@ -1951,7 +1996,7 @@
     applyAppearance();
     renderBgSlots();
 
-    // Persistent Entries & Lists (migrates older keys automatically)
+    // Persistent Entries & Lists
     const DEFAULT_MOVIES = [
       {
         id: "seed-1",
@@ -2040,7 +2085,7 @@
     let likedCollapsed = false;
     let watchedCollapsed = true;
 
-    // Confirmation Dialog Helper
+    // Confirm Modal
     const confirmModal = document.getElementById("confirm-modal");
     const confirmTitle = document.getElementById("confirm-title");
     const confirmText = document.getElementById("confirm-text");
@@ -2067,7 +2112,6 @@
       if (typeof action === "function") action();
     });
 
-    // Delete All Films Button
     document.getElementById("delete-all-films-btn").addEventListener("click", () => {
       closeSidebar();
       askConfirm(
@@ -2084,8 +2128,7 @@
     document.getElementById("restore-defaults-btn").addEventListener("click", () => {
       let restored = 0;
       DEFAULT_MOVIES.forEach((def) => {
-        const exists = movies.some((m) => m.title.toLowerCase() === def.title.toLowerCase());
-        if (!exists) {
+        if (!movies.some((m) => m.title.toLowerCase() === def.title.toLowerCase())) {
           movies.push({ ...def });
           restored++;
         }
@@ -2098,40 +2141,41 @@
 
     function formatStars(rating) {
       const num = Number(rating) || 0;
-      if (num === 0) return "Unrated";
+      if (num <= 0) return "";
       const full = Math.floor(num);
       const half = num % 1 >= 0.5 ? "½" : "";
       return "★".repeat(full) + half;
     }
 
-    function createFallbackPoster(movie) {
+    function createFallbackPoster(item) {
       const div = document.createElement("div");
       div.className = "poster-fallback";
       div.innerHTML = `
-        <span class="fallback-title">${escapeHtml(movie.title)}</span>
-        <span class="fallback-meta">${escapeHtml(movie.year || "")}</span>
+        <span class="fallback-title">${escapeHtml(item.title)}</span>
+        <span class="fallback-meta">${escapeHtml(item.year || "")}</span>
       `;
       return div;
     }
 
-    function createPosterFrame(movie) {
+    function createPosterFrame(item) {
       const frame = document.createElement("div");
       frame.className = "poster-frame";
-      const src = movie.posterSrc || movie.fileName || "";
+      const src = item.posterSrc || item.fileName || "";
       if (src) {
         const img = document.createElement("img");
         img.src = src;
-        img.alt = `${movie.title} poster`;
+        img.alt = `${item.title} poster`;
         img.loading = "lazy";
-        img.addEventListener("error", () => img.replaceWith(createFallbackPoster(movie)));
+        img.addEventListener("error", () => img.replaceWith(createFallbackPoster(item)));
         frame.appendChild(img);
       } else {
-        frame.appendChild(createFallbackPoster(movie));
+        frame.appendChild(createFallbackPoster(item));
       }
       return frame;
     }
 
-    // View Switcher (Movies, Shows, Lists, Calendar, Browse)
+    // View Switcher
+    const heroHeader = document.getElementById("site-hero-header");
     const viewSections = {
       home: document.getElementById("home-view"),
       shows: document.getElementById("shows-view"),
@@ -2148,6 +2192,7 @@
     };
 
     function switchView(viewName) {
+      heroHeader.classList.toggle("is-hidden", viewName === "browse");
       Object.entries(viewSections).forEach(([key, el]) => {
         el.classList.toggle("is-hidden", key !== viewName);
       });
@@ -2165,7 +2210,7 @@
     navButtons.lists.addEventListener("click", () => switchView("lists"));
     navButtons.calendar.addEventListener("click", () => switchView("calendar"));
 
-    // Trakt Search Helper (Movies & Shows: poster, fanart banner, overview description)
+    // Trakt Search Helper (Movies & Shows)
     async function fetchTraktSearch(query, mediaType = "movie") {
       if (!TRAKT_CLIENT_ID || !query.trim()) return [];
       const endpoint = mediaType === "show" ? "show" : "movie";
@@ -2186,16 +2231,55 @@
         const posterList = item.images?.poster || [];
         const fanartList = item.images?.fanart || [];
         return {
+          type: endpoint,
           title: item.title || "",
           year: Number(item.year) || "",
           description: item.overview || "",
+          director: "",
           posterUrl: normalizeTraktUrl(posterList[0] || ""),
           bannerUrl: normalizeTraktUrl(fanartList[0] || "")
         };
       });
     }
 
-    // Top-Bar Browse Search ("SHOWING MATCHES FOR 'movie name'")
+    // Load Missing Posters for existing entries
+    async function loadMissingPosters() {
+      if (!TRAKT_CLIENT_ID) {
+        alert("Add TRAKT_CLIENT_ID in code first to load posters.");
+        return;
+      }
+      const missing = movies.filter((m) => !(m.posterSrc || m.fileName));
+      if (missing.length === 0) {
+        alert("All entries already have a poster.");
+        return;
+      }
+      setStatus(`Loading posters for ${missing.length} entry/entries...`);
+      let updated = 0;
+      for (const entry of missing) {
+        try {
+          const results = await fetchTraktSearch(entry.title, entry.type || "movie");
+          const match = results.find((r) => !entry.year || !r.year || Number(r.year) === Number(entry.year)) || results[0];
+          if (match && match.posterUrl) {
+            entry.posterSrc = match.posterUrl;
+            entry.fileName = match.posterUrl;
+            if (!entry.bannerSrc && match.bannerUrl) entry.bannerSrc = match.bannerUrl;
+            if (!entry.description && match.description) entry.description = match.description;
+            updated++;
+          }
+        } catch {}
+      }
+      saveMovies(movies);
+      renderAll();
+      setStatus(`Loaded ${updated} poster(s).`);
+      setTimeout(() => setStatus(""), 3500);
+    }
+
+    document.getElementById("load-missing-posters-btn").addEventListener("click", () => {
+      closeSidebar();
+      loadMissingPosters();
+    });
+
+    // Top-Bar Browse Search (Movies + Shows, color-coded tags, minimal cards, detail popup)
     const topBrowseSearch = document.getElementById("top-browse-search");
     const browseHeading = document.getElementById("browse-heading");
     const browseGrid = document.getElementById("browse-grid");
@@ -2204,6 +2288,101 @@
     document.getElementById("browse-back-btn").addEventListener("click", () => {
       topBrowseSearch.value = "";
       switchView("home");
+    });
+
+    const browseDetailModal = document.getElementById("browse-detail-modal");
+    let activeBrowseCandidate = null;
+
+    function openBrowseDetail(item) {
+      activeBrowseCandidate = item;
+      document.getElementById("bd-title").textContent = item.title;
+      const badge = document.getElementById("bd-badge");
+      badge.textContent = item.type === "show" ? "Show" : "Movie";
+      badge.className = "media-badge " + (item.type === "show" ? "is-show" : "is-movie");
+      document.getElementById("bd-meta").textContent = item.year ? `Year: ${item.year}` : "";
+      document.getElementById("bd-director").textContent = item.director ? `Director / Creator: ${item.director}` : "";
+      document.getElementById("bd-desc").textContent = item.description || "No description available.";
+
+      const bannerEl = document.getElementById("bd-banner");
+      if (item.bannerUrl) {
+        bannerEl.src = item.bannerUrl;
+        bannerEl.alt = `${item.title} banner`;
+        bannerEl.style.display = "block";
+        bannerEl.onerror = () => (bannerEl.style.display = "none");
+      } else {
+        bannerEl.removeAttribute("src");
+        bannerEl.style.display = "none";
+      }
+
+      const posterEl = document.getElementById("bd-poster");
+      posterEl.innerHTML = "";
+      if (item.posterUrl) {
+        const img = document.createElement("img");
+        img.src = item.posterUrl;
+        img.alt = `${item.title} poster`;
+        img.onerror = () => {
+          posterEl.innerHTML = "";
+          posterEl.appendChild(createFallbackPoster(item));
+        };
+        posterEl.appendChild(img);
+      } else {
+        posterEl.appendChild(createFallbackPoster(item));
+      }
+
+      browseDetailModal.classList.add("is-open");
+    }
+
+    function closeBrowseDetail() {
+      browseDetailModal.classList.remove("is-open");
+    }
+
+    document.getElementById("bd-close").addEventListener("click", closeBrowseDetail);
+    browseDetailModal.addEventListener("click", (e) => {
+      if (e.target === browseDetailModal) closeBrowseDetail();
+    });
+
+    document.getElementById("bd-log-btn").addEventListener("click", () => {
+      if (!activeBrowseCandidate) return;
+      const cand = activeBrowseCandidate;
+      closeBrowseDetail();
+      openLogModal(null);
+      document.getElementById("media-type-input").value = cand.type === "show" ? "show" : "movie";
+      document.getElementById("movie-title-input").value = cand.title;
+      if (cand.year) document.getElementById("year-input").value = cand.year;
+      if (cand.director) document.getElementById("director-input").value = cand.director;
+      if (cand.posterUrl) document.getElementById("poster-name-input").value = cand.posterUrl;
+      if (cand.bannerUrl) {
+        document.getElementById("banner-url-input").value = cand.bannerUrl;
+        syncBannerPreview(cand.bannerUrl);
+      }
+      if (cand.description) document.getElementById("description-input").value = cand.description;
+    });
+
+    function addCandidateToListNamed(cand, listName) {
+      let targetList = lists.find((l) => l.name.toLowerCase() === listName.toLowerCase());
+      if (!targetList) {
+        targetList = { id: "list-" + Date.now(), name: listName, items: [] };
+        lists.unshift(targetList);
+      }
+      if (!targetList.items.some((x) => x.title.toLowerCase() === cand.title.toLowerCase())) {
+        targetList.items.push({ title: cand.title, year: cand.year || "" });
+      }
+      saveLists(lists);
+      renderListsView();
+    }
+
+    document.getElementById("bd-watchlist-btn").addEventListener("click", () => {
+      if (!activeBrowseCandidate) return;
+      addCandidateToListNamed(activeBrowseCandidate, "Watchlist");
+      alert(`Added "${activeBrowseCandidate.title}" to Watchlist.`);
+    });
+
+    document.getElementById("bd-add-list-btn").addEventListener("click", () => {
+      if (!activeBrowseCandidate) return;
+      const chosen = prompt("Enter list name (e.g., Watchlist or a custom list):");
+      if (!chosen || !chosen.trim()) return;
+      addCandidateToListNamed(activeBrowseCandidate, chosen.trim());
+      alert(`Added "${activeBrowseCandidate.title}" to "${chosen.trim()}".`);
     });
 
     async function runTopBrowseSearch(query) {
@@ -2217,62 +2396,40 @@
       browseGrid.innerHTML = `<p class="empty-note">Searching...</p>`;
 
       if (!TRAKT_CLIENT_ID) {
-        browseGrid.innerHTML = `<p class="empty-note">Add TRAKT_CLIENT_ID in code to search movies and descriptions.</p>`;
+        browseGrid.innerHTML = `<p class="empty-note">Add TRAKT_CLIENT_ID in code to browse movies and shows.</p>`;
         return;
       }
 
       try {
-        const matches = (await fetchTraktSearch(q, "movie")).slice(0, 12);
+        const [movieMatches, showMatches] = await Promise.all([
+          fetchTraktSearch(q, "movie"),
+          fetchTraktSearch(q, "show")
+        ]);
+        const combined = [...movieMatches.slice(0, 8), ...showMatches.slice(0, 8)];
         browseGrid.innerHTML = "";
-        if (matches.length === 0) {
+        if (combined.length === 0) {
           browseGrid.innerHTML = `<p class="empty-note">No matches found.</p>`;
           return;
         }
 
-        matches.forEach((m) => {
-          const card = document.createElement("div");
-          card.className = "browse-card";
-
-          const frame = document.createElement("div");
-          frame.className = "poster-frame";
-          if (m.posterUrl) {
-            const img = document.createElement("img");
-            img.src = m.posterUrl;
-            img.alt = `${m.title} poster`;
-            img.loading = "lazy";
-            frame.appendChild(img);
-          } else {
-            frame.appendChild(createFallbackPoster(m));
-          }
+        combined.forEach((item) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "movie-card";
+          card.appendChild(createPosterFrame({ title: item.title, year: item.year, posterSrc: item.posterUrl }));
 
           const body = document.createElement("div");
           body.className = "card-body";
+          const badgeClass = item.type === "show" ? "is-show" : "is-movie";
+          const badgeText = item.type === "show" ? "Show" : "Movie";
           body.innerHTML = `
-            <div class="movie-title">${escapeHtml(m.title)}</div>
-            <div class="movie-meta">${escapeHtml(m.year || "")}</div>
-            <p class="browse-desc">${escapeHtml(m.description || "No description available.")}</p>
+            <div class="title-line">
+              <div class="movie-title">${escapeHtml(item.title)}</div>
+              <span class="media-badge ${badgeClass}">${badgeText}</span>
+            </div>
+            <div class="movie-meta">${escapeHtml(item.year || "")}</div>
           `;
-
-          const addBtn = document.createElement("button");
-          addBtn.type = "button";
-          addBtn.className = "btn btn-primary";
-          addBtn.style.marginTop = "8px";
-          addBtn.textContent = "Log This Film";
-          addBtn.addEventListener("click", () => {
-            openLogModal(null);
-            document.getElementById("media-type-input").value = "movie";
-            document.getElementById("movie-title-input").value = m.title;
-            if (m.year) document.getElementById("year-input").value = m.year;
-            if (m.posterUrl) document.getElementById("poster-name-input").value = m.posterUrl;
-            if (m.bannerUrl) {
-              document.getElementById("banner-url-input").value = m.bannerUrl;
-              syncBannerPreview(m.bannerUrl);
-            }
-            if (m.description) document.getElementById("description-input").value = m.description;
-          });
-
-          body.appendChild(addBtn);
-          card.appendChild(frame);
+          card.addEventListener("click", () => openBrowseDetail(item));
           card.appendChild(body);
           browseGrid.appendChild(card);
         });
@@ -2357,7 +2514,7 @@
       }, 320);
     });
 
-    // Letterboxd CSV Parser (Handles diary/ratings/watched, likes, and lists + duplicate import warning)
+    // Letterboxd CSV Parser (Handles metadata preamble in list CSVs, watchlist.csv, likes, and diary)
     function parseCsvRows(text) {
       const rows = [];
       let row = [];
@@ -2402,6 +2559,16 @@
       return rows;
     }
 
+    function findHeaderRowIndex(rows) {
+      for (let i = 0; i < rows.length; i++) {
+        const lower = rows[i].map((c) => c.trim().toLowerCase());
+        if (lower.includes("name") || lower.includes("title")) {
+          return i;
+        }
+      }
+      return -1;
+    }
+
     function simpleHash(str) {
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
@@ -2428,34 +2595,33 @@
       }
     }
 
-    function processLetterboxdCsv(csvText, fileName) {
+    async function processLetterboxdCsv(csvText, fileName) {
       const cleanText = csvText.replace(/^\uFEFF/, "");
       const rows = parseCsvRows(cleanText);
-      if (rows.length < 2) {
-        alert("No rows found in CSV.");
+      const headerRowIdx = findHeaderRowIndex(rows);
+      if (headerRowIdx === -1) {
+        alert("Could not find a 'Name' or 'Title' column in this CSV.");
         return;
       }
 
-      const headers = rows[0].map((h) => h.trim().toLowerCase());
-      const nameIdx = headers.indexOf("name");
-      if (nameIdx === -1) {
-        alert("Missing 'Name' column in CSV.");
-        return;
-      }
-
+      const headers = rows[headerRowIdx].map((h) => h.trim().toLowerCase());
+      const nameIdx = headers.indexOf("name") >= 0 ? headers.indexOf("name") : headers.indexOf("title");
       const yearIdx = headers.indexOf("year");
       const ratingIdx = headers.indexOf("rating");
       const watchedDateIdx = headers.indexOf("watched date");
       const dateIdx = headers.indexOf("date");
       const reviewIdx = headers.indexOf("review");
 
+      const isWatchlistImport = /watchlist/i.test(fileName);
       const isLikeImport = /like/i.test(fileName);
-      const isListImport = /list/i.test(fileName);
+      const isListImport = isWatchlistImport || /list/i.test(fileName) || headerRowIdx > 0;
 
       if (isListImport) {
-        const listTitle = fileName.replace(/\.csv$/i, "").replace(/[-_]+/g, " ");
+        const listTitle = isWatchlistImport
+          ? "Watchlist"
+          : fileName.replace(/\.csv$/i, "").replace(/[-_]+/g, " ");
         const items = [];
-        for (let r = 1; r < rows.length; r++) {
+        for (let r = headerRowIdx + 1; r < rows.length; r++) {
           const title = (rows[r][nameIdx] || "").trim();
           if (!title) continue;
           const yr = yearIdx >= 0 ? Number(rows[r][yearIdx]) || "" : "";
@@ -2463,11 +2629,12 @@
             items.push({ title, year: yr });
           }
         }
-        const existingList = lists.find((l) => l.name.toLowerCase() === listTitle.toLowerCase());
-        if (existingList) {
+
+        let targetList = lists.find((l) => l.name.toLowerCase() === listTitle.toLowerCase());
+        if (targetList) {
           items.forEach((it) => {
-            if (!existingList.items.some((x) => x.title.toLowerCase() === it.title.toLowerCase())) {
-              existingList.items.push(it);
+            if (!targetList.items.some((x) => x.title.toLowerCase() === it.title.toLowerCase())) {
+              targetList.items.push(it);
             }
           });
         } else {
@@ -2476,19 +2643,18 @@
         saveLists(lists);
         renderListsView();
         switchView("lists");
-        alert(`Updated list "${listTitle}" with ${items.length} title(s) without duplicating watched movies.`);
+        alert(`Added ${items.length} title(s) to "${listTitle}".`);
         return;
       }
 
       let likedExistingCount = 0;
       const newEntries = [];
 
-      for (let r = 1; r < rows.length; r++) {
+      for (let r = headerRowIdx + 1; r < rows.length; r++) {
         const title = (rows[r][nameIdx] || "").trim();
         if (!title) continue;
         const year = yearIdx >= 0 ? Number(rows[r][yearIdx]) || "" : "";
 
-        // If importing liked films, like existing matching film instead of duplicating
         if (isLikeImport) {
           const existingMatch = movies.find(
             (m) => m.title.toLowerCase() === title.toLowerCase() && (!year || !m.year || Number(m.year) === Number(year))
@@ -2501,7 +2667,7 @@
         }
 
         const rawRating = ratingIdx >= 0 ? parseFloat(rows[r][ratingIdx]) : 0;
-        const rating = Number.isFinite(rawRating) && rawRating >= 0 && rawRating <= 5 ? rawRating : 0;
+        const rating = Number.isFinite(rawRating) && rawRating > 0 && rawRating <= 5 ? rawRating : 0;
         const watchedDate =
           (watchedDateIdx >= 0 && rows[r][watchedDateIdx]?.trim()) ||
           (dateIdx >= 0 && rows[r][dateIdx]?.trim()) ||
@@ -2532,7 +2698,9 @@
       saveMovies(movies);
       renderAll();
 
-      if (isLikeImport) {
+      if (TRAKT_CLIENT_ID && newEntries.length > 0) {
+        await loadMissingPosters();
+      } else if (isLikeImport) {
         alert(`Liked ${likedExistingCount} existing film(s) and added ${newEntries.length} new film(s).`);
       } else {
         alert(`Imported ${newEntries.length} entry(s) from ${fileName}.`);
@@ -2565,7 +2733,7 @@
       e.target.value = "";
     });
 
-    // Review / View Popup (shows banner ONLY when present)
+    // Large Entry View Popup
     const reviewModal = document.getElementById("review-modal");
     const modalBannerImg = document.getElementById("modal-banner-img");
 
@@ -2581,7 +2749,7 @@
 
       const ratingNum = Number(movie.rating) || 0;
       document.getElementById("modal-rating").textContent =
-        ratingNum > 0 ? `${formatStars(ratingNum)} (${ratingNum} / 5)` : "Unrated";
+        ratingNum > 0 ? `${formatStars(ratingNum)} (${ratingNum} / 5)` : "";
       document.getElementById("modal-liked-badge").textContent = movie.liked ? "♥" : "";
       document.getElementById("modal-synopsis").textContent = movie.description || "";
       document.getElementById("modal-review").textContent = movie.review || "No written thoughts yet.";
@@ -2649,7 +2817,7 @@
       );
     });
 
-    // Log / Edit Modal (Add, Change, Remove Banner)
+    // Log / Edit Modal
     const logModal = document.getElementById("log-modal");
     const logTitle = document.getElementById("log-title");
     const movieForm = document.getElementById("movie-form");
@@ -2738,7 +2906,7 @@
         document.getElementById("year-input").value = entryToEdit.year || "";
         watchDateInput.value = entryToEdit.watchedDate || "";
         document.getElementById("director-input").value = entryToEdit.director || "";
-        document.getElementById("rating-input").value = String(entryToEdit.rating ?? 5);
+        document.getElementById("rating-input").value = String(entryToEdit.rating ?? 0);
         document.getElementById("description-input").value = entryToEdit.description || "";
         document.getElementById("thoughts-input").value = entryToEdit.review || "";
         formLiked = Boolean(entryToEdit.liked);
@@ -2853,7 +3021,7 @@
       renderAll();
     });
 
-    // JSON Backup Export & Import (with duplicate check)
+    // JSON Export / Import
     document.getElementById("export-btn").addEventListener("click", () => {
       const payload = JSON.stringify({ movies, lists }, null, 2);
       const blob = new Blob([payload], { type: "application/json" });
@@ -2914,11 +3082,35 @@
       renderListsView();
     });
 
+    async function inspectListItem(item) {
+      const existing = movies.find((m) => m.title.toLowerCase() === item.title.toLowerCase());
+      if (existing) {
+        openReviewModal(existing);
+        return;
+      }
+      if (TRAKT_CLIENT_ID) {
+        const results = await fetchTraktSearch(item.title, "movie");
+        if (results[0]) {
+          openBrowseDetail(results[0]);
+          return;
+        }
+      }
+      openBrowseDetail({
+        type: "movie",
+        title: item.title,
+        year: item.year || "",
+        description: "",
+        director: "",
+        posterUrl: "",
+        bannerUrl: ""
+      });
+    }
+
     function renderListsView() {
       const grid = document.getElementById("lists-grid");
       grid.innerHTML = "";
       if (lists.length === 0) {
-        grid.innerHTML = `<p class="empty-note">No lists yet. Click "+ New List" or import a Letterboxd list CSV.</p>`;
+        grid.innerHTML = `<p class="empty-note">No lists yet. Click "+ New List" or import a Letterboxd list/watchlist CSV.</p>`;
         return;
       }
       lists.forEach((lst) => {
@@ -2933,7 +3125,6 @@
 
         const titleEl = document.createElement("h3");
         titleEl.className = "list-box-title";
-        titleEl.style.marginBottom = "0";
         titleEl.textContent = lst.name;
 
         const addFilmBtn = document.createElement("button");
@@ -2962,17 +3153,32 @@
         lst.items.forEach((it, idx) => {
           const li = document.createElement("li");
           li.className = "list-item-row";
-          li.innerHTML = `<span>${escapeHtml(it.title)}${it.year ? ` (${escapeHtml(it.year)})` : ""}</span>`;
-          const rm = document.createElement("button");
-          rm.type = "button";
-          rm.className = "bg-slot-del";
-          rm.textContent = "×";
-          rm.addEventListener("click", () => {
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = `${it.title}${it.year ? ` (${it.year})` : ""}`;
+
+          const actionsDiv = document.createElement("div");
+          actionsDiv.className = "list-item-actions";
+
+          const detailsBtn = document.createElement("button");
+          detailsBtn.type = "button";
+          detailsBtn.className = "mini-btn";
+          detailsBtn.textContent = "Details";
+          detailsBtn.addEventListener("click", () => inspectListItem(it));
+
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.className = "bg-slot-del";
+          rmBtn.textContent = "×";
+          rmBtn.addEventListener("click", () => {
             lst.items.splice(idx, 1);
             saveLists(lists);
             renderListsView();
           });
-          li.appendChild(rm);
+
+          actionsDiv.appendChild(detailsBtn);
+          actionsDiv.appendChild(rmBtn);
+          li.appendChild(labelSpan);
+          li.appendChild(actionsDiv);
           ul.appendChild(li);
         });
         box.appendChild(ul);
@@ -3092,12 +3298,13 @@
 
       const body = document.createElement("div");
       body.className = "card-body";
+      const starsText = formatStars(item.rating);
       const heartHtml = item.liked ? `<span class="pink-heart">♥</span>` : "";
       body.innerHTML = `
         <div class="movie-title">${escapeHtml(item.title)}</div>
         <div class="movie-meta">${escapeHtml(item.year || "")}${item.director ? " · " + escapeHtml(item.director) : ""}</div>
         <div class="rating-row">
-          <span class="stars">${formatStars(item.rating)}</span>
+          <span class="stars">${escapeHtml(starsText)}</span>
           ${heartHtml}
         </div>
       `;
@@ -3139,7 +3346,7 @@
       const filteredShows = q ? onlyShows.filter((s) => (s.title || "").toLowerCase().includes(q)) : onlyShows;
       const sortedShows = sortEntries(filteredShows, showsSortMode);
       if (sortedShows.length === 0) {
-        watchedShowsGrid.innerHTML = `<p class="empty-note">No matching watched shows.</p>`;
+        watchedShowsGrid.innerHTML = `<p class="empty-note">No watched shows yet.</p>`;
       } else {
         sortedShows.forEach((s) => watchedShowsGrid.appendChild(buildCard(s)));
       }
@@ -3174,7 +3381,6 @@
       }
     }
 
-    // Controls
     document.getElementById("watched-search-input").addEventListener("input", (e) => {
       watchedSearchQuery = e.target.value;
       if (watchedSearchQuery.trim() && watchedCollapsed) {
@@ -3229,6 +3435,7 @@
       if (e.key === "Escape") {
         if (confirmModal.classList.contains("is-open")) confirmModal.classList.remove("is-open");
         else if (guideModal.classList.contains("is-open")) guideModal.classList.remove("is-open");
+        else if (browseDetailModal.classList.contains("is-open")) closeBrowseDetail();
         else if (logModal.classList.contains("is-open")) closeLogModal();
         else if (reviewModal.classList.contains("is-open")) {
           activeMovieId = null;
