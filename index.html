@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Velvet Cinema — Personal Film Diary (MVC-v3)</title>
+  <title>My Velvet Cinema — Personal Film Diary (MVC-v4)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,8 +18,10 @@
       --bg-grad-2: rgba(92, 12, 32, 0.35);
       --bg-end: #100307;
       --surface-card: #1d0810;
+      --surface-card-75: rgba(29, 8, 16, 0.75);
       --surface-elevated: #2c0c18;
       --surface-input: #16040a;
+      --surface-input-75: rgba(22, 4, 10, 0.75);
       --border-velvet: rgba(212, 163, 115, 0.22);
       --border-glow: rgba(240, 194, 139, 0.55);
       --text-primary: #f7efe8;
@@ -38,8 +40,10 @@
       --bg-grad-2: rgba(16, 40, 82, 0.38);
       --bg-end: #050c18;
       --surface-card: #0d1d36;
+      --surface-card-75: rgba(13, 29, 54, 0.75);
       --surface-elevated: #142a4d;
       --surface-input: #091426;
+      --surface-input-75: rgba(9, 20, 38, 0.75);
       --border-velvet: rgba(154, 194, 240, 0.24);
       --border-glow: rgba(186, 216, 252, 0.55);
       --text-primary: #eef4fc;
@@ -56,8 +60,10 @@
       --bg-grad-2: rgba(48, 50, 56, 0.32);
       --bg-end: #121316;
       --surface-card: #1f2126;
+      --surface-card-75: rgba(31, 33, 38, 0.75);
       --surface-elevated: #2a2d34;
       --surface-input: #141518;
+      --surface-input-75: rgba(20, 21, 24, 0.75);
       --border-velvet: rgba(220, 215, 206, 0.18);
       --border-glow: rgba(235, 226, 208, 0.48);
       --text-primary: #f2f0ec;
@@ -74,8 +80,10 @@
       --bg-grad-2: transparent;
       --bg-end: #fbfaf7;
       --surface-card: #ffffff;
+      --surface-card-75: rgba(255, 255, 255, 0.75);
       --surface-elevated: #f5f2ec;
       --surface-input: #f7f5f0;
+      --surface-input-75: rgba(247, 245, 240, 0.75);
       --border-velvet: rgba(45, 36, 32, 0.16);
       --border-glow: rgba(45, 36, 32, 0.38);
       --text-primary: #231c1a;
@@ -92,8 +100,10 @@
       --bg-grad-2: rgba(232, 132, 176, 0.28);
       --bg-end: #220e17;
       --surface-card: #381826;
+      --surface-card-75: rgba(56, 24, 38, 0.75);
       --surface-elevated: #492032;
       --surface-input: #240f18;
+      --surface-input-75: rgba(36, 15, 24, 0.75);
       --border-velvet: rgba(255, 194, 220, 0.28);
       --border-glow: rgba(255, 214, 232, 0.62);
       --text-primary: #fff6fa;
@@ -126,7 +136,7 @@
 
     body.has-custom-bg {
       background-image:
-        linear-gradient(180deg, rgba(14, 4, 8, 0.58), rgba(14, 4, 8, 0.72)),
+        linear-gradient(180deg, rgba(14, 4, 8, 0.45), rgba(14, 4, 8, 0.58)),
         var(--custom-bg-image);
       background-size: cover;
       background-position: center;
@@ -572,7 +582,6 @@
       margin-bottom: 48px;
     }
 
-    /* No divider above FAVORITE FILMS, preserving same gap */
     #favorites-section {
       margin-top: 0;
     }
@@ -777,7 +786,7 @@
       font-size: 0.92rem;
     }
 
-    /* Monthly Calendar View */
+    /* Monthly Calendar View (75% Opacity so background shows through) */
     .calendar-view.is-hidden,
     .home-view.is-hidden {
       display: none;
@@ -800,7 +809,9 @@
     }
 
     .calendar-month-block {
-      background: var(--surface-card);
+      background: var(--surface-card-75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border-velvet);
       border-radius: 16px;
       padding: 20px;
@@ -843,7 +854,7 @@
 
     .cal-day {
       min-height: 90px;
-      background: var(--surface-input);
+      background: var(--surface-input-75);
       border: 1px solid var(--border-velvet);
       border-radius: 10px;
       padding: 8px;
@@ -1013,7 +1024,81 @@
     .form-hint {
       font-size: 0.82rem;
       color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Trakt Search inside Log/Edit Modal */
+    .trakt-search-box {
+      position: relative;
       margin-bottom: 18px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-velvet);
+    }
+
+    .trakt-search-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .trakt-status {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .trakt-results {
+      margin-top: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .trakt-results.is-open {
+      display: flex;
+    }
+
+    .trakt-result-btn {
+      width: 100%;
+      border: 1px solid var(--border-velvet);
+      background: var(--surface-input);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+
+    .trakt-result-btn:hover {
+      border-color: var(--border-glow);
+    }
+
+    .trakt-thumb {
+      width: 30px;
+      height: 45px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: var(--surface-elevated);
+      flex-shrink: 0;
+    }
+
+    .trakt-result-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
     .form-grid {
@@ -1042,6 +1127,7 @@
     input[type="text"],
     input[type="number"],
     input[type="date"],
+    input[type="search"],
     select,
     textarea {
       width: 100%;
@@ -1208,7 +1294,7 @@
         <div id="topbar-avatar-inner" class="topbar-avatar-inner">V</div>
       </div>
 
-      <span class="version-tag">MVC-v3</span>
+      <span class="version-tag">MVC-v4</span>
     </div>
 
     <div class="top-right">
@@ -1264,7 +1350,7 @@
     <button id="restore-defaults-btn" class="btn sidebar-item" type="button">Restore Default Films</button>
 
     <div class="sidebar-footer">
-      Build <strong>MVC-v3</strong> · Saved in this browser.
+      Build <strong>MVC-v4</strong> · Trakt Auto-Poster + Local Diary.
     </div>
   </aside>
 
@@ -1334,10 +1420,10 @@
       </section>
     </main>
 
-    <!-- Monthly Calendar View (All months of 2026 + dynamic previous year buttons) -->
+    <!-- Monthly Calendar View (75% opaque, all months of 2026 + dynamic previous year buttons) -->
     <section id="calendar-view" class="calendar-view is-hidden" aria-label="Monthly watch calendar">
       <div class="calendar-top-bar">
-        <span class="section-note">2026 Watch Calendar · Click any movie to view notes</span>
+        <span id="calendar-bar-label" class="section-note">2026 Watch Calendar · Click any movie to view notes</span>
         <div id="calendar-year-buttons" class="calendar-year-buttons"></div>
       </div>
 
@@ -1385,7 +1471,22 @@
     <div class="modal-panel form-panel">
       <button id="log-close" class="modal-close" type="button" aria-label="Close form">&times;</button>
       <h3 id="log-title" class="form-title">Log a New Movie</h3>
-      <p class="form-hint">Saved automatically in this browser.</p>
+      <p class="form-hint">Search Trakt to auto-fill title, year & default poster, or upload your own custom poster.</p>
+
+      <!-- Trakt Movie Search Box -->
+      <div class="trakt-search-box">
+        <div class="trakt-search-label">
+          <span>Auto-Fill via Trakt</span>
+          <span id="trakt-status" class="trakt-status"></span>
+        </div>
+        <input
+          id="trakt-search-input"
+          type="search"
+          placeholder="Type a film title to fetch default poster..."
+          autocomplete="off"
+        />
+        <div id="trakt-results" class="trakt-results"></div>
+      </div>
 
       <form id="movie-form">
         <div class="form-grid">
@@ -1395,13 +1496,13 @@
           </div>
 
           <div class="field">
-            <label for="poster-file-input">Upload Poster Image</label>
+            <label for="poster-file-input">Upload Custom Poster</label>
             <input id="poster-file-input" type="file" accept="image/*" />
           </div>
 
           <div class="field">
-            <label for="poster-name-input">File Name / Image Path</label>
-            <input id="poster-name-input" type="text" placeholder="Auto-filled or e.g. my-poster.jpg" />
+            <label for="poster-name-input">Poster URL / File Name</label>
+            <input id="poster-name-input" type="text" placeholder="Auto-filled by Trakt or filename" />
           </div>
 
           <div class="field">
@@ -1470,13 +1571,16 @@
   </div>
 
   <script>
-    const VERSION_CODE = "MVC-v3";
+    const VERSION_CODE = "MVC-v4";
     const PROFILE_NAME = "Velvet Viewer";
     const AVATAR_SRC = "avatar.jpg";
 
-    const THEME_STORAGE_KEY = "mvc_v3_theme";
-    const BG_STORAGE_KEY = "mvc_v3_backgrounds";
-    const MOVIES_STORAGE_KEY = "mvc_v3_movies";
+    // Paste your Trakt Client ID here to enable automatic movie search & default posters:
+    const TRAKT_CLIENT_ID = "4KJUv1JP-DSDKjuI1bBjER6yl8wrukzj_j3wSP67vbk";
+
+    const THEME_STORAGE_KEY = "mvc_v4_theme";
+    const BG_STORAGE_KEY = "mvc_v4_backgrounds";
+    const MOVIES_STORAGE_KEY = "mvc_v4_movies";
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1753,7 +1857,7 @@
       try {
         localStorage.setItem(MOVIES_STORAGE_KEY, JSON.stringify(list));
       } catch {
-        alert("Browser storage limit reached. Try Export Backup or using smaller poster images.");
+        alert("Browser storage limit reached. Try Export Backup or using smaller custom poster images.");
       }
     }
 
@@ -1764,7 +1868,7 @@
     let currentSortMode = "watchDate";
     let watchedSearchQuery = "";
     let likedCollapsed = false;
-    let watchedCollapsed = true; // Hidden by default
+    let watchedCollapsed = true;
 
     document.getElementById("restore-defaults-btn").addEventListener("click", () => {
       let restoredCount = 0;
@@ -1800,7 +1904,7 @@
       div.className = "poster-fallback";
       div.innerHTML = `
         <span class="fallback-title">${escapeHtml(movie.title)}</span>
-        <span class="fallback-meta">${escapeHtml(movie.fileName || movie.year || "")}</span>
+        <span class="fallback-meta">${escapeHtml(movie.year || movie.fileName || "")}</span>
       `;
       return div;
     }
@@ -1847,7 +1951,7 @@
       return filtered;
     }
 
-    // Search input inside WATCHED FILMS (opens list & filters directly)
+    // Search input inside WATCHED FILMS
     const watchedSearchInput = document.getElementById("watched-search-input");
     watchedSearchInput.addEventListener("input", () => {
       watchedSearchQuery = watchedSearchInput.value;
@@ -1865,6 +1969,7 @@
     const calendarNavBtn = document.getElementById("calendar-nav-btn");
     const calendarMonthsContainer = document.getElementById("calendar-months-container");
     const calendarYearButtons = document.getElementById("calendar-year-buttons");
+    const calendarBarLabel = document.getElementById("calendar-bar-label");
 
     let activeCalendarYear = 2026;
 
@@ -1892,6 +1997,7 @@
 
     function renderCalendarYearButtons() {
       calendarYearButtons.innerHTML = "";
+      calendarBarLabel.textContent = `${activeCalendarYear} Watch Calendar · Click any movie to view notes`;
 
       const btn2026 = document.createElement("button");
       btn2026.type = "button";
@@ -1989,7 +2095,6 @@
     function renderCalendarView() {
       renderCalendarYearButtons();
       calendarMonthsContainer.innerHTML = "";
-      // December (11) down to January (0)
       for (let mIdx = 11; mIdx >= 0; mIdx--) {
         calendarMonthsContainer.appendChild(buildMonthCalendarBlock(activeCalendarYear, mIdx));
       }
@@ -2010,6 +2115,113 @@
       homeNavBtn.classList.remove("is-active");
       renderCalendarView();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Trakt Movie Search & Default Poster Auto-Fill
+    const traktSearchInput = document.getElementById("trakt-search-input");
+    const traktResultsBox = document.getElementById("trakt-results");
+    const traktStatus = document.getElementById("trakt-status");
+    let traktDebounceTimer = null;
+
+    async function searchTraktMovies(query) {
+      const clean = query.trim();
+      if (!clean) {
+        traktResultsBox.classList.remove("is-open");
+        traktResultsBox.innerHTML = "";
+        traktStatus.textContent = "";
+        return;
+      }
+
+      if (!TRAKT_CLIENT_ID) {
+        traktStatus.textContent = "Add TRAKT_CLIENT_ID in code to search";
+        return;
+      }
+
+      traktStatus.textContent = "Searching...";
+      try {
+        const url = `https://api.trakt.tv/search/movie?query=${encodeURIComponent(clean)}&extended=full,images`;
+        const response = await fetch(url, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            "trakt-api-version": "2",
+            "trakt-api-key": TRAKT_CLIENT_ID
+          }
+        });
+
+        if (!response.ok) {
+          traktStatus.textContent = "Trakt lookup failed";
+          return;
+        }
+
+        const data = await response.json();
+        const items = data.slice(0, 6).map((entry) => {
+          const m = entry.movie || {};
+          const posterList = m.images?.poster || [];
+          let posterUrl = posterList[0] || "";
+          if (posterUrl && !posterUrl.startsWith("http")) {
+            posterUrl = "https://" + posterUrl;
+          }
+          return {
+            title: m.title || "",
+            year: m.year || "",
+            posterUrl
+          };
+        });
+
+        traktResultsBox.innerHTML = "";
+        if (items.length === 0) {
+          traktStatus.textContent = "No results";
+          traktResultsBox.classList.remove("is-open");
+          return;
+        }
+
+        traktStatus.textContent = `${items.length} matches`;
+        items.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "trakt-result-btn";
+
+          if (item.posterUrl) {
+            const img = document.createElement("img");
+            img.src = item.posterUrl;
+            img.alt = "";
+            img.className = "trakt-thumb";
+            btn.appendChild(img);
+          }
+
+          const info = document.createElement("div");
+          info.innerHTML = `
+            <div><strong>${escapeHtml(item.title)}</strong></div>
+            <div class="trakt-result-meta">${escapeHtml(item.year || "")}${item.posterUrl ? " · Default poster ready" : " · No poster image"}</div>
+          `;
+          btn.appendChild(info);
+
+          btn.addEventListener("click", () => {
+            document.getElementById("movie-title-input").value = item.title;
+            if (item.year) document.getElementById("year-input").value = item.year;
+            if (item.posterUrl) {
+              uploadedDataUrl = "";
+              document.getElementById("poster-name-input").value = item.posterUrl;
+            }
+            traktResultsBox.classList.remove("is-open");
+            traktStatus.textContent = "Filled!";
+          });
+
+          traktResultsBox.appendChild(btn);
+        });
+
+        traktResultsBox.classList.add("is-open");
+      } catch {
+        traktStatus.textContent = "Network/CORS error";
+      }
+    }
+
+    traktSearchInput.addEventListener("input", () => {
+      clearTimeout(traktDebounceTimer);
+      traktDebounceTimer = setTimeout(() => {
+        searchTraktMovies(traktSearchInput.value);
+      }, 340);
     });
 
     // Letterboxd CSV Parser
@@ -2148,7 +2360,6 @@
       if (movie.year) metaParts.push(movie.year);
       if (movie.director) metaParts.push(`Dir. ${movie.director}`);
       if (movie.watchedDate) metaParts.push(`Watched ${movie.watchedDate}`);
-      if (movie.fileName) metaParts.push(`File: ${movie.fileName}`);
       document.getElementById("modal-sub").textContent = metaParts.join(" · ") || "Logged entry";
 
       const ratingNum = Number(movie.rating) || 0;
@@ -2226,7 +2437,7 @@
       renderAll();
     });
 
-    // Log & Edit Popup (with Heart & Crown icon buttons)
+    // Log & Edit Popup
     const logModal = document.getElementById("log-modal");
     const logTitle = document.getElementById("log-title");
     const submitMovieBtn = document.getElementById("submit-movie-btn");
@@ -2264,13 +2475,17 @@
     function openLogModal(movieToEdit = null) {
       uploadedDataUrl = "";
       movieForm.reset();
+      traktSearchInput.value = "";
+      traktResultsBox.innerHTML = "";
+      traktResultsBox.classList.remove("is-open");
+      traktStatus.textContent = TRAKT_CLIENT_ID ? "" : "Set TRAKT_CLIENT_ID for search";
 
       if (movieToEdit) {
         editingMovieId = movieToEdit.id;
         logTitle.textContent = "Edit Entry";
         submitMovieBtn.textContent = "Save Changes";
         document.getElementById("movie-title-input").value = movieToEdit.title || "";
-        posterNameInput.value = movieToEdit.fileName || "";
+        posterNameInput.value = movieToEdit.fileName || movieToEdit.posterSrc || "";
         document.getElementById("year-input").value = movieToEdit.year || "";
         watchDateInput.value = movieToEdit.watchedDate || "";
         document.getElementById("director-input").value = movieToEdit.director || "";
@@ -2341,7 +2556,7 @@
           let nextPosterSrc = existing.posterSrc;
           if (uploadedDataUrl) {
             nextPosterSrc = uploadedDataUrl;
-          } else if (typedPath !== (existing.fileName || "")) {
+          } else if (typedPath !== (existing.fileName || existing.posterSrc || "")) {
             nextPosterSrc = typedPath;
           }
 
