@@ -2116,7 +2116,7 @@ function findHeaderRowIndex(rows) {
 }
 
 // Process CSV
-function processLetterboxdCsv(csvText, fileName) {
+async function processLetterboxdCsv(csvText, fileName) {
   var cleanText = csvText.replace(/^\uFEFF/, '');
   var rows = parseCsvRows(cleanText);
   var headerRowIdx = findHeaderRowIndex(rows);
@@ -2181,29 +2181,6 @@ function processLetterboxdCsv(csvText, fileName) {
         review: review
       });
     }
-  }
-  
-    // Fetch Trakt posters for newly imported entries
-  if (newEntries.length > 0) {
-    setStatus('Fetching posters for ' + newEntries.length + ' imported film(s)...');
-    for (var i = 0; i < newEntries.length; i++) {
-      var entry = newEntries[i];
-      try {
-        var results = await fetchTraktSearch(entry.title, 'movie');
-        var match = results.find(function(r) {
-          return r.title.toLowerCase() === entry.title.toLowerCase() &&
-                 (!entry.year || String(r.year) === String(entry.year));
-        }) || results[0];
-        if (match) {
-          if (match.posterUrl) entry.posterSrc = match.posterUrl;
-          if (match.bannerUrl) entry.bannerSrc = match.bannerUrl;
-          if (match.description && !entry.description) entry.description = match.description;
-        }
-      } catch (e) {
-        // skip failed entry, keep fallback
-      }
-    }
-    setStatus('');
   }
 
   // Add new entries to movies
@@ -3559,7 +3536,28 @@ if (ihChooseFileBtn) {
         });
       }
     }
-    
+    // Fetch Trakt posters for newly imported entries
+  if (newEntries.length > 0) {
+    setStatus('Fetching posters for ' + newEntries.length + ' imported film(s)...');
+    for (var i = 0; i < newEntries.length; i++) {
+      var entry = newEntries[i];
+      try {
+        var results = await fetchTraktSearch(entry.title, 'movie');
+        var match = results.find(function(r) {
+          return r.title.toLowerCase() === entry.title.toLowerCase() &&
+                 (!entry.year || String(r.year) === String(entry.year));
+        }) || results[0];
+        if (match) {
+          if (match.posterUrl) entry.posterSrc = match.posterUrl;
+          if (match.bannerUrl) entry.bannerSrc = match.bannerUrl;
+          if (match.description && !entry.description) entry.description = match.description;
+        }
+      } catch (e) {
+        // skip failed entry, keep fallback
+      }
+    }
+    setStatus('');
+  }
     if (newEntries.length > 0) {
       movies = newEntries.concat(movies);
     }
