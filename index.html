@@ -665,7 +665,7 @@
     }
     .watched-search-input {
       width: 200px;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border-velvet);
       background: var(--surface-input);
@@ -2930,7 +2930,7 @@ if (bdWatchlistBtn) {
         bannerSrc: '', 
         items: [] 
       };
-      lists.unshift(watchlist);
+      lists.(watchlist);
     }
     
     // Add to watchlist if not already there
@@ -2969,7 +2969,7 @@ function openAddToListPicker(cand) {
   var allLists = lists.slice();
   // Add Watchlist if it doesn't exist
   if (!allLists.some(function(l) { return l.name.toLowerCase() === 'watchlist'; })) {
-    allLists.unshift({ id: 'virtual-watchlist', name: 'Watchlist', items: [] });
+    allLists.({ id: 'virtual-watchlist', name: 'Watchlist', items: [] });
   }
   
   allLists.forEach(function(lst) {
@@ -3004,7 +3004,7 @@ function addCandidateToListNamed(cand, listName) {
       bannerSrc: '', 
       items: [] 
     };
-    lists.unshift(targetList);
+    lists.(targetList);
   }
   
   var exists = targetList.items.some(function(x) { 
@@ -3144,7 +3144,37 @@ if (browseBackBtn) {
     switchView('home');
   });
 }
-  
+  // ===== LIKE & FAVORITE TOGGLE BUTTONS (LOG MODAL) =====
+  var formLikedState = false;
+  var formFavoriteState = false;
+  var heartToggleBtn = document.getElementById('heart-toggle-btn');
+  var crownToggleBtn = document.getElementById('crown-toggle-btn');
+
+  function syncFormIconToggles() {
+    if (heartToggleBtn) {
+      heartToggleBtn.classList.toggle('is-liked', formLikedState);
+      heartToggleBtn.setAttribute('aria-pressed', String(formLikedState));
+    }
+    if (crownToggleBtn) {
+      crownToggleBtn.classList.toggle('is-favorite', formFavoriteState);
+      crownToggleBtn.setAttribute('aria-pressed', String(formFavoriteState));
+    }
+  }
+
+  if (heartToggleBtn) {
+    heartToggleBtn.addEventListener('click', function() {
+      formLikedState = !formLikedState;
+      syncFormIconToggles();
+    });
+  }
+
+  if (crownToggleBtn) {
+    crownToggleBtn.addEventListener('click', function() {
+      formFavoriteState = !formFavoriteState;
+      syncFormIconToggles();
+    });
+  }
+
   // ===== LOG MODAL =====
   var logModal = document.getElementById('log-modal');
   var logTitle = document.getElementById('log-title');
@@ -3180,6 +3210,33 @@ if (browseBackBtn) {
       if (movieForm) movieForm.reset();
       if (document.getElementById('watch-date-input')) document.getElementById('watch-date-input').valueAsDate = new Date();
     }
+    function openLogModal(entryToEdit) {
+    if (!logModal) return;
+    if (entryToEdit) {
+      editingMovieId = entryToEdit.id;
+      if (logTitle) logTitle.textContent = 'Edit Entry';
+      if (document.getElementById('movie-title-input')) document.getElementById('movie-title-input').value = entryToEdit.title || '';
+      if (document.getElementById('year-input')) document.getElementById('year-input').value = entryToEdit.year || '';
+      if (document.getElementById('director-input')) document.getElementById('director-input').value = entryToEdit.director || '';
+      if (document.getElementById('rating-input')) document.getElementById('rating-input').value = String(entryToEdit.rating || 0);
+      if (document.getElementById('description-input')) document.getElementById('description-input').value = entryToEdit.description || '';
+      if (document.getElementById('thoughts-input')) document.getElementById('thoughts-input').value = entryToEdit.review || '';
+      if (document.getElementById('watch-date-input')) document.getElementById('watch-date-input').value = entryToEdit.watchedDate || '';
+      if (document.getElementById('poster-name-input')) document.getElementById('poster-name-input').value = entryToEdit.fileName || entryToEdit.posterSrc || '';
+      if (document.getElementById('banner-url-input')) document.getElementById('banner-url-input').value = entryToEdit.bannerSrc || '';
+      formLikedState = Boolean(entryToEdit.liked);
+      formFavoriteState = Boolean(entryToEdit.favorite);
+    } else {
+      editingMovieId = null;
+      if (logTitle) logTitle.textContent = 'Log Entry';
+      if (movieForm) movieForm.reset();
+      if (document.getElementById('watch-date-input')) document.getElementById('watch-date-input').valueAsDate = new Date();
+      formLikedState = false;
+      formFavoriteState = false;
+    }
+    syncFormIconToggles();
+    logModal.classList.add('is-open');
+  }
     logModal.classList.add('is-open');
   }
   
@@ -3361,7 +3418,7 @@ if (browseBackBtn) {
       var reviewVal = document.getElementById('thoughts-input') ? document.getElementById('thoughts-input').value.trim() : '';
       var posterVal = document.getElementById('poster-name-input') ? document.getElementById('poster-name-input').value.trim() : '';
       var bannerVal = document.getElementById('banner-url-input') ? document.getElementById('banner-url-input').value.trim() : '';
-      
+
       if (editingMovieId) {
         var idx = movies.findIndex(function(m) { return m.id === editingMovieId; });
         if (idx !== -1) {
@@ -3379,11 +3436,15 @@ if (browseBackBtn) {
             bannerSrc: bannerVal || existing.bannerSrc,
             description: descVal,
             review: reviewVal
+            description: descVal,
+            liked: formLikedState,
+            favorite: formFavoriteState,
+            review: reviewVal
           };
         }
       } else {
         var newId = typeVal + '-' + Date.now();
-        movies.unshift({
+        movies.({
           id: newId,
           type: typeVal,
           title: title,
@@ -3397,6 +3458,10 @@ if (browseBackBtn) {
           description: descVal,
           liked: false,
           favorite: false,
+          review: reviewVal
+          description: descVal,
+          liked: formLikedState,
+          favorite: formFavoriteState,
           review: reviewVal
         });
       }
@@ -4053,7 +4118,7 @@ if (ihChooseFileBtn) {
           bannerSrc: bannerSrc,
           items: []
         };
-        lists.unshift(newList);
+        lists.(newList);
         activeListId = newList.id;
       }
 
