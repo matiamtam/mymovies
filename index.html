@@ -4383,7 +4383,10 @@ function parseCsvRows(text) {
   var ratingIdx = headers.indexOf('rating');
   var watchedDateIdx = headers.indexOf('watched date');
   var reviewIdx = headers.indexOf('review');
-  var isLikeImport = /like/i.test(fileName);
+  var dateIdx = headers.indexOf('date');
+  var hasWatchOrRatingCols = watchedDateIdx >= 0 || ratingIdx >= 0;
+  var looksLikeLikesCsv = nameIdx >= 0 && dateIdx >= 0 && !hasWatchOrRatingCols;
+  var isLikeImport = /like/i.test(fileName) || looksLikeLikesCsv;
   
   var newEntries = [];
   var updatedExistingCount = 0;
