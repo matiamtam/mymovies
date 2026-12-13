@@ -2100,58 +2100,6 @@
 document.addEventListener('DOMContentLoaded', function() {
   console.log('Script loaded successfully!');
 
-// ===== LETTERBOXD CSV IMPORT =====
-var letterboxdCsvFile = document.getElementById('letterboxd-csv-file');
-
-// CSV Parser
-function parseCsvRows(text) {
-  var rows = [];
-  var row = [];
-  var field = '';
-  var inQuotes = false;
-  
-  for (var i = 0; i < text.length; i++) {
-    var ch = text[i];
-    var next = text[i + 1];
-    
-    if (inQuotes) {
-      if (ch === '"' && next === '"') {
-        field += '"';
-        i++;
-      } else if (ch === '"') {
-        inQuotes = false;
-      } else {
-        field += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ',') {
-      row.push(field);
-      field = '';
-    } else if (ch === '\r' && next === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-      i++;
-    } else if (ch === '\n' || ch === '\r') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else {
-      field += ch;
-    }
-  }
-  
-  if (field.length > 0 || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-  
-  return rows;
-}
-
 // Find header row
 function findHeaderRowIndex(rows) {
   for (var i = 0; i < rows.length; i++) {
@@ -2235,16 +2183,38 @@ function processLetterboxdCsv(csvText, fileName) {
     }
   }
   
+    // Fetch Trakt posters for newly imported entries
+  if (newEntries.length > 0) {
+    setStatus('Fetching posters for ' + newEntries.length + ' imported film(s)...');
+    for (var i = 0; i < newEntries.length; i++) {
+      var entry = newEntries[i];
+      try {
+        var results = await fetchTraktSearch(entry.title, 'movie');
+        var match = results.find(function(r) {
+          return r.title.toLowerCase() === entry.title.toLowerCase() &&
+                 (!entry.year || String(r.year) === String(entry.year));
+        }) || results[0];
+        if (match) {
+          if (match.posterUrl) entry.posterSrc = match.posterUrl;
+          if (match.bannerUrl) entry.bannerSrc = match.bannerUrl;
+          if (match.description && !entry.description) entry.description = match.description;
+        }
+      } catch (e) {
+        // skip failed entry, keep fallback
+      }
+    }
+    setStatus('');
+  }
+
   // Add new entries to movies
   if (newEntries.length > 0) {
     movies = newEntries.concat(movies);
   }
-  
+
   saveMovies(movies);
   renderAll();
-  
+
   alert('Imported ' + newEntries.length + ' new film(s) and merged ' + updatedExistingCount + ' existing film(s) from ' + fileName);
-}
 
 // File input handler
 if (letterboxdCsvFile) {
@@ -3386,6 +3356,49 @@ if (browseBackBtn) {
     closeSidebar();
     openImportHistoryModal('json');
   });
+  // ===== LOAD MISSING POSTERS =====
+  var loadMissingPostersBtn = document.getElementById('load-missing-posters-btn');
+
+  if (loadMissingPostersBtn) {
+    loadMissingPostersBtn.addEventListener('click', async function() {
+      closeSidebar();
+      var missing = movies.filter(function(m) {
+        return !m.posterSrc && !m.fileName;
+      });
+      if (missing.length === 0) {
+        alert('All entries already have posters.');
+        return;
+      }
+      setStatus('Loading posters for ' + missing.length + ' entries...');
+      var loaded = 0;
+      for (var i = 0; i < missing.length; i++) {
+        var entry = missing[i];
+        try {
+          var results = await fetchTraktSearch(entry.title, entry.type === 'show' ? 'show' : 'movie');
+          var match = results.find(function(r) {
+            return r.title.toLowerCase() === entry.title.toLowerCase() &&
+                   (!entry.year || String(r.year) === String(entry.year));
+          }) || results[0];
+          if (match && match.posterUrl) {
+            entry.posterSrc = match.posterUrl;
+            if (!entry.bannerSrc && match.bannerUrl) entry.bannerSrc = match.bannerUrl;
+            if (!entry.description && match.description) entry.description = match.description;
+            loaded++;
+          }
+        } catch (e) {
+          // skip failed entry
+        }
+      }
+      saveMovies(movies);
+      renderAll();
+      setStatus('Loaded posters for ' + loaded + ' of ' + missing.length + ' entries.');
+      setTimeout(function() { setStatus(''); }, 4000);
+    });
+  }
+
+  if (ihCloseBtn) ihCloseBtn.addEventListener('click', function() {
+    importHistoryModal.classList.remove('is-open');
+  });
   
   if (ihCloseBtn) ihCloseBtn.addEventListener('click', function() {
     importHistoryModal.classList.remove('is-open');
@@ -3394,6 +3407,18 @@ if (browseBackBtn) {
   if (ihCancelBtn) ihCancelBtn.addEventListener('click', function() {
     importHistoryModal.classList.remove('is-open');
   });
+  var ihChooseFileBtn = document.getElementById('ih-choose-file-btn');
+
+if (ihChooseFileBtn) {
+  ihChooseFileBtn.addEventListener('click', function() {
+    // Decide which file input to trigger based on context
+    // Since this modal is opened for CSV import, trigger the CSV input
+    var csvInput = document.getElementById('letterboxd-csv-file');
+    if (csvInput) {
+      csvInput.click();
+    }
+  });
+}
   
   if (importHistoryModal) {
     importHistoryModal.addEventListener('click', function(e) {
@@ -3479,7 +3504,7 @@ if (browseBackBtn) {
     });
   }
   
-  function processLetterboxdCsv(csvText, fileName) {
+  async function processLetterboxdCsv(csvText, fileName) {
     var rows = csvText.split('\n').map(function(line) { return line.split(','); });
     var headerRow = rows.findIndex(function(row) {
       return row.some(function(cell) { return cell.trim().toLowerCase() === 'name' || cell.trim().toLowerCase() === 'title'; });
@@ -3966,6 +3991,57 @@ if (browseBackBtn) {
   // ===== INITIALIZE =====
   renderAll();
   console.log('All event listeners attached successfully!');
+  // ===== LETTERBOXD CSV IMPORT =====
+var letterboxdCsvFile = document.getElementById('letterboxd-csv-file');
+
+// CSV Parser
+function parseCsvRows(text) {
+  var rows = [];
+  var row = [];
+  var field = '';
+  var inQuotes = false;
+  
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    var next = text[i + 1];
+    
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field);
+      field = '';
+    } else if (ch === '\r' && next === '\n') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+      i++;
+    } else if (ch === '\n' || ch === '\r') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += ch;
+    }
+  }
+  
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  
+  return rows;
+}
 });
 </script>
 </body>
