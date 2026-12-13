@@ -2264,6 +2264,7 @@ function findHeaderRowIndex(rows) {
   var watchedSearchQuery = '';
   var showsSortMode = 'watchDate';
   var showsSearchQuery = '';
+  var selectedCalendarYear = null;
   var likedCollapsed = false;
   var watchedCollapsed = false;
   var supportedThemes = ['red', 'blue', 'black', 'white', 'pink', 'brown'];
@@ -3405,14 +3406,6 @@ if (ihChooseFileBtn) {
   });
 }
   
-    if (newEntries.length > 0) {
-      movies = newEntries.concat(movies);
-    }
-    saveMovies(movies);
-    renderAll();
-    alert('Imported ' + newEntries.length + ' new film(s) from ' + fileName);
-  }
-  
   // ===== DELETE ALL FILMS =====
   var deleteAllFilmsBtn = document.getElementById('delete-all-films-btn');
   if (deleteAllFilmsBtn) {
@@ -4011,7 +4004,6 @@ var activeCalendarYear = selectedCalendarYear || availableYears[0];
     renderWatchedMovies();
     renderShowsView();
     renderListsView();
-    var selectedCalendarYear = null;
     if (viewSections.calendar && !viewSections.calendar.classList.contains('is-hidden')) {
       renderCalendarView();
     }
@@ -4201,49 +4193,44 @@ function parseCsvRows(text) {
   }
 
   // Add new entries to movies
-  if (newEntries.length > 0) {
-    movies = newEntries.concat(movies);
-  }
-
-  saveMovies(movies);
-  renderAll();
-
-  alert('Imported ' + newEntries.length + ' new film(s) and merged ' + updatedExistingCount + ' existing film(s) from ' + fileName);
+  
   // JSON Import
-  if (importFile) {
-    importFile.addEventListener('change', function(e) {
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function() {
-        try {
-          var parsed = JSON.parse(String(reader.result || ''));
-          if (Array.isArray(parsed)) {
-            movies = parsed;
-          } else if (parsed && Array.isArray(parsed.movies)) {
-            movies = parsed.movies;
-            if (Array.isArray(parsed.lists)) lists = parsed.lists;
-            if (Array.isArray(parsed.favOrder)) {
-              favOrder = parsed.favOrder;
-              saveFavOrder(favOrder);
-            }
+if (importFile) {
+  importFile.addEventListener('change', function(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+
+    var reader = new FileReader();
+    reader.onload = function() {
+      try {
+        var parsed = JSON.parse(String(reader.result || ''));
+
+        if (Array.isArray(parsed)) {
+          movies = parsed;
+        } else if (parsed && Array.isArray(parsed.movies)) {
+          movies = parsed.movies;
+          if (Array.isArray(parsed.lists)) lists = parsed.lists;
+          if (Array.isArray(parsed.favOrder)) {
+            favOrder = parsed.favOrder;
+            saveFavOrder(favOrder);
           }
-          saveMovies(movies);
-          saveLists(lists);
-          renderAll();
-          alert('Backup imported successfully!');
-        } catch (err) {
-          alert('Could not read backup JSON.');
+        } else {
+          throw new Error('Unsupported backup format');
         }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-  }
-})
+
+        saveMovies(movies);
+        saveLists(lists);
+        renderAll();
+        alert('Backup imported successfully!');
+      } catch (err) {
+        alert('Could not read backup JSON.');
+      }
+    };
+
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+}
 </script>
 </body>
 </html>
-
-          
-
