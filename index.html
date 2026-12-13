@@ -2517,7 +2517,7 @@ document.addEventListener('DOMContentLoaded', function() {
   
   if (bgUploadInput) {
     bgUploadInput.addEventListener('change', function(e) {
-      var file = e.target.files && e.target.files<span class="footnote-wrapper">[0](0)</span>;
+      var file = e.target.files && e.target.files[0];
       if (!file) return;
       if (bgState.images.length >= 3) {
         alert('Maximum 3 background images allowed.');
@@ -2993,7 +2993,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // CSV Import
   if (letterboxdCsvFile) {
     letterboxdCsvFile.addEventListener('change', function(e) {
-      var file = e.target.files && e.target.files<span class="footnote-wrapper">[0](0)</span>;
+      var file = e.target.files && e.target.files[0];
       if (!file) return;
       var reader = new FileReader();
       reader.onload = function() {
@@ -3072,7 +3072,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // JSON Import
   if (importFile) {
     importFile.addEventListener('change', function(e) {
-      var file = e.target.files && e.target.files<span class="footnote-wrapper">[0](0)</span>;
+      var file = e.target.files && e.target.files[0];
       if (!file) return;
       var reader = new FileReader();
       reader.onload = function() {
