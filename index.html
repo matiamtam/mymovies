@@ -249,15 +249,7 @@
       white-space: nowrap;
       display: none;
     }
-    .top-center-search {
-      flex: 1 1 auto;
-      min-width: 200px;
-      max-width: 400px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      z-index: 1;
-    }
+
     .search-magnifier-icon {
       position: absolute;
       left: 15px;
@@ -272,7 +264,6 @@
     .top-search-input {
       width: 100%;
       padding: 8px 16px 8px 40px;
-      border-radius: 999px;
       border: 1px solid var(--border-velvet);
       background: var(--surface-input);
       color: var(--text-primary);
@@ -333,8 +324,12 @@
       .top-center-search {
         order: 3;
         flex: 1 1 100%;
-        max-width: 100%;
+        max-width: 280px;
+        border-radius: 2px;
       }
+      #top-browse-search.top-search-input {
+  border-radius: 6px !important;
+}
       .top-right {
         flex-wrap: wrap;
       }
@@ -1379,7 +1374,7 @@
     .trakt-search-box {
       margin-bottom: 16px;
       padding: 12px;
-      border-radius: 12px;
+      border-radius: 5px;
       background: var(--surface-elevated);
       border: 1px solid var(--border-velvet);
     }
@@ -1437,7 +1432,7 @@
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 15px;
     }
     .field {
       display: flex;
