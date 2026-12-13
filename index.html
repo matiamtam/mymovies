@@ -2116,430 +2116,7 @@ function findHeaderRowIndex(rows) {
 }
 
 // Process CSV
-async function processLetterboxdCsv(csvText, fileName) {
-  var cleanText = csvText.replace(/^\uFEFF/, '');
-  var rows = parseCsvRows(cleanText);
-  var headerRowIdx = findHeaderRowIndex(rows);
-  
-  if (headerRowIdx === -1) {
-    alert('Could not find a "Name" or "Title" column in this CSV.');
-    return;
-  }
-  
-  var headers = rows[headerRowIdx].map(function(h) { return h.trim().toLowerCase(); });
-  var nameIdx = headers.indexOf('name') >= 0 ? headers.indexOf('name') : headers.indexOf('title');
-  var yearIdx = headers.indexOf('year');
-  var ratingIdx = headers.indexOf('rating');
-  var watchedDateIdx = headers.indexOf('watched date');
-  var reviewIdx = headers.indexOf('review');
-  var isLikeImport = /like/i.test(fileName);
-  
-  var newEntries = [];
-  var updatedExistingCount = 0;
-  
-  for (var r = headerRowIdx + 1; r < rows.length; r++) {
-    var title = (rows[r][nameIdx] || '').trim();
-    if (!title) continue;
-    
-    var lowerTitle = title.toLowerCase();
-    if (lowerTitle === 'name' || lowerTitle === 'title') continue;
-    
-    var year = yearIdx >= 0 ? Number(rows[r][yearIdx]) || '' : '';
-    var rating = ratingIdx >= 0 ? Number(rows[r][ratingIdx]) || 0 : 0;
-    var watchedDate = watchedDateIdx >= 0 ? (rows[r][watchedDateIdx] || '').trim() : '';
-    var review = reviewIdx >= 0 ? (rows[r][reviewIdx] || '').trim() : '';
-    
-    // Check if movie already exists
-    var existing = movies.find(function(m) {
-      return normalizeTitleKey(m.title) === normalizeTitleKey(title);
-    });
-    
-    if (existing) {
-      // Update existing entry
-      if (isLikeImport) existing.liked = true;
-      if (!existing.year && year) existing.year = year;
-      if (!existing.rating && rating > 0) existing.rating = rating;
-      if (!existing.watchedDate && watchedDate) existing.watchedDate = watchedDate;
-      if (!existing.review && review) existing.review = review;
-      updatedExistingCount++;
-    } else {
-      // Add new entry
-      newEntries.push({
-        id: 'lb-' + Date.now() + '-' + r,
-        type: 'movie',
-        title: title,
-        year: year,
-        director: '',
-        watchedDate: watchedDate,
-        rating: rating,
-        posterSrc: '',
-        fileName: '',
-        bannerSrc: '',
-        description: '',
-        favorite: false,
-        liked: isLikeImport,
-        review: review
-      });
-    }
-  }
 
-  // Add new entries to movies
-  if (newEntries.length > 0) {
-    movies = newEntries.concat(movies);
-  }
-
-  saveMovies(movies);
-  renderAll();
-
-  alert('Imported ' + newEntries.length + ' new film(s) and merged ' + updatedExistingCount + ' existing film(s) from ' + fileName);
-
-// File input handler
-if (letterboxdCsvFile) {
-  letterboxdCsvFile.addEventListener('change', function(e) {
-    var file = e.target.files && e.target.files[0];
-    if (!file) return;
-    
-    var reader = new FileReader();
-    reader.onload = function() {
-      var text = String(reader.result || '');
-      processLetterboxdCsv(text, file.name);
-    };
-    reader.readAsText(file);
-    e.target.value = '';
-  });
-}
-  
-// ===== BROWSE DETAIL MODAL (Like Letterboxd) =====
-var browseDetailModal = document.getElementById('browse-detail-modal');
-var activeBrowseCandidate = null;
-
-function openBrowseDetail(item) {
-  if (!browseDetailModal) return;
-  activeBrowseCandidate = item;
-  
-  // Set title
-  var titleEl = document.getElementById('bd-title');
-  if (titleEl) titleEl.textContent = item.title;
-  
-  // Set badge (Movie/Show)
-  var badge = document.getElementById('bd-badge');
-  if (badge) {
-    badge.textContent = item.type === 'show' ? 'Show' : 'Movie';
-    badge.className = 'media-badge ' + (item.type === 'show' ? 'is-show' : 'is-movie');
-  }
-  
-  // Set meta info
-  var metaEl = document.getElementById('bd-meta');
-  if (metaEl) metaEl.textContent = item.year ? 'Year: ' + item.year : '';
-  
-  // Set director
-  var directorEl = document.getElementById('bd-director');
-  if (directorEl) directorEl.textContent = item.director ? 'Director / Creator: ' + item.director : '';
-  
-  // Set description
-  var descEl = document.getElementById('bd-desc');
-  if (descEl) descEl.textContent = item.description || 'No description available.';
-  
-  // Set banner image
-  var bannerEl = document.getElementById('bd-banner');
-  if (bannerEl) {
-    if (item.bannerUrl) {
-      bannerEl.src = item.bannerUrl;
-      bannerEl.alt = item.title + ' banner';
-      bannerEl.style.display = 'block';
-      bannerEl.onerror = function() { bannerEl.style.display = 'none'; };
-    } else {
-      bannerEl.removeAttribute('src');
-      bannerEl.style.display = 'none';
-    }
-  }
-  
-  // Set poster image
-  var posterEl = document.getElementById('bd-poster');
-  if (posterEl) {
-    posterEl.innerHTML = '';
-    if (item.posterUrl) {
-      var img = document.createElement('img');
-      img.className = 'poster-img';
-      img.src = item.posterUrl;
-      img.alt = item.title + ' poster';
-      img.onerror = function() {
-        posterEl.innerHTML = '';
-        posterEl.appendChild(createFallbackPoster(item));
-      };
-      posterEl.appendChild(img);
-    } else {
-      posterEl.appendChild(createFallbackPoster(item));
-    }
-  }
-  
-  // Show the modal
-  browseDetailModal.classList.add('is-open');
-}
-
-function closeBrowseDetail() {
-  if (browseDetailModal) browseDetailModal.classList.remove('is-open');
-}
-
-// Close button
-var bdCloseBtn = document.getElementById('bd-close');
-if (bdCloseBtn) bdCloseBtn.addEventListener('click', closeBrowseDetail);
-
-// Click outside to close
-if (browseDetailModal) {
-  browseDetailModal.addEventListener('click', function(e) {
-    if (e.target === browseDetailModal) closeBrowseDetail();
-  });
-}
-
-// ===== LOG BUTTON IN BROWSE DETAIL =====
-var bdLogBtn = document.getElementById('bd-log-btn');
-if (bdLogBtn) {
-  bdLogBtn.addEventListener('click', function() {
-    if (!activeBrowseCandidate) return;
-    var cand = activeBrowseCandidate;
-    closeBrowseDetail();
-    openLogModal(null);
-    
-    // Fill the log form with the movie data
-    if (document.getElementById('media-type-input')) {
-      document.getElementById('media-type-input').value = cand.type === 'show' ? 'show' : 'movie';
-    }
-    if (document.getElementById('movie-title-input')) {
-      document.getElementById('movie-title-input').value = cand.title;
-    }
-    if (document.getElementById('year-input') && cand.year) {
-      document.getElementById('year-input').value = cand.year;
-    }
-    if (document.getElementById('poster-name-input') && cand.posterUrl) {
-      document.getElementById('poster-name-input').value = cand.posterUrl;
-    }
-    if (document.getElementById('banner-url-input') && cand.bannerUrl) {
-      document.getElementById('banner-url-input').value = cand.bannerUrl;
-    }
-    if (document.getElementById('description-input') && cand.description) {
-      document.getElementById('description-input').value = cand.description;
-    }
-  });
-}
-
-// ===== WATCHLIST BUTTON =====
-var bdWatchlistBtn = document.getElementById('bd-watchlist-btn');
-if (bdWatchlistBtn) {
-  bdWatchlistBtn.addEventListener('click', function() {
-    if (!activeBrowseCandidate) return;
-    var cand = activeBrowseCandidate;
-    
-    // Find or create Watchlist
-    var watchlist = lists.find(function(l) { return l.name.toLowerCase() === 'watchlist'; });
-    if (!watchlist) {
-      watchlist = { 
-        id: 'list-' + Date.now(), 
-        name: 'Watchlist', 
-        coverSrc: '', 
-        bannerSrc: '', 
-        items: [] 
-      };
-      lists.unshift(watchlist);
-    }
-    
-    // Add to watchlist if not already there
-    var exists = watchlist.items.some(function(x) { 
-      return normalizeTitleKey(x.title) === normalizeTitleKey(cand.title); 
-    });
-    if (!exists) {
-      watchlist.items.push({ title: cand.title, year: cand.year || '' });
-      saveLists(lists);
-      alert('Added "' + cand.title + '" to Watchlist.');
-    } else {
-      alert('"' + cand.title + '" is already in your Watchlist.');
-    }
-  });
-}
-
-// ===== ADD TO LISTS BUTTON =====
-var bdAddListBtn = document.getElementById('bd-add-list-btn');
-var addToListModal = document.getElementById('add-to-list-modal');
-var atlListOptions = document.getElementById('atl-list-options');
-var atlNewListInput = document.getElementById('atl-new-list-input');
-var atlCreateAddBtn = document.getElementById('atl-create-add-btn');
-var atlCloseBtn = document.getElementById('atl-close');
-
-function openAddToListPicker(cand) {
-  if (!addToListModal) return;
-  activeBrowseCandidate = cand;
-  
-  var subtitle = document.getElementById('atl-subtitle');
-  if (subtitle) subtitle.textContent = 'Select a list for "' + cand.title + '":';
-  
-  if (atlNewListInput) atlNewListInput.value = '';
-  if (atlListOptions) atlListOptions.innerHTML = '';
-  
-  // Show all lists
-  var allLists = lists.slice();
-  // Add Watchlist if it doesn't exist
-  if (!allLists.some(function(l) { return l.name.toLowerCase() === 'watchlist'; })) {
-    allLists.unshift({ id: 'virtual-watchlist', name: 'Watchlist', items: [] });
-  }
-  
-  allLists.forEach(function(lst) {
-    var alreadyIn = lst.items.some(function(x) { 
-      return normalizeTitleKey(x.title) === normalizeTitleKey(cand.title); 
-    });
-    
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn list-picker-btn' + (alreadyIn ? ' is-active' : '');
-    btn.innerHTML = '<span>' + escapeHtml(lst.name) + '</span><span style="font-size:0.75rem; color:var(--text-muted);">' + (alreadyIn ? '✓ Added' : lst.items.length + ' item(s)') + '</span>';
-    
-    btn.addEventListener('click', function() {
-      addCandidateToListNamed(cand, lst.name);
-      addToListModal.classList.remove('is-open');
-      alert('Added "' + cand.title + '" to "' + lst.name + '".');
-    });
-    
-    if (atlListOptions) atlListOptions.appendChild(btn);
-  });
-  
-  addToListModal.classList.add('is-open');
-}
-
-function addCandidateToListNamed(cand, listName) {
-  var targetList = lists.find(function(l) { return l.name.toLowerCase() === listName.toLowerCase(); });
-  if (!targetList) {
-    targetList = { 
-      id: 'list-' + Date.now(), 
-      name: listName, 
-      coverSrc: '', 
-      bannerSrc: '', 
-      items: [] 
-    };
-    lists.unshift(targetList);
-  }
-  
-  var exists = targetList.items.some(function(x) { 
-    return normalizeTitleKey(x.title) === normalizeTitleKey(cand.title); 
-  });
-  if (!exists) {
-    targetList.items.push({ title: cand.title, year: cand.year || '' });
-  }
-  saveLists(lists);
-  renderListsView();
-}
-
-if (bdAddListBtn) {
-  bdAddListBtn.addEventListener('click', function() {
-    if (!activeBrowseCandidate) return;
-    openAddToListPicker(activeBrowseCandidate);
-  });
-}
-
-// Close add-to-list modal
-if (atlCloseBtn) atlCloseBtn.addEventListener('click', function() {
-  if (addToListModal) addToListModal.classList.remove('is-open');
-});
-
-if (addToListModal) {
-  addToListModal.addEventListener('click', function(e) {
-    if (e.target === addToListModal) addToListModal.classList.remove('is-open');
-  });
-}
-
-// Create & Add button
-if (atlCreateAddBtn) {
-  atlCreateAddBtn.addEventListener('click', function() {
-    if (!activeBrowseCandidate) return;
-    var name = atlNewListInput ? atlNewListInput.value.trim() : '';
-    if (!name) return;
-    addCandidateToListNamed(activeBrowseCandidate, name);
-    if (addToListModal) addToListModal.classList.remove('is-open');
-    alert('Added "' + activeBrowseCandidate.title + '" to "' + name + '".');
-  });
-}
-  
-// ===== TOP SEARCH BAR =====
-var topBrowseSearch = document.getElementById('top-browse-search');
-var browseGrid = document.getElementById('browse-grid');
-var browseHeading = document.getElementById('browse-heading');
-var browseBackBtn = document.getElementById('browse-back-btn');
-var browseTimer = null;
-
-// Search function
-async function runTopBrowseSearch(query) {
-  var q = query.trim();
-  if (!q) {
-    switchView('home');
-    return;
-  }
-  
-  // Show browse view
-  if (browseHeading) browseHeading.textContent = 'SHOWING MATCHES FOR "' + q + '"';
-  switchView('browse');
-  
-  if (browseGrid) {
-    browseGrid.innerHTML = '<p class="empty-note">Searching...</p>';
-  }
-  
-  if (!TRAKT_CLIENT_ID) {
-    if (browseGrid) browseGrid.innerHTML = '<p class="empty-note">Add TRAKT_CLIENT_ID in code to browse movies and shows.</p>';
-    return;
-  }
-  
-  try {
-    var movieMatches = await fetchTraktSearch(q, 'movie');
-    var showMatches = await fetchTraktSearch(q, 'show');
-    var combined = movieMatches.slice(0, 8).concat(showMatches.slice(0, 8));
-    
-    if (browseGrid) {
-      browseGrid.innerHTML = '';
-      if (combined.length === 0) {
-        browseGrid.innerHTML = '<p class="empty-note">No matches found.</p>';
-        return;
-      }
-      
-      combined.forEach(function(item) {
-        var card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'movie-card';
-        card.appendChild(createPosterFrame({ 
-          title: item.title, 
-          year: item.year, 
-          posterSrc: item.posterUrl 
-        }));
-        
-        var body = document.createElement('div');
-        body.className = 'card-body';
-        var badgeClass = item.type === 'show' ? 'is-show' : 'is-movie';
-        var badgeText = item.type === 'show' ? 'Show' : 'Movie';
-        body.innerHTML = '<div class="title-line"><div class="movie-title">' + escapeHtml(item.title) + '</div><span class="media-badge ' + badgeClass + '">' + badgeText + '</span></div><div class="movie-meta">' + escapeHtml(item.year || '') + '</div>';
-        
-        card.addEventListener('click', function() { openBrowseDetail(item); });
-        card.appendChild(body);
-        browseGrid.appendChild(card);
-      });
-    }
-  } catch (e) {
-    if (browseGrid) browseGrid.innerHTML = '<p class="empty-note">Could not load search results.</p>';
-  }
-}
-
-// Search input event
-if (topBrowseSearch) {
-  topBrowseSearch.addEventListener('input', function() {
-    clearTimeout(browseTimer);
-    browseTimer = setTimeout(function() {
-      runTopBrowseSearch(topBrowseSearch.value);
-    }, 350);
-  });
-}
-
-// Back button
-if (browseBackBtn) {
-  browseBackBtn.addEventListener('click', function() {
-    if (topBrowseSearch) topBrowseSearch.value = '';
-    switchView('home');
-  });
-}
   
   // ===== CONSTANTS =====
   var TRAKT_CLIENT_ID = "4KJUv1JP-DSDKjuI1bBjER6yl8wrukzj_j3wSP67vbk";
@@ -2689,7 +2266,9 @@ if (browseBackBtn) {
   var showsSearchQuery = '';
   var likedCollapsed = false;
   var watchedCollapsed = false;
-  var currentTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'white';
+  var supportedThemes = ['red', 'blue', 'black', 'white', 'pink', 'brown'];
+var savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+var currentTheme = supportedThemes.indexOf(savedTheme) !== -1 ? savedTheme : 'white';
   var currentPosterFrame = localStorage.getItem(FRAME_STORAGE_KEY) || 'none';
   var bgState = { images: [], activeId: null, useImage: false };
   
@@ -3038,6 +2617,351 @@ if (browseBackBtn) {
       return [];
     }
   }
+  // ===== BROWSE DETAIL MODAL (Like Letterboxd) =====
+var browseDetailModal = document.getElementById('browse-detail-modal');
+var activeBrowseCandidate = null;
+
+function openBrowseDetail(item) {
+  if (!browseDetailModal) return;
+  activeBrowseCandidate = item;
+  
+  // Set title
+  var titleEl = document.getElementById('bd-title');
+  if (titleEl) titleEl.textContent = item.title;
+  
+  // Set badge (Movie/Show)
+  var badge = document.getElementById('bd-badge');
+  if (badge) {
+    badge.textContent = item.type === 'show' ? 'Show' : 'Movie';
+    badge.className = 'media-badge ' + (item.type === 'show' ? 'is-show' : 'is-movie');
+  }
+  
+  // Set meta info
+  var metaEl = document.getElementById('bd-meta');
+  if (metaEl) metaEl.textContent = item.year ? 'Year: ' + item.year : '';
+  
+  // Set director
+  var directorEl = document.getElementById('bd-director');
+  if (directorEl) directorEl.textContent = item.director ? 'Director / Creator: ' + item.director : '';
+  
+  // Set description
+  var descEl = document.getElementById('bd-desc');
+  if (descEl) descEl.textContent = item.description || 'No description available.';
+  
+  // Set banner image
+  var bannerEl = document.getElementById('bd-banner');
+  if (bannerEl) {
+    if (item.bannerUrl) {
+      bannerEl.src = item.bannerUrl;
+      bannerEl.alt = item.title + ' banner';
+      bannerEl.style.display = 'block';
+      bannerEl.onerror = function() { bannerEl.style.display = 'none'; };
+    } else {
+      bannerEl.removeAttribute('src');
+      bannerEl.style.display = 'none';
+    }
+  }
+  
+  // Set poster image
+  var posterEl = document.getElementById('bd-poster');
+  if (posterEl) {
+    posterEl.innerHTML = '';
+    if (item.posterUrl) {
+      var img = document.createElement('img');
+      img.className = 'poster-img';
+      img.src = item.posterUrl;
+      img.alt = item.title + ' poster';
+      img.onerror = function() {
+        posterEl.innerHTML = '';
+        posterEl.appendChild(createFallbackPoster(item));
+      };
+      posterEl.appendChild(img);
+    } else {
+      posterEl.appendChild(createFallbackPoster(item));
+    }
+  }
+  
+  // Show the modal
+  browseDetailModal.classList.add('is-open');
+}
+
+function closeBrowseDetail() {
+  if (browseDetailModal) browseDetailModal.classList.remove('is-open');
+}
+
+// Close button
+var bdCloseBtn = document.getElementById('bd-close');
+if (bdCloseBtn) bdCloseBtn.addEventListener('click', closeBrowseDetail);
+
+// Click outside to close
+if (browseDetailModal) {
+  browseDetailModal.addEventListener('click', function(e) {
+    if (e.target === browseDetailModal) closeBrowseDetail();
+  });
+}
+
+// ===== LOG BUTTON IN BROWSE DETAIL =====
+var bdLogBtn = document.getElementById('bd-log-btn');
+if (bdLogBtn) {
+  bdLogBtn.addEventListener('click', function() {
+    if (!activeBrowseCandidate) return;
+    var cand = activeBrowseCandidate;
+    closeBrowseDetail();
+    openLogModal(null);
+    
+    // Fill the log form with the movie data
+    if (document.getElementById('media-type-input')) {
+      document.getElementById('media-type-input').value = cand.type === 'show' ? 'show' : 'movie';
+    }
+    if (document.getElementById('movie-title-input')) {
+      document.getElementById('movie-title-input').value = cand.title;
+    }
+    if (document.getElementById('year-input') && cand.year) {
+      document.getElementById('year-input').value = cand.year;
+    }
+    if (document.getElementById('poster-name-input') && cand.posterUrl) {
+      document.getElementById('poster-name-input').value = cand.posterUrl;
+    }
+    if (document.getElementById('banner-url-input') && cand.bannerUrl) {
+      document.getElementById('banner-url-input').value = cand.bannerUrl;
+    }
+    if (document.getElementById('description-input') && cand.description) {
+      document.getElementById('description-input').value = cand.description;
+    }
+  });
+}
+
+// ===== WATCHLIST BUTTON =====
+var bdWatchlistBtn = document.getElementById('bd-watchlist-btn');
+if (bdWatchlistBtn) {
+  bdWatchlistBtn.addEventListener('click', function() {
+    if (!activeBrowseCandidate) return;
+    var cand = activeBrowseCandidate;
+    
+    // Find or create Watchlist
+    var watchlist = lists.find(function(l) { return l.name.toLowerCase() === 'watchlist'; });
+    if (!watchlist) {
+      watchlist = { 
+        id: 'list-' + Date.now(), 
+        name: 'Watchlist', 
+        coverSrc: '', 
+        bannerSrc: '', 
+        items: [] 
+      };
+      lists.unshift(watchlist);
+    }
+    
+    // Add to watchlist if not already there
+    var exists = watchlist.items.some(function(x) { 
+      return normalizeTitleKey(x.title) === normalizeTitleKey(cand.title); 
+    });
+    if (!exists) {
+      watchlist.items.push({ title: cand.title, year: cand.year || '' });
+      saveLists(lists);
+      alert('Added "' + cand.title + '" to Watchlist.');
+    } else {
+      alert('"' + cand.title + '" is already in your Watchlist.');
+    }
+  });
+}
+
+// ===== ADD TO LISTS BUTTON =====
+var bdAddListBtn = document.getElementById('bd-add-list-btn');
+var addToListModal = document.getElementById('add-to-list-modal');
+var atlListOptions = document.getElementById('atl-list-options');
+var atlNewListInput = document.getElementById('atl-new-list-input');
+var atlCreateAddBtn = document.getElementById('atl-create-add-btn');
+var atlCloseBtn = document.getElementById('atl-close');
+
+function openAddToListPicker(cand) {
+  if (!addToListModal) return;
+  activeBrowseCandidate = cand;
+  
+  var subtitle = document.getElementById('atl-subtitle');
+  if (subtitle) subtitle.textContent = 'Select a list for "' + cand.title + '":';
+  
+  if (atlNewListInput) atlNewListInput.value = '';
+  if (atlListOptions) atlListOptions.innerHTML = '';
+  
+  // Show all lists
+  var allLists = lists.slice();
+  // Add Watchlist if it doesn't exist
+  if (!allLists.some(function(l) { return l.name.toLowerCase() === 'watchlist'; })) {
+    allLists.unshift({ id: 'virtual-watchlist', name: 'Watchlist', items: [] });
+  }
+  
+  allLists.forEach(function(lst) {
+    var alreadyIn = lst.items.some(function(x) { 
+      return normalizeTitleKey(x.title) === normalizeTitleKey(cand.title); 
+    });
+    
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn list-picker-btn' + (alreadyIn ? ' is-active' : '');
+    btn.innerHTML = '<span>' + escapeHtml(lst.name) + '</span><span style="font-size:0.75rem; color:var(--text-muted);">' + (alreadyIn ? '✓ Added' : lst.items.length + ' item(s)') + '</span>';
+    
+    btn.addEventListener('click', function() {
+      addCandidateToListNamed(cand, lst.name);
+      addToListModal.classList.remove('is-open');
+      alert('Added "' + cand.title + '" to "' + lst.name + '".');
+    });
+    
+    if (atlListOptions) atlListOptions.appendChild(btn);
+  });
+  
+  addToListModal.classList.add('is-open');
+}
+
+function addCandidateToListNamed(cand, listName) {
+  var targetList = lists.find(function(l) { return l.name.toLowerCase() === listName.toLowerCase(); });
+  if (!targetList) {
+    targetList = { 
+      id: 'list-' + Date.now(), 
+      name: listName, 
+      coverSrc: '', 
+      bannerSrc: '', 
+      items: [] 
+    };
+    lists.unshift(targetList);
+  }
+  
+  var exists = targetList.items.some(function(x) { 
+    return normalizeTitleKey(x.title) === normalizeTitleKey(cand.title); 
+  });
+  if (!exists) {
+    targetList.items.push({ title: cand.title, year: cand.year || '' });
+  }
+  saveLists(lists);
+  renderListsView();
+}
+
+if (bdAddListBtn) {
+  bdAddListBtn.addEventListener('click', function() {
+    if (!activeBrowseCandidate) return;
+    openAddToListPicker(activeBrowseCandidate);
+  });
+}
+
+// Close add-to-list modal
+if (atlCloseBtn) atlCloseBtn.addEventListener('click', function() {
+  if (addToListModal) addToListModal.classList.remove('is-open');
+});
+
+if (addToListModal) {
+  addToListModal.addEventListener('click', function(e) {
+    if (e.target === addToListModal) addToListModal.classList.remove('is-open');
+  });
+}
+
+// Create & Add button
+if (atlCreateAddBtn) {
+  atlCreateAddBtn.addEventListener('click', function() {
+    if (!activeBrowseCandidate) return;
+    var name = atlNewListInput ? atlNewListInput.value.trim() : '';
+    if (!name) return;
+    addCandidateToListNamed(activeBrowseCandidate, name);
+    if (addToListModal) addToListModal.classList.remove('is-open');
+    alert('Added "' + activeBrowseCandidate.title + '" to "' + name + '".');
+  });
+}
+  
+// ===== TOP SEARCH BAR =====
+var topBrowseSearch = document.getElementById('top-browse-search');
+var browseGrid = document.getElementById('browse-grid');
+var browseHeading = document.getElementById('browse-heading');
+var browseBackBtn = document.getElementById('browse-back-btn');
+var browseTimer = null;
+var browseRequestToken = 0;
+  
+// Search function
+async function runTopBrowseSearch(query) {
+  var q = query.trim();
+  var requestToken = ++browseRequestToken;
+
+  if (!q) {
+    switchView('home');
+    return;
+  }
+
+  if (browseHeading) {
+    browseHeading.textContent = 'SHOWING MATCHES FOR "' + q + '"';
+  }
+
+  switchView('browse');
+
+  if (browseGrid) {
+    browseGrid.textContent = 'Searching...';
+  }
+  
+  // Show browse view
+  if (browseHeading) browseHeading.textContent = 'SHOWING MATCHES FOR "' + q + '"';
+  switchView('browse');
+  
+  if (browseGrid) {
+    browseGrid.innerHTML = '<p class="empty-note">Searching...</p>';
+  }
+  
+  if (!TRAKT_CLIENT_ID) {
+    if (browseGrid) browseGrid.innerHTML = '<p class="empty-note">Add TRAKT_CLIENT_ID in code to browse movies and shows.</p>';
+    return;
+  }
+  
+  try {
+    var movieMatches = await fetchTraktSearch(q, 'movie');
+    var showMatches = await fetchTraktSearch(q, 'show');
+    if (requestToken !== browseRequestToken) return;
+    var combined = movieMatches.slice(0, 8).concat(showMatches.slice(0, 8));
+    
+    if (browseGrid) {
+      browseGrid.innerHTML = '';
+      if (combined.length === 0) {
+        browseGrid.innerHTML = '<p class="empty-note">No matches found.</p>';
+        return;
+      }
+      
+      combined.forEach(function(item) {
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'movie-card';
+        card.appendChild(createPosterFrame({ 
+          title: item.title, 
+          year: item.year, 
+          posterSrc: item.posterUrl 
+        }));
+        
+        var body = document.createElement('div');
+        body.className = 'card-body';
+        var badgeClass = item.type === 'show' ? 'is-show' : 'is-movie';
+        var badgeText = item.type === 'show' ? 'Show' : 'Movie';
+        body.innerHTML = '<div class="title-line"><div class="movie-title">' + escapeHtml(item.title) + '</div><span class="media-badge ' + badgeClass + '">' + badgeText + '</span></div><div class="movie-meta">' + escapeHtml(item.year || '') + '</div>';
+        
+        card.addEventListener('click', function() { openBrowseDetail(item); });
+        card.appendChild(body);
+        browseGrid.appendChild(card);
+      });
+    }
+  } catch (e) {
+    if (browseGrid) browseGrid.innerHTML = '<p class="empty-note">Could not load search results.</p>';
+  }
+}
+
+// Search input event
+if (topBrowseSearch) {
+  topBrowseSearch.addEventListener('input', function() {
+    clearTimeout(browseTimer);
+    browseTimer = setTimeout(function() {
+      runTopBrowseSearch(topBrowseSearch.value);
+    }, 350);
+  });
+}
+
+// Back button
+if (browseBackBtn) {
+  browseBackBtn.addEventListener('click', function() {
+    if (topBrowseSearch) topBrowseSearch.value = '';
+    switchView('home');
+  });
+}
   
   // ===== LOG MODAL =====
   var logModal = document.getElementById('log-modal');
@@ -3468,133 +3392,25 @@ if (ihChooseFileBtn) {
   
   // CSV Import
   if (letterboxdCsvFile) {
-    letterboxdCsvFile.addEventListener('change', function(e) {
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function() {
-        var text = String(reader.result || '');
-        processLetterboxdCsv(text, file.name);
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-  }
+  letterboxdCsvFile.addEventListener('change', function(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+
+    var reader = new FileReader();
+    reader.onload = function() {
+      processLetterboxdCsv(String(reader.result || ''), file.name);
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+}
   
-  async function processLetterboxdCsv(csvText, fileName) {
-    var rows = csvText.split('\n').map(function(line) { return line.split(','); });
-    var headerRow = rows.findIndex(function(row) {
-      return row.some(function(cell) { return cell.trim().toLowerCase() === 'name' || cell.trim().toLowerCase() === 'title'; });
-    });
-    if (headerRow === -1) {
-      alert('Could not find a Name or Title column in this CSV.');
-      return;
-    }
-    var headers = rows[headerRow].map(function(h) { return h.trim().toLowerCase(); });
-    var nameIdx = headers.indexOf('name') >= 0 ? headers.indexOf('name') : headers.indexOf('title');
-    var yearIdx = headers.indexOf('year');
-    var ratingIdx = headers.indexOf('rating');
-    var watchedDateIdx = headers.indexOf('watched date');
-    var reviewIdx = headers.indexOf('review');
-    var isLikeImport = /like/i.test(fileName);
-    
-    var newEntries = [];
-    for (var r = headerRow + 1; r < rows.length; r++) {
-      var title = (rows[r][nameIdx] || '').trim();
-      if (!title) continue;
-      var year = yearIdx >= 0 ? Number(rows[r][yearIdx]) || '' : '';
-      var rating = ratingIdx >= 0 ? Number(rows[r][ratingIdx]) || 0 : 0;
-      var watchedDate = watchedDateIdx >= 0 ? (rows[r][watchedDateIdx] || '').trim() : '';
-      var review = reviewIdx >= 0 ? (rows[r][reviewIdx] || '').trim() : '';
-      
-      var existing = movies.find(function(m) {
-        return normalizeTitleKey(m.title) === normalizeTitleKey(title);
-      });
-      
-      if (existing) {
-        if (isLikeImport) existing.liked = true;
-        if (!existing.year && year) existing.year = year;
-        if (!existing.rating && rating > 0) existing.rating = rating;
-        if (!existing.watchedDate && watchedDate) existing.watchedDate = watchedDate;
-        if (!existing.review && review) existing.review = review;
-      } else {
-        newEntries.push({
-          id: 'lb-' + Date.now() + '-' + r,
-          type: 'movie',
-          title: title,
-          year: year,
-          director: '',
-          watchedDate: watchedDate,
-          rating: rating,
-          posterSrc: '',
-          fileName: '',
-          bannerSrc: '',
-          description: '',
-          favorite: false,
-          liked: isLikeImport,
-          review: review
-        });
-      }
-    }
-    // Fetch Trakt posters for newly imported entries
-  if (newEntries.length > 0) {
-    setStatus('Fetching posters for ' + newEntries.length + ' imported film(s)...');
-    for (var i = 0; i < newEntries.length; i++) {
-      var entry = newEntries[i];
-      try {
-        var results = await fetchTraktSearch(entry.title, 'movie');
-        var match = results.find(function(r) {
-          return r.title.toLowerCase() === entry.title.toLowerCase() &&
-                 (!entry.year || String(r.year) === String(entry.year));
-        }) || results[0];
-        if (match) {
-          if (match.posterUrl) entry.posterSrc = match.posterUrl;
-          if (match.bannerUrl) entry.bannerSrc = match.bannerUrl;
-          if (match.description && !entry.description) entry.description = match.description;
-        }
-      } catch (e) {}
-     }
-    }
-    setStatus('');
-  }
     if (newEntries.length > 0) {
       movies = newEntries.concat(movies);
     }
     saveMovies(movies);
     renderAll();
     alert('Imported ' + newEntries.length + ' new film(s) from ' + fileName);
-  }
-  
-  // JSON Import
-  if (importFile) {
-    importFile.addEventListener('change', function(e) {
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function() {
-        try {
-          var parsed = JSON.parse(String(reader.result || ''));
-          if (Array.isArray(parsed)) {
-            movies = parsed;
-          } else if (parsed && Array.isArray(parsed.movies)) {
-            movies = parsed.movies;
-            if (Array.isArray(parsed.lists)) lists = parsed.lists;
-            if (Array.isArray(parsed.favOrder)) {
-              favOrder = parsed.favOrder;
-              saveFavOrder(favOrder);
-            }
-          }
-          saveMovies(movies);
-          saveLists(lists);
-          renderAll();
-          alert('Backup imported successfully!');
-        } catch (err) {
-          alert('Could not read backup JSON.');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
   }
   
   // ===== DELETE ALL FILMS =====
@@ -3823,26 +3639,303 @@ if (ihChooseFileBtn) {
       grid.appendChild(card);
     });
   }
-  
+  // ===== LIST MANAGEMENT HANDLERS =====
+  var newListBtn = document.getElementById('new-list-btn');
+  var listBackBtn = document.getElementById('list-detail-back-btn');
+  var listAddFilmBtn = document.getElementById('list-detail-add-film-btn');
+  var listEditArtBtn = document.getElementById('list-detail-edit-art-btn');
+  var listDeleteBtn = document.getElementById('list-detail-delete-btn');
+
+  var listEditorModal = document.getElementById('list-editor-modal');
+  var listEditorForm = document.getElementById('list-editor-form');
+  var listEditorTitle = document.getElementById('le-title');
+  var listNameInput = document.getElementById('le-name-input');
+  var listCoverUrlInput = document.getElementById('le-cover-url');
+  var listBannerUrlInput = document.getElementById('le-banner-url');
+  var listCoverFileInput = document.getElementById('le-cover-file');
+  var listBannerFileInput = document.getElementById('le-banner-file');
+  var listEditorCloseBtn = document.getElementById('le-close');
+  var listEditorCancelBtn = document.getElementById('le-cancel-btn');
+  var clearListCoverBtn = document.getElementById('le-clear-cover-btn');
+  var clearListBannerBtn = document.getElementById('le-clear-banner-btn');
+
+  var listCoverDataUrl = '';
+  var listBannerDataUrl = '';
+
+  function closeListEditor() {
+    if (listEditorModal) listEditorModal.classList.remove('is-open');
+  }
+
+  function openListEditor(listToEdit) {
+    if (!listEditorModal || !listEditorForm) return;
+
+    listEditorForm.reset();
+    editingListId = listToEdit ? listToEdit.id : null;
+    listCoverDataUrl = '';
+    listBannerDataUrl = '';
+
+    if (listEditorTitle) {
+      listEditorTitle.textContent = listToEdit ? 'Edit List' : 'New List';
+    }
+    if (listNameInput) listNameInput.value = listToEdit ? listToEdit.name : '';
+    if (listCoverUrlInput) listCoverUrlInput.value = listToEdit ? listToEdit.coverSrc : '';
+    if (listBannerUrlInput) listBannerUrlInput.value = listToEdit ? listToEdit.bannerSrc : '';
+
+    listEditorModal.classList.add('is-open');
+    if (listNameInput) listNameInput.focus();
+  }
+
+  function readListImageFile(file, callback) {
+    if (!file) {
+      callback('');
+      return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function() {
+      callback(String(reader.result || ''));
+    };
+    reader.onerror = function() {
+      alert('Could not read that image file.');
+      callback('');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  if (newListBtn) {
+    newListBtn.addEventListener('click', function() {
+      openListEditor(null);
+    });
+  }
+
+  if (listBackBtn) {
+    listBackBtn.addEventListener('click', function() {
+      activeListId = null;
+      renderListsView();
+    });
+  }
+
+  if (listEditArtBtn) {
+    listEditArtBtn.addEventListener('click', function() {
+      var listToEdit = lists.find(function(item) {
+        return item.id === activeListId;
+      });
+      if (listToEdit) openListEditor(listToEdit);
+    });
+  }
+
+  if (listDeleteBtn) {
+    listDeleteBtn.addEventListener('click', function() {
+      var listToDelete = lists.find(function(item) {
+        return item.id === activeListId;
+      });
+      if (!listToDelete) return;
+
+      askConfirm(
+        'Delete List?',
+        'Delete "' + listToDelete.name + '" and its items?',
+        function() {
+          lists = lists.filter(function(item) {
+            return item.id !== activeListId;
+          });
+          activeListId = null;
+          saveLists(lists);
+          renderListsView();
+        }
+      );
+    });
+  }
+
+  // Add an existing diary entry to the open list.
+  if (listAddFilmBtn) {
+    listAddFilmBtn.addEventListener('click', function() {
+      var targetList = lists.find(function(item) {
+        return item.id === activeListId;
+      });
+      if (!targetList) return;
+
+      var candidates = movies.filter(function(entry) {
+        return !targetList.items.some(function(listItem) {
+          return normalizeTitleKey(listItem.title) === normalizeTitleKey(entry.title);
+        });
+      });
+
+      if (candidates.length === 0) {
+        alert('There are no unlisted diary entries to add.');
+        return;
+      }
+
+      var choice = prompt(
+        'Type the number of the entry to add:\n\n' +
+        candidates.map(function(entry, index) {
+          return (index + 1) + '. ' + entry.title +
+            (entry.year ? ' (' + entry.year + ')' : '') +
+            (entry.type === 'show' ? ' — Show' : ' — Movie');
+        }).join('\n')
+      );
+
+      if (choice === null) return;
+
+      var selectedIndex = Number(choice) - 1;
+      if (!Number.isInteger(selectedIndex) ||
+          selectedIndex < 0 ||
+          selectedIndex >= candidates.length) {
+        alert('That number does not match an entry.');
+        return;
+      }
+
+      var selected = candidates[selectedIndex];
+      targetList.items.push({
+        title: selected.title,
+        year: selected.year || '',
+        type: selected.type === 'show' ? 'show' : 'movie'
+      });
+
+      saveLists(lists);
+      renderListsView();
+    });
+  }
+
+  if (listEditorCloseBtn) {
+    listEditorCloseBtn.addEventListener('click', closeListEditor);
+  }
+
+  if (listEditorCancelBtn) {
+    listEditorCancelBtn.addEventListener('click', closeListEditor);
+  }
+
+  if (listEditorModal) {
+    listEditorModal.addEventListener('click', function(event) {
+      if (event.target === listEditorModal) closeListEditor();
+    });
+  }
+
+  if (clearListCoverBtn) {
+    clearListCoverBtn.addEventListener('click', function() {
+      listCoverDataUrl = '';
+      if (listCoverUrlInput) listCoverUrlInput.value = '';
+      if (listCoverFileInput) listCoverFileInput.value = '';
+    });
+  }
+
+  if (clearListBannerBtn) {
+    clearListBannerBtn.addEventListener('click', function() {
+      listBannerDataUrl = '';
+      if (listBannerUrlInput) listBannerUrlInput.value = '';
+      if (listBannerFileInput) listBannerFileInput.value = '';
+    });
+  }
+
+  if (listCoverFileInput) {
+    listCoverFileInput.addEventListener('change', function() {
+      var file = listCoverFileInput.files && listCoverFileInput.files[0];
+      readListImageFile(file, function(dataUrl) {
+        listCoverDataUrl = dataUrl;
+        if (dataUrl && listCoverUrlInput) listCoverUrlInput.value = '';
+      });
+    });
+  }
+
+  if (listBannerFileInput) {
+    listBannerFileInput.addEventListener('change', function() {
+      var file = listBannerFileInput.files && listBannerFileInput.files[0];
+      readListImageFile(file, function(dataUrl) {
+        listBannerDataUrl = dataUrl;
+        if (dataUrl && listBannerUrlInput) listBannerUrlInput.value = '';
+      });
+    });
+  }
+
+  if (listEditorForm) {
+    listEditorForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      var name = listNameInput ? listNameInput.value.trim() : '';
+      if (!name) {
+        alert('Please enter a list name.');
+        if (listNameInput) listNameInput.focus();
+        return;
+      }
+
+      var existingList = editingListId
+        ? lists.find(function(item) {
+            return item.id === editingListId;
+          })
+        : null;
+
+      var coverSrc = listCoverDataUrl ||
+        (listCoverUrlInput ? listCoverUrlInput.value.trim() : '') ||
+        (existingList ? existingList.coverSrc : '');
+
+      var bannerSrc = listBannerDataUrl ||
+        (listBannerUrlInput ? listBannerUrlInput.value.trim() : '') ||
+        (existingList ? existingList.bannerSrc : '');
+
+      if (existingList) {
+        existingList.name = name;
+        existingList.coverSrc = coverSrc;
+        existingList.bannerSrc = bannerSrc;
+      } else {
+        var newList = {
+          id: 'list-' + Date.now(),
+          name: name,
+          coverSrc: coverSrc,
+          bannerSrc: bannerSrc,
+          items: []
+        };
+        lists.unshift(newList);
+        activeListId = newList.id;
+      }
+
+      saveLists(lists);
+      closeListEditor();
+      renderListsView();
+    });
+  }
   function renderCalendarView() {
     var calendarMonthsContainer = document.getElementById('calendar-months-container');
     var calendarYearButtons = document.getElementById('calendar-year-buttons');
     var calendarBarLabel = document.getElementById('calendar-bar-label');
     if (!calendarMonthsContainer) return;
     
-    var activeCalendarYear = 2026;
+    var availableYears = Array.from(new Set(
+  movies
+    .map(function(m) {
+      return Number((m.watchedDate || '').slice(0, 4));
+    })
+    .filter(function(year) {
+      return Number.isInteger(year) && year > 0;
+    })
+)).sort(function(a, b) {
+  return b - a;
+});
+
+if (availableYears.length === 0) {
+  availableYears = [new Date().getFullYear()];
+}
+
+var activeCalendarYear = selectedCalendarYear || availableYears[0];
     var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     
     if (calendarBarLabel) calendarBarLabel.textContent = activeCalendarYear + ' Watch Calendar';
     if (calendarYearButtons) {
-      calendarYearButtons.innerHTML = '';
-      var yearBtn = document.createElement('button');
-      yearBtn.type = 'button';
-      yearBtn.className = 'btn is-active';
-      yearBtn.textContent = '2026';
-      calendarYearButtons.appendChild(yearBtn);
-    }
+  calendarYearButtons.innerHTML = '';
+
+  availableYears.forEach(function(year) {
+    var yearBtn = document.createElement('button');
+    yearBtn.type = 'button';
+    yearBtn.className = 'btn' + (year === activeCalendarYear ? ' is-active' : '');
+    yearBtn.textContent = String(year);
+
+    yearBtn.addEventListener('click', function() {
+      selectedCalendarYear = year;
+      renderCalendarView();
+    });
+
+    calendarYearButtons.appendChild(yearBtn);
+  });
+}
     
     calendarMonthsContainer.innerHTML = '';
     for (var mIdx = 11; mIdx >= 0; mIdx--) {
@@ -3918,6 +4011,7 @@ if (ihChooseFileBtn) {
     renderWatchedMovies();
     renderShowsView();
     renderListsView();
+    var selectedCalendarYear = null;
     if (viewSections.calendar && !viewSections.calendar.classList.contains('is-hidden')) {
       renderCalendarView();
     }
@@ -4039,6 +4133,113 @@ function parseCsvRows(text) {
   
   return rows;
 }
+    async function processLetterboxdCsv(csvText, fileName) {
+  var cleanText = csvText.replace(/^\uFEFF/, '');
+  var rows = parseCsvRows(cleanText);
+  var headerRowIdx = findHeaderRowIndex(rows);
+  
+  if (headerRowIdx === -1) {
+    alert('Could not find a "Name" or "Title" column in this CSV.');
+    return;
+  }
+  
+  var headers = rows[headerRowIdx].map(function(h) { return h.trim().toLowerCase(); });
+  var nameIdx = headers.indexOf('name') >= 0 ? headers.indexOf('name') : headers.indexOf('title');
+  var yearIdx = headers.indexOf('year');
+  var ratingIdx = headers.indexOf('rating');
+  var watchedDateIdx = headers.indexOf('watched date');
+  var reviewIdx = headers.indexOf('review');
+  var isLikeImport = /like/i.test(fileName);
+  
+  var newEntries = [];
+  var updatedExistingCount = 0;
+  
+  for (var r = headerRowIdx + 1; r < rows.length; r++) {
+    var title = (rows[r][nameIdx] || '').trim();
+    if (!title) continue;
+    
+    var lowerTitle = title.toLowerCase();
+    if (lowerTitle === 'name' || lowerTitle === 'title') continue;
+    
+    var year = yearIdx >= 0 ? Number(rows[r][yearIdx]) || '' : '';
+    var rating = ratingIdx >= 0 ? Number(rows[r][ratingIdx]) || 0 : 0;
+    var watchedDate = watchedDateIdx >= 0 ? (rows[r][watchedDateIdx] || '').trim() : '';
+    var review = reviewIdx >= 0 ? (rows[r][reviewIdx] || '').trim() : '';
+    
+    // Check if movie already exists
+    var existing = movies.find(function(m) {
+      return normalizeTitleKey(m.title) === normalizeTitleKey(title);
+    });
+    
+    if (existing) {
+      // Update existing entry
+      if (isLikeImport) existing.liked = true;
+      if (!existing.year && year) existing.year = year;
+      if (!existing.rating && rating > 0) existing.rating = rating;
+      if (!existing.watchedDate && watchedDate) existing.watchedDate = watchedDate;
+      if (!existing.review && review) existing.review = review;
+      updatedExistingCount++;
+    } else {
+      // Add new entry
+      newEntries.push({
+        id: 'lb-' + Date.now() + '-' + r,
+        type: 'movie',
+        title: title,
+        year: year,
+        director: '',
+        watchedDate: watchedDate,
+        rating: rating,
+        posterSrc: '',
+        fileName: '',
+        bannerSrc: '',
+        description: '',
+        favorite: false,
+        liked: isLikeImport,
+        review: review
+      });
+    }
+  }
+
+  // Add new entries to movies
+  if (newEntries.length > 0) {
+    movies = newEntries.concat(movies);
+  }
+
+  saveMovies(movies);
+  renderAll();
+
+  alert('Imported ' + newEntries.length + ' new film(s) and merged ' + updatedExistingCount + ' existing film(s) from ' + fileName);
+  // JSON Import
+  if (importFile) {
+    importFile.addEventListener('change', function(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function() {
+        try {
+          var parsed = JSON.parse(String(reader.result || ''));
+          if (Array.isArray(parsed)) {
+            movies = parsed;
+          } else if (parsed && Array.isArray(parsed.movies)) {
+            movies = parsed.movies;
+            if (Array.isArray(parsed.lists)) lists = parsed.lists;
+            if (Array.isArray(parsed.favOrder)) {
+              favOrder = parsed.favOrder;
+              saveFavOrder(favOrder);
+            }
+          }
+          saveMovies(movies);
+          saveLists(lists);
+          renderAll();
+          alert('Backup imported successfully!');
+        } catch (err) {
+          alert('Could not read backup JSON.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+  }
 })
 </script>
 </body>
