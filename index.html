@@ -275,14 +275,6 @@
       align-items: center;
       z-index: 1;
     }
-    <input
-  id="top-browse-search"
-  class="top-search-input"
-  type="search"
-  placeholder=""
-  aria-label="Search"
-  autocomplete="off"
-/>
     .search-magnifier-icon {
       position: absolute;
       left: 15px;
@@ -296,7 +288,7 @@
     }
     .top-search-input {
       width: 100%;
-      padding: 8px 16px 8px 36px;
+      padding: 8px 16px 8px 40px;
       border-radius: 999px;
       border: 1px solid var(--border-velvet);
       background: var(--surface-input);
@@ -1572,12 +1564,21 @@
       <input id="avatar-upload-input" type="file" accept="image/*" hidden />
       <span class="version-tag">MVC-v7.4</span>
     </div>
-    <div class="top-center-search">
-      <svg class="search-magnifier-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-      </svg>
-    </div>
+    <div class="top-center-search" style="position: relative; display: flex; align-items: center;">
+  <svg class="search-magnifier-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--text-muted); pointer-events: none; z-index: 2;">
+    <circle cx="11" cy="11" r="8"></circle>
+    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+  <input
+    id="top-browse-search"
+    class="top-search-input"
+    type="text"
+    placeholder="Search..."
+    aria-label="Search"
+    autocomplete="off"
+    style="width: 100%; padding: 8px 16px 8px 42px; border-radius: 999px; border: 1px solid var(--border-velvet); background: var(--surface-input); color: var(--text-primary); font: inherit; font-size: 0.82rem; display: block; visibility: visible; opacity: 1;"
+  />
+</div>
     <div class="top-right">
       <button id="movies-nav-btn" class="nav-cat-btn is-active" type="button" data-view="home">
         <img class="nav-cat-icon" src="icon-movies.png" alt="" data-fallback="film" />
