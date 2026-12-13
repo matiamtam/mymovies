@@ -189,46 +189,7 @@
       border-bottom: 1px solid var(--border-velvet);
       flex-wrap: nowrap;
     }
-    <!-- Floating Music Player Widget -->
-<div class="floating-music-wrap">
-  <button
-    id="music-fab-btn"
-    class="music-fab-btn"
-    type="button"
-    aria-label="Toggle music player"
-    aria-expanded="false"
-    title="Soundtrack Player"
-  >
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M9 18V5l12-2v13"></path>
-      <circle cx="6" cy="18" r="3"></circle>
-      <circle cx="18" cy="16" r="3"></circle>
-    </svg>
-  </button>
-
-  <div id="music-mini-window" class="music-mini-window" role="dialog" aria-label="Music player">
-    <div class="music-mini-header">
-      <span>Cinema Soundtrack</span>
-      <button id="music-mini-close" class="music-mini-close" type="button" aria-label="Minimize player">&times;</button>
-    </div>
-    <div class="music-mini-controls">
-      <select id="soundtrack-select" aria-label="Choose soundtrack">
-        <option value="jfKfPfyJRdk">Late Night Lo-Fi</option>
-        <option value="videoseries?list=PL1234567890">Custom Soundtrack Playlist</option>
-      </select>
-    </div>
-    <iframe
-      id="cinema-yt-player"
-      width="100%"
-      height="152"
-      style="border: 0; border-radius: 10px; display: block;"
-      src="https://www.youtube.com/embed/jfKfPfyJRdk"
-      title="Cinema Soundtrack Player"
-      allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-  </div>
-</div>
+    
     .top-left {
       display: flex;
       align-items: center;
@@ -1760,6 +1721,47 @@
       <button id="open-log-btn" class="btn btn-primary" type="button">+ Log Entry</button>
     </div>
   </nav>
+  <!-- Floating Music Player Widget -->
+<div class="floating-music-wrap">
+  <button
+    id="music-fab-btn"
+    class="music-fab-btn"
+    type="button"
+    aria-label="Toggle music player"
+    aria-expanded="false"
+    title="Soundtrack Player"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <div id="music-mini-window" class="music-mini-window" role="dialog" aria-label="Music player">
+    <div class="music-mini-header">
+      <span>Cinema Soundtrack</span>
+      <button id="music-mini-close" class="music-mini-close" type="button" aria-label="Minimize player">&times;</button>
+    </div>
+    <div class="music-mini-controls">
+      <select id="soundtrack-select" aria-label="Choose soundtrack">
+    <option value="videoseries?list=PL3_NLXp9puXVAx7o7TEyf1i6PdjKkKJT5">Studio Ghibili Piano Medley</option>
+    <option value="videoseries?list=RDEMMKB15VcLWraI09zyt_1CUQ">Cocteau Twins</option>
+    <option value="videoseries?list=RDEMLXLLpLpfbAer3DIdLlP8CA">I miss Gfriend</option>
+      </select>
+    </div>
+    <iframe
+      id="cinema-yt-player"
+      width="100%"
+      height="152"
+      style="border: 0; border-radius: 10px; display: block;"
+      src="https://www.youtube.com/embed/videoseries?list=PL3_NLXp9puXVAx7o7TEyf1i6PdjKkKJT5"
+      title="Cinema Soundtrack Player"
+      allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+</div>
   <!-- Organized Sidebar -->
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <aside id="sidebar-drawer" class="sidebar-drawer" aria-label="Archive tools">
