@@ -189,6 +189,46 @@
       border-bottom: 1px solid var(--border-velvet);
       flex-wrap: nowrap;
     }
+    <!-- Floating Music Player Widget -->
+<div class="floating-music-wrap">
+  <button
+    id="music-fab-btn"
+    class="music-fab-btn"
+    type="button"
+    aria-label="Toggle music player"
+    aria-expanded="false"
+    title="Soundtrack Player"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <div id="music-mini-window" class="music-mini-window" role="dialog" aria-label="Music player">
+    <div class="music-mini-header">
+      <span>Cinema Soundtrack</span>
+      <button id="music-mini-close" class="music-mini-close" type="button" aria-label="Minimize player">&times;</button>
+    </div>
+    <div class="music-mini-controls">
+      <select id="soundtrack-select" aria-label="Choose soundtrack">
+        <option value="jfKfPfyJRdk">Late Night Lo-Fi</option>
+        <option value="videoseries?list=PL1234567890">Custom Soundtrack Playlist</option>
+      </select>
+    </div>
+    <iframe
+      id="cinema-yt-player"
+      width="100%"
+      height="152"
+      style="border: 0; border-radius: 10px; display: block;"
+      src="https://www.youtube.com/embed/jfKfPfyJRdk"
+      title="Cinema Soundtrack Player"
+      allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+</div>
     .top-left {
       display: flex;
       align-items: center;
@@ -1576,6 +1616,92 @@
     margin-left: 0;
     width: 100%;
   }
+}
+    /* Floating Music Button & Mini-Window */
+.floating-music-wrap {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  z-index: 85;
+}
+
+.music-fab-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glow);
+  background: var(--surface-card);
+  color: var(--accent-gold);
+  box-shadow: var(--shadow-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-fab-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: var(--surface-elevated);
+}
+
+.music-mini-window {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  width: 300px;
+  max-width: calc(100vw - 40px);
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-glow);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.97);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.music-mini-window.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.music-mini-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+
+.music-mini-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.music-mini-close:hover {
+  color: var(--text-primary);
+}
+
+.music-mini-controls {
+  margin-bottom: 8px;
+}
+
+.music-mini-controls select {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  border-radius: 8px;
 }
   </style>
 </head>
@@ -4292,7 +4418,41 @@ if (importFile) {
     e.target.value = '';
   });
 }
+// ===== FLOATING MUSIC PLAYER =====
+var musicFabBtn = document.getElementById('music-fab-btn');
+var musicMiniWindow = document.getElementById('music-mini-window');
+var musicMiniClose = document.getElementById('music-mini-close');
+var soundtrackSelect = document.getElementById('soundtrack-select');
+var cinemaYtPlayer = document.getElementById('cinema-yt-player');
+var TRACK_STORAGE_KEY = 'mvc_soundtrack_v1';
 
+if (musicFabBtn && musicMiniWindow) {
+  musicFabBtn.addEventListener('click', function() {
+    var isOpen = musicMiniWindow.classList.toggle('is-open');
+    musicFabBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+if (musicMiniClose && musicMiniWindow && musicFabBtn) {
+  musicMiniClose.addEventListener('click', function() {
+    musicMiniWindow.classList.remove('is-open');
+    musicFabBtn.setAttribute('aria-expanded', 'false');
+  });
+}
+
+if (soundtrackSelect && cinemaYtPlayer) {
+  var savedTrack = localStorage.getItem(TRACK_STORAGE_KEY);
+  if (savedTrack) {
+    soundtrackSelect.value = savedTrack;
+    cinemaYtPlayer.src = 'https://www.youtube.com/embed/' + savedTrack;
+  }
+
+  soundtrackSelect.addEventListener('change', function() {
+    var val = soundtrackSelect.value;
+    localStorage.setItem(TRACK_STORAGE_KEY, val);
+    cinemaYtPlayer.src = 'https://www.youtube.com/embed/' + val;
+  });
+  }
 });
 </script>
 </body>
