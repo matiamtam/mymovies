@@ -2502,7 +2502,7 @@ document.addEventListener('DOMContentLoaded', function() {
       delBtn.addEventListener('click', function() {
         bgState.images = bgState.images.filter(function(img) { return img.id !== item.id; });
         if (bgState.activeId === item.id) {
-          bgState.activeId = bgState.images[0]? bgState.images<span class="footnote-wrapper">[0](0)</span>.id : null;
+          bgState.activeId = bgState.images[0] ? bgState.images[0].id : null;
           if (!bgState.activeId) bgState.useImage = false;
         }
         saveBgState();
