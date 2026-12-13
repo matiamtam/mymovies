@@ -3552,9 +3552,8 @@ if (ihChooseFileBtn) {
           if (match.bannerUrl) entry.bannerSrc = match.bannerUrl;
           if (match.description && !entry.description) entry.description = match.description;
         }
-      } catch (e) {
-        // skip failed entry, keep fallback
-      }
+      } catch (e) {}
+     }
     }
     setStatus('');
   }
