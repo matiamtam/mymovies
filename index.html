@@ -3302,10 +3302,6 @@ if (browseBackBtn) {
     importHistoryModal.classList.remove('is-open');
   });
   
-  if (ihCloseBtn) ihCloseBtn.addEventListener('click', function() {
-    importHistoryModal.classList.remove('is-open');
-  });
-  
   if (ihCancelBtn) ihCancelBtn.addEventListener('click', function() {
     importHistoryModal.classList.remove('is-open');
   });
@@ -4193,8 +4189,20 @@ function parseCsvRows(text) {
   }
 
   // Add new entries to movies
-  
-  // JSON Import
+  if (newEntries.length > 0) {
+    movies = newEntries.concat(movies);
+    saveMovies(movies);
+    renderAll();
+  }
+
+  alert(
+    'Imported "' + fileName + '": ' +
+    newEntries.length + ' new, ' +
+    updatedExistingCount + ' updated.'
+  );
+}
+
+// JSON Import
 if (importFile) {
   importFile.addEventListener('change', function(e) {
     var file = e.target.files && e.target.files[0];
@@ -4231,6 +4239,8 @@ if (importFile) {
     e.target.value = '';
   });
 }
+
+});
 </script>
 </body>
 </html>
