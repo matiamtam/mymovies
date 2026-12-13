@@ -2083,9 +2083,15 @@
       <div id="ih-pane-import" class="ih-pane is-active">
         <p id="ih-hint" class="form-hint">Previously imported files are listed below so you can avoid duplicates.</p>
         <div id="import-history-list" class="import-history-box"></div>
+        <div class="form-submit-row" style="justify-content:flex-start;">
+          <button id="import-watched-csv-btn" class="btn" type="button">Import Watched Films</button>
+          <button id="import-diary-csv-btn" class="btn" type="button">Import Diary</button>
+          <button id="import-likes-csv-btn" class="btn" type="button">Import Liked Films</button>
+          <button id="import-watchlist-csv-btn" class="btn" type="button">Import Watchlist</button>
+          <button id="import-list-csv-btn" class="btn btn-primary" type="button">Import Lists</button>
+        </div>
         <div class="form-submit-row">
           <button id="ih-cancel-btn" class="btn" type="button">Close</button>
-          <button id="ih-choose-file-btn" class="btn btn-primary" type="button">Choose File to Import</button>
         </div>
       </div>
       <div id="ih-pane-storage" class="ih-pane">
@@ -3536,18 +3542,47 @@ if (browseBackBtn) {
   if (ihCancelBtn) ihCancelBtn.addEventListener('click', function() {
     importHistoryModal.classList.remove('is-open');
   });
-  var ihChooseFileBtn = document.getElementById('ih-choose-file-btn');
+  var activeCsvImportMode = 'auto';
 
-if (ihChooseFileBtn) {
-  ihChooseFileBtn.addEventListener('click', function() {
-    // Decide which file input to trigger based on context
-    // Since this modal is opened for CSV import, trigger the CSV input
+  function triggerCsvImportWithMode(mode) {
+    activeCsvImportMode = mode || 'auto';
     var csvInput = document.getElementById('letterboxd-csv-file');
     if (csvInput) {
       csvInput.click();
     }
-  });
-}
+  }
+
+  var importWatchedCsvBtn = document.getElementById('import-watched-csv-btn');
+  var importDiaryCsvBtn = document.getElementById('import-diary-csv-btn');
+  var importLikesCsvBtn = document.getElementById('import-likes-csv-btn');
+  var importWatchlistCsvBtn = document.getElementById('import-watchlist-csv-btn');
+  var importListCsvBtn = document.getElementById('import-list-csv-btn');
+
+  if (importWatchedCsvBtn) {
+    importWatchedCsvBtn.addEventListener('click', function() {
+      triggerCsvImportWithMode('watched');
+    });
+  }
+  if (importDiaryCsvBtn) {
+    importDiaryCsvBtn.addEventListener('click', function() {
+      triggerCsvImportWithMode('diary');
+    });
+  }
+  if (importLikesCsvBtn) {
+    importLikesCsvBtn.addEventListener('click', function() {
+      triggerCsvImportWithMode('likes');
+    });
+  }
+  if (importWatchlistCsvBtn) {
+    importWatchlistCsvBtn.addEventListener('click', function() {
+      triggerCsvImportWithMode('watchlist');
+    });
+  }
+  if (importListCsvBtn) {
+    importListCsvBtn.addEventListener('click', function() {
+      triggerCsvImportWithMode('list');
+    });
+  }
   
   if (importHistoryModal) {
     importHistoryModal.addEventListener('click', function(e) {
@@ -3624,9 +3659,12 @@ if (ihChooseFileBtn) {
     var file = e.target.files && e.target.files[0];
     if (!file) return;
 
+    var modeToUse = activeCsvImportMode;
+    activeCsvImportMode = 'auto';
+
     var reader = new FileReader();
     reader.onload = function() {
-      processLetterboxdCsv(String(reader.result || ''), file.name);
+      processLetterboxdCsv(String(reader.result || ''), file.name, modeToUse);
     };
     reader.readAsText(file);
     e.target.value = '';
@@ -4352,7 +4390,7 @@ function parseCsvRows(text) {
   
   return rows;
 }
-    async function processLetterboxdCsv(csvText, fileName) {
+    async function processLetterboxdCsv(csvText, fileName, explicitMode) {
   var cleanText = csvText.replace(/^\uFEFF/, '');
   var rows = parseCsvRows(cleanText);
   var headerRowIdx = findHeaderRowIndex(rows);
@@ -4369,16 +4407,30 @@ function parseCsvRows(text) {
   var watchedDateIdx = headers.indexOf('watched date');
   var reviewIdx = headers.indexOf('review');
   var dateIdx = headers.indexOf('date');
-  var hasWatchOrRatingCols = watchedDateIdx >= 0 || ratingIdx >= 0;
-  var isListImport = /list/i.test(fileName) || headers.indexOf('position') >= 0;
-  var looksLikeLikesCsv = !isListImport && nameIdx >= 0 && dateIdx >= 0 && !hasWatchOrRatingCols;
-  var isLikeImport = !isListImport && (/like/i.test(fileName) || looksLikeLikesCsv);
 
-  if (isListImport) {
-    var cleanListName = String(fileName || 'Imported List')
-      .replace(/\.csv$/i, '')
-      .replace(/[-_]+/g, ' ')
-      .trim() || 'Imported List';
+  var mode = explicitMode || 'auto';
+  if (mode === 'auto') {
+    if (/list/i.test(fileName) || headers.indexOf('position') >= 0) {
+      mode = 'list';
+    } else if (/watchlist/i.test(fileName)) {
+      mode = 'watchlist';
+    } else if (/like/i.test(fileName) || (nameIdx >= 0 && dateIdx >= 0 && watchedDateIdx < 0 && ratingIdx < 0)) {
+      mode = 'likes';
+    } else if (watchedDateIdx >= 0 || /diary/i.test(fileName)) {
+      mode = 'diary';
+    } else {
+      mode = 'watched';
+    }
+  }
+
+  if (mode === 'list' || mode === 'watchlist') {
+    var defaultTitle = mode === 'watchlist' ? 'Watchlist' : 'Imported List';
+    var cleanListName = mode === 'watchlist'
+      ? 'Watchlist'
+      : (String(fileName || defaultTitle)
+          .replace(/\.csv$/i, '')
+          .replace(/[-_]+/g, ' ')
+          .trim() || defaultTitle);
 
     var targetList = lists.find(function(l) {
       return l.name.toLowerCase() === cleanListName.toLowerCase();
@@ -4421,6 +4473,7 @@ function parseCsvRows(text) {
     return;
   }
 
+  var isLikeImport = mode === 'likes';
   var newEntries = [];
   var updatedExistingCount = 0;
 
@@ -4433,7 +4486,9 @@ function parseCsvRows(text) {
 
     var year = yearIdx >= 0 ? Number(rows[r][yearIdx]) || '' : '';
     var rating = ratingIdx >= 0 ? Number(rows[r][ratingIdx]) || 0 : 0;
-    var watchedDate = watchedDateIdx >= 0 ? (rows[r][watchedDateIdx] || '').trim() : '';
+    var watchedDate = watchedDateIdx >= 0
+      ? (rows[r][watchedDateIdx] || '').trim()
+      : (mode === 'diary' && dateIdx >= 0 ? (rows[r][dateIdx] || '').trim() : '');
     var review = reviewIdx >= 0 ? (rows[r][reviewIdx] || '').trim() : '';
 
     var existing = movies.find(function(m) {
@@ -4474,7 +4529,7 @@ function parseCsvRows(text) {
   }
 
   alert(
-    'Imported "' + fileName + '": ' +
+    'Imported "' + fileName + '" (' + mode + '): ' +
     newEntries.length + ' new, ' +
     updatedExistingCount + ' updated.'
   );
