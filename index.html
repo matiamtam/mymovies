@@ -2289,13 +2289,17 @@ document.addEventListener('DOMContentLoaded', function() {
   console.log('Script loaded successfully!');
 
 // Find header row
+// Find header row
 function findHeaderRowIndex(rows) {
   for (var i = 0; i < rows.length; i++) {
     var lower = rows[i].map(function(c) { return c.trim().toLowerCase(); });
     var hasNameOrTitle = lower.indexOf('name') !== -1 || lower.indexOf('title') !== -1;
-    var hasFilmColumns = lower.indexOf('year') !== -1 || 
-                         lower.indexOf('rating') !== -1 || 
-                         lower.indexOf('watched date') !== -1;
+    var hasFilmColumns = lower.indexOf('year') !== -1 ||
+                         lower.indexOf('rating') !== -1 ||
+                         lower.indexOf('watched date') !== -1 ||
+                         lower.indexOf('directors') !== -1 ||
+                         lower.indexOf('position') !== -1 ||
+                         lower.indexOf('url') !== -1;
     if (hasNameOrTitle && hasFilmColumns) {
       return i;
     }
@@ -4366,31 +4370,77 @@ function parseCsvRows(text) {
   var reviewIdx = headers.indexOf('review');
   var dateIdx = headers.indexOf('date');
   var hasWatchOrRatingCols = watchedDateIdx >= 0 || ratingIdx >= 0;
-  var looksLikeLikesCsv = nameIdx >= 0 && dateIdx >= 0 && !hasWatchOrRatingCols;
-  var isLikeImport = /like/i.test(fileName) || looksLikeLikesCsv;
-  
+  var isListImport = /list/i.test(fileName) || headers.indexOf('position') >= 0;
+  var looksLikeLikesCsv = !isListImport && nameIdx >= 0 && dateIdx >= 0 && !hasWatchOrRatingCols;
+  var isLikeImport = !isListImport && (/like/i.test(fileName) || looksLikeLikesCsv);
+
+  if (isListImport) {
+    var cleanListName = String(fileName || 'Imported List')
+      .replace(/\.csv$/i, '')
+      .replace(/[-_]+/g, ' ')
+      .trim() || 'Imported List';
+
+    var targetList = lists.find(function(l) {
+      return l.name.toLowerCase() === cleanListName.toLowerCase();
+    });
+    if (!targetList) {
+      targetList = {
+        id: 'list-' + Date.now(),
+        name: cleanListName,
+        coverSrc: '',
+        bannerSrc: '',
+        items: []
+      };
+      lists.unshift(targetList);
+    }
+
+    var addedToListCount = 0;
+    for (var lr = headerRowIdx + 1; lr < rows.length; lr++) {
+      var listTitle = (rows[lr][nameIdx] || '').trim();
+      if (!listTitle) continue;
+      var lowerListTitle = listTitle.toLowerCase();
+      if (lowerListTitle === 'name' || lowerListTitle === 'title' || lowerListTitle === 'position') continue;
+
+      var listYear = yearIdx >= 0 ? Number(rows[lr][yearIdx]) || '' : '';
+      var alreadyInList = targetList.items.some(function(item) {
+        return normalizeTitleKey(item.title) === normalizeTitleKey(listTitle);
+      });
+      if (!alreadyInList) {
+        targetList.items.push({
+          title: listTitle,
+          year: listYear,
+          type: 'movie'
+        });
+        addedToListCount++;
+      }
+    }
+
+    saveLists(lists);
+    renderAll();
+    alert('Imported "' + addedToListCount + '" film(s) into list "' + targetList.name + '".');
+    return;
+  }
+
   var newEntries = [];
   var updatedExistingCount = 0;
-  
+
   for (var r = headerRowIdx + 1; r < rows.length; r++) {
     var title = (rows[r][nameIdx] || '').trim();
     if (!title) continue;
-    
+
     var lowerTitle = title.toLowerCase();
     if (lowerTitle === 'name' || lowerTitle === 'title') continue;
-    
+
     var year = yearIdx >= 0 ? Number(rows[r][yearIdx]) || '' : '';
     var rating = ratingIdx >= 0 ? Number(rows[r][ratingIdx]) || 0 : 0;
     var watchedDate = watchedDateIdx >= 0 ? (rows[r][watchedDateIdx] || '').trim() : '';
     var review = reviewIdx >= 0 ? (rows[r][reviewIdx] || '').trim() : '';
-    
-    // Check if movie already exists
+
     var existing = movies.find(function(m) {
       return normalizeTitleKey(m.title) === normalizeTitleKey(title);
     });
-    
+
     if (existing) {
-      // Update existing entry
       if (isLikeImport) existing.liked = true;
       if (!existing.year && year) existing.year = year;
       if (!existing.rating && rating > 0) existing.rating = rating;
@@ -4398,7 +4448,6 @@ function parseCsvRows(text) {
       if (!existing.review && review) existing.review = review;
       updatedExistingCount++;
     } else {
-      // Add new entry
       newEntries.push({
         id: 'lb-' + Date.now() + '-' + r,
         type: 'movie',
@@ -4418,7 +4467,6 @@ function parseCsvRows(text) {
     }
   }
 
-  // Add new entries to movies
   if (newEntries.length > 0) {
     movies = newEntries.concat(movies);
     saveMovies(movies);
