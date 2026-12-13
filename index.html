@@ -1569,14 +1569,6 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input
-        id="top-browse-search"
-        class="top-search-input"
-        type="search"
-        placeholder="Browse movies & shows..."
-        aria-label="Browse movies and shows"
-        autocomplete="off"
-      />
     </div>
     <div class="top-right">
       <button id="movies-nav-btn" class="nav-cat-btn is-active" type="button" data-view="home">
@@ -2119,6 +2111,90 @@
   <script>
 document.addEventListener('DOMContentLoaded', function() {
   console.log('Script loaded successfully!');
+
+// ===== TOP SEARCH BAR =====
+var topBrowseSearch = document.getElementById('top-browse-search');
+var browseGrid = document.getElementById('browse-grid');
+var browseHeading = document.getElementById('browse-heading');
+var browseBackBtn = document.getElementById('browse-back-btn');
+var browseTimer = null;
+
+// Search function
+async function runTopBrowseSearch(query) {
+  var q = query.trim();
+  if (!q) {
+    switchView('home');
+    return;
+  }
+  
+  // Show browse view
+  if (browseHeading) browseHeading.textContent = 'SHOWING MATCHES FOR "' + q + '"';
+  switchView('browse');
+  
+  if (browseGrid) {
+    browseGrid.innerHTML = '<p class="empty-note">Searching...</p>';
+  }
+  
+  if (!TRAKT_CLIENT_ID) {
+    if (browseGrid) browseGrid.innerHTML = '<p class="empty-note">Add TRAKT_CLIENT_ID in code to browse movies and shows.</p>';
+    return;
+  }
+  
+  try {
+    var movieMatches = await fetchTraktSearch(q, 'movie');
+    var showMatches = await fetchTraktSearch(q, 'show');
+    var combined = movieMatches.slice(0, 8).concat(showMatches.slice(0, 8));
+    
+    if (browseGrid) {
+      browseGrid.innerHTML = '';
+      if (combined.length === 0) {
+        browseGrid.innerHTML = '<p class="empty-note">No matches found.</p>';
+        return;
+      }
+      
+      combined.forEach(function(item) {
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'movie-card';
+        card.appendChild(createPosterFrame({ 
+          title: item.title, 
+          year: item.year, 
+          posterSrc: item.posterUrl 
+        }));
+        
+        var body = document.createElement('div');
+        body.className = 'card-body';
+        var badgeClass = item.type === 'show' ? 'is-show' : 'is-movie';
+        var badgeText = item.type === 'show' ? 'Show' : 'Movie';
+        body.innerHTML = '<div class="title-line"><div class="movie-title">' + escapeHtml(item.title) + '</div><span class="media-badge ' + badgeClass + '">' + badgeText + '</span></div><div class="movie-meta">' + escapeHtml(item.year || '') + '</div>';
+        
+        card.addEventListener('click', function() { openBrowseDetail(item); });
+        card.appendChild(body);
+        browseGrid.appendChild(card);
+      });
+    }
+  } catch (e) {
+    if (browseGrid) browseGrid.innerHTML = '<p class="empty-note">Could not load search results.</p>';
+  }
+}
+
+// Search input event
+if (topBrowseSearch) {
+  topBrowseSearch.addEventListener('input', function() {
+    clearTimeout(browseTimer);
+    browseTimer = setTimeout(function() {
+      runTopBrowseSearch(topBrowseSearch.value);
+    }, 350);
+  });
+}
+
+// Back button
+if (browseBackBtn) {
+  browseBackBtn.addEventListener('click', function() {
+    if (topBrowseSearch) topBrowseSearch.value = '';
+    switchView('home');
+  });
+}
   
   // ===== CONSTANTS =====
   var TRAKT_CLIENT_ID = "4KJUv1JP-DSDKjuI1bBjER6yl8wrukzj_j3wSP67vbk";
