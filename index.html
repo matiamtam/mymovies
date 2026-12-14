@@ -545,6 +545,95 @@
       font-size: 0.74rem;
       color: var(--text-muted);
     }
+    /* Hovering Side GIF / Picture Panels */
+    .side-decor-panel {
+      position: fixed;
+      top: 84px;
+      bottom: 28px;
+      width: 170px;
+      z-index: 45;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 16px;
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+    }
+    .side-decor-panel.is-left {
+      left: 14px;
+    }
+    .side-decor-panel.is-right {
+      right: 14px;
+    }
+    .side-decor-item {
+      position: relative;
+      width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      pointer-events: auto;
+      animation: sideHoverFloat 5.5s ease-in-out infinite;
+    }
+    .side-decor-panel.is-right .side-decor-item:nth-child(2) {
+      animation-delay: -1.8s;
+    }
+    .side-decor-panel.is-left .side-decor-item:nth-child(2) {
+      animation-delay: -3.2s;
+    }
+    .side-decor-item img {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: contain;
+      display: block;
+      background: transparent;
+    }
+    .side-decor-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(18, 5, 9, 0.78);
+      color: #fff;
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .side-decor-item:hover .side-decor-remove {
+      opacity: 1;
+    }
+    @keyframes sideHoverFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @media (max-width: 1480px) {
+      .side-decor-panel {
+        width: 120px;
+      }
+      .side-decor-item, .side-decor-item img {
+        max-height: 155px;
+      }
+    }
+    @media (max-width: 1180px) {
+      .side-decor-panel {
+        display: none;
+      }
+    }
+
     /* Main Container & Header */
     .container {
       position: relative;
@@ -1775,6 +1864,24 @@
           Use Color Theme
         </button>
       </div>
+      <button id="side-decor-toggle" class="btn sidebar-item" type="button" aria-expanded="false">
+        Side GIFs & Pictures
+      </button>
+      <div id="side-decor-panel-ctrl" class="bg-panel">
+        <div style="display:flex; gap:6px;">
+          <select id="side-decor-side-select" style="flex:0 0 88px; padding:6px 8px; font-size:0.76rem; border-radius:8px;">
+            <option value="left">Left Side</option>
+            <option value="right">Right Side</option>
+          </select>
+          <input id="side-decor-url-input" type="text" placeholder="GIF / image URL..." style="flex:1; padding:6px 10px; font-size:0.76rem; border-radius:8px;" />
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="side-decor-add-url-btn" class="btn btn-primary" type="button" style="flex:1; font-size:0.75rem; padding:6px 8px;">Add URL</button>
+          <label for="side-decor-file-input" class="btn" style="flex:1; font-size:0.75rem; padding:6px 8px; margin:0;">Upload GIF/Img</label>
+          <input id="side-decor-file-input" type="file" accept="image/*" hidden />
+        </div>
+        <div id="side-decor-list" class="bg-slots-list"></div>
+      </div>
     </div>
     <div class="sidebar-section">
       <span class="sidebar-section-label">Data & Imports</span>
@@ -1790,6 +1897,10 @@
       Build <strong>MVC-v7.4</strong> · Persistent Storage + Trakt Metadata.
     </div>
   </aside>
+  <!-- Left & Right Hovering GIF / Picture Panels (Transparent when empty) -->
+  <aside id="side-decor-left" class="side-decor-panel is-left" aria-label="Left aesthetic panel"></aside>
+  <aside id="side-decor-right" class="side-decor-panel is-right" aria-label="Right aesthetic panel"></aside>
+
   <div class="container">
     <header id="site-hero-header" class="site-hero-header">
       <h1>My Velvet Cinema</h1>
@@ -4572,6 +4683,160 @@ var activeCalendarYear = selectedCalendarYear || availableYears[0];
     }
   });
   
+  // ===== HOVERING SIDE GIFS & PICTURES =====
+  var SIDE_DECOR_STORAGE_KEY = 'mvc_side_decor_v1';
+  var sideDecorState = { left: [], right: [] };
+  try {
+    var savedDecor = JSON.parse(localStorage.getItem(SIDE_DECOR_STORAGE_KEY) || 'null');
+    if (savedDecor && typeof savedDecor === 'object') {
+      sideDecorState.left = Array.isArray(savedDecor.left) ? savedDecor.left : [];
+      sideDecorState.right = Array.isArray(savedDecor.right) ? savedDecor.right : [];
+    }
+  } catch (e) {}
+
+  function saveSideDecor() {
+    try {
+      localStorage.setItem(SIDE_DECOR_STORAGE_KEY, JSON.stringify(sideDecorState));
+    } catch (e) {
+      alert('Image is too large for browser storage. Try a GIF/image URL or smaller file.');
+    }
+  }
+
+  var sideDecorLeftEl = document.getElementById('side-decor-left');
+  var sideDecorRightEl = document.getElementById('side-decor-right');
+  var sideDecorListEl = document.getElementById('side-decor-list');
+
+  function renderSideDecorPanels() {
+    ['left', 'right'].forEach(function(side) {
+      var container = side === 'left' ? sideDecorLeftEl : sideDecorRightEl;
+      if (!container) return;
+      container.innerHTML = '';
+      var items = sideDecorState[side] || [];
+      items.forEach(function(item, idx) {
+        var box = document.createElement('div');
+        box.className = 'side-decor-item';
+
+        var img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.name || (side + ' aesthetic item');
+        img.loading = 'lazy';
+        img.addEventListener('error', function() {
+          box.remove();
+        });
+
+        var rmBtn = document.createElement('button');
+        rmBtn.type = 'button';
+        rmBtn.className = 'side-decor-remove';
+        rmBtn.title = 'Remove';
+        rmBtn.setAttribute('aria-label', 'Remove item');
+        rmBtn.innerHTML = '&times;';
+        rmBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          sideDecorState[side].splice(idx, 1);
+          saveSideDecor();
+          renderSideDecorPanels();
+          renderSideDecorManager();
+        });
+
+        box.appendChild(img);
+        box.appendChild(rmBtn);
+        container.appendChild(box);
+      });
+    });
+  }
+
+  function renderSideDecorManager() {
+    if (!sideDecorListEl) return;
+    sideDecorListEl.innerHTML = '';
+    var combined = [];
+    (sideDecorState.left || []).forEach(function(it, i) {
+      combined.push({ side: 'left', idx: i, item: it });
+    });
+    (sideDecorState.right || []).forEach(function(it, i) {
+      combined.push({ side: 'right', idx: i, item: it });
+    });
+    if (combined.length === 0) {
+      sideDecorListEl.innerHTML = '<div class="empty-note" style="font-size:0.74rem;">No side GIFs/pictures (panels stay transparent).</div>';
+      return;
+    }
+    combined.forEach(function(entry) {
+      var row = document.createElement('div');
+      row.className = 'bg-slot-row';
+      var label = document.createElement('span');
+      label.className = 'bg-slot-select';
+      label.style.cursor = 'default';
+      label.textContent = '[' + entry.side.toUpperCase() + '] ' + (entry.item.name || 'Media');
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'bg-slot-del';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', function() {
+        sideDecorState[entry.side].splice(entry.idx, 1);
+        saveSideDecor();
+        renderSideDecorPanels();
+        renderSideDecorManager();
+      });
+      row.appendChild(label);
+      row.appendChild(delBtn);
+      sideDecorListEl.appendChild(row);
+    });
+  }
+
+  var sideDecorToggle = document.getElementById('side-decor-toggle');
+  var sideDecorPanelCtrl = document.getElementById('side-decor-panel-ctrl');
+  var sideDecorSideSelect = document.getElementById('side-decor-side-select');
+  var sideDecorUrlInput = document.getElementById('side-decor-url-input');
+  var sideDecorAddUrlBtn = document.getElementById('side-decor-add-url-btn');
+  var sideDecorFileInput = document.getElementById('side-decor-file-input');
+
+  if (sideDecorToggle && sideDecorPanelCtrl) {
+    sideDecorToggle.addEventListener('click', function() {
+      sideDecorPanelCtrl.classList.toggle('is-open');
+      renderSideDecorManager();
+    });
+  }
+
+  if (sideDecorAddUrlBtn && sideDecorUrlInput) {
+    sideDecorAddUrlBtn.addEventListener('click', function() {
+      var rawUrl = sideDecorUrlInput.value.trim();
+      if (!rawUrl) return;
+      var side = (sideDecorSideSelect && sideDecorSideSelect.value === 'right') ? 'right' : 'left';
+      sideDecorState[side].push({
+        id: 'decor-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        name: rawUrl.split('/').pop() || 'GIF / Image',
+        src: rawUrl
+      });
+      sideDecorUrlInput.value = '';
+      saveSideDecor();
+      renderSideDecorPanels();
+      renderSideDecorManager();
+    });
+  }
+
+  if (sideDecorFileInput) {
+    sideDecorFileInput.addEventListener('change', function(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var side = (sideDecorSideSelect && sideDecorSideSelect.value === 'right') ? 'right' : 'left';
+      var reader = new FileReader();
+      reader.onload = function() {
+        sideDecorState[side].push({
+          id: 'decor-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name: file.name,
+          src: String(reader.result || '')
+        });
+        saveSideDecor();
+        renderSideDecorPanels();
+        renderSideDecorManager();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+  }
+
+  renderSideDecorPanels();
+  renderSideDecorManager();
+
   // ===== INITIALIZE =====
   renderAll();
   console.log('All event listeners attached successfully!');
